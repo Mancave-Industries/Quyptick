@@ -12,7 +12,7 @@ import { join } from 'node:path';
 import { fillTemplate } from './fillTemplate.js';
 import { GRID_TEMPLATES, type GridTemplate } from './gridTemplates.js';
 import { generateClue } from '../pipeline/generateClue.js';
-import { appendToBank } from '../bank/clueBank.js';
+import { appendToBank, readBank } from '../bank/clueBank.js';
 import { getDevice } from '../devices/index.js';
 import anagramIndicators from '../data/indicators/anagram.json' with { type: 'json' };
 import hiddenIndicators from '../data/indicators/hidden.json' with { type: 'json' };
@@ -337,17 +337,7 @@ function loadUsedAnswers(): Set<string> {
 // independent gamble on 6 fresh words all succeeding at once. Read fresh
 // on every call since the bank grows as this run's own attempts succeed.
 function loadBankAnswers(): Set<string> {
-  const answers = new Set<string>();
-  for (const file of ['clues.json']) {
-    const path = join(process.cwd(), 'src', 'data', 'bank', file);
-    if (!existsSync(path)) continue;
-    const list: Clue[] = JSON.parse(readFileSync(path, 'utf8'));
-    for (const clue of list) {
-      if (!clue.verified || clue.reviewRequired) continue;
-      answers.add(clue.answer.toUpperCase());
-    }
-  }
-  return answers;
+  return new Set(readBank().filter(c => c.verified && !c.reviewRequired).map(c => c.answer.toUpperCase()));
 }
 
 // Scans every banked clue for this answer (not just the first match) and
@@ -359,19 +349,10 @@ function loadBankAnswers(): Set<string> {
 // the only clue on hand — the caller decides whether to accept it or try
 // generating a fresh one first.
 function loadBankClue(answer: string, avoidDevices: DeviceType[] = []): Clue | null {
-  let fallback: Clue | null = null;
-  for (const file of ['clues.json']) {
-    const path = join(process.cwd(), 'src', 'data', 'bank', file);
-    if (!existsSync(path)) continue;
-    const list: Clue[] = JSON.parse(readFileSync(path, 'utf8'));
-    for (const clue of list) {
-      if (clue.answer.toUpperCase() !== answer.toUpperCase()) continue;
-      if (!clue.verified || clue.reviewRequired) continue;
-      if (!avoidDevices.includes(clue.device as DeviceType)) return clue;
-      if (!fallback) fallback = clue;
-    }
-  }
-  return fallback;
+  const matches = readBank().filter(c =>
+    c.verified && !c.reviewRequired && c.answer.toUpperCase() === answer.toUpperCase()
+  );
+  return matches.find(c => !avoidDevices.includes(c.device)) ?? matches[0] ?? null;
 }
 
 function recordDeviceUse(

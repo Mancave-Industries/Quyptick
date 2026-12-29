@@ -1,0 +1,130 @@
+// Exercise the real game state transitions with deterministic storage and
+// timers. DOM paint and audio are separately checked in browser playtests.
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { read, json } from './grid.mjs';
+import { result } from './bank.mjs';
+const { series } = result();
+function game(data, stored = new Map()) {
+  const timers = [],
+    nodes = {};
+  const el = () => ({
+    classList: { add() {}, remove() {} },
+    append() {},
+    replaceChildren() {},
+    showModal() {
+      this.open = true;
+    },
+  });
+  const context = vm.createContext({
+    document: { createElement: el, createTextNode: (x) => x, getElementById: (k) => (nodes[k] ??= el()) },
+    localStorage: {
+      setItem: (k, x) => stored.set(k, x),
+      getItem: (k) => stored.get(k),
+      removeItem: (k) => stored.delete(k),
+    },
+    setTimeout: (fn) => timers.push(fn),
+    clearTimeout() {},
+    window: {},
+    data,
+    console,
+  });
+  const code = read('../../app/app.js').replace(/\bmain\(\);\s*$/, '');
+  const api = vm.runInContext(
+    code +
+      '\n' +
+      [
+        'render=showSolvedPanel=showFailPanel=renderStreak=renderLeague=flashShake=()=>{};',
+        'state.puzzle={...data,_id:data.id,_mode:"archive"};',
+        'state.cellMap=buildCellMap(data.entries).map;state.soundOn=false;loadProgress();',
+        'state.activeEntry=nonBonusEntries().find(i=>!isEntrySolved(i))??bonusEntryIndex();',
+        '({state,typeLetter,submitEntry,backspace,setActiveEntry,coach,assistance,computeWordleFeedback})',
+      ].join('\n'),
+    context,
+  );
+  return {
+    ...api,
+    nodes,
+    stored,
+    drain() {
+      while (timers.length) timers.shift()();
+    },
+    guess(word) {
+      [...word].forEach(api.typeLetter);
+      api.submitEntry();
+    },
+  };
+}
+for (const p of series)
+  test('solve and restore ' + p.id, () => {
+    let g = game(p);
+    g.setActiveEntry(5);
+    assert.equal(g.state.activeEntry, 0);
+    g.coach(5);
+    assert(!g.nodes.coach);
+    for (let i = 0; i < 6; i++) {
+      assert.equal(g.state.activeEntry, i);
+      assert.equal(g.state.bonusUnlocked, i === 5);
+      g.guess(p.entries[i].answer);
+      g.drain();
+      assert.equal(g.state.solved.size, i + 1);
+      if (i === 2) g = game(p, g.stored);
+    }
+    const reload = game(p, g.stored);
+    assert.equal(reload.state.solved.size, 6);
+    assert.equal(reload.state.finishTime, g.state.finishTime);
+    reload.coach(2);
+    assert(reload.nodes.coach.open);
+    assert.equal(reload.assistance(), 'unassisted');
+  });
+test('five hints, answer reveal, storage and attempts', () => {
+  const p = series[0],
+    g = game(p);
+  g.coach(0);
+  for (let k = 0; k < 4; k++) g.nodes.more.onclick();
+  assert.equal(g.state.help[0].letter, 'Letter 1 is E.');
+  assert.equal(g.assistance(), 'letter help');
+  assert.equal(g.state.attemptsUsed, 0);
+  const next = game(p, g.stored);
+  next.coach(0);
+  next.nodes.more.onclick();
+  assert.equal(next.assistance(), '1 answer shown');
+  assert.equal(next.state.solved.size, 0);
+});
+test('five wrong answers end the game even if reloaded during the last animation', () => {
+  const p = series[0],
+    g = game(p);
+  for (let i = 0; i < 5; i++) {
+    g.guess('ZZZZ');
+    assert.equal(g.state.attemptsUsed, i + 1);
+    if (i === 4) assert(game(p, g.stored).state.failed);
+    g.drain();
+  }
+  g.guess(p.entries[0].answer);
+  assert(g.state.failed);
+  assert.equal(g.state.solved.size, 0);
+});
+test('crossing letters survive retries and duplicate feedback consumes each letter once', () => {
+  const p = series[0],
+    g = game(p);
+  g.guess('ECHO');
+  g.drain();
+  g.setActiveEntry(3);
+  g.guess('ZZZZZ');
+  g.drain();
+  assert.equal(g.state.letters['1,3'], 'O');
+  assert.equal(g.computeWordleFeedback('EEEE', 'ECHO').join(','), 'green,gray,gray,gray');
+});
+test('existing archive storage remains accessible without guidance', () => {
+  const ids = json('../../app/puzzles/manifest.json').puzzles;
+  for (const id of ids) {
+    const p = json('../../app/puzzles/' + id + '.json'),
+      g = game(p);
+    g.coach(g.state.activeEntry);
+    assert(!g.nodes.coach);
+    const idx = g.state.activeEntry;
+    g.guess(p.entries[idx].answer);
+    assert(game(p, g.stored).state.solved.has(idx));
+  }
+});
