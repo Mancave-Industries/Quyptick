@@ -76,7 +76,7 @@ export function grade(c, review, solve, lexicon = vocab) {
     status: issues.length ? 'held' : 'shortlisted',
   };
 }
-export function bank() {
+export function bank(lifecycle = json('lifecycle.json')) {
   const solves = json('solves.json'),
     reviews = json('review.json'),
     frozen = json('reviewed.json');
@@ -86,7 +86,18 @@ export function bank() {
     .map((line, k) => {
       const c = parse(line, k + 1),
         same = frozen[c.answer] === line;
-      return grade(c, same ? reviews[c.answer] : null, same ? solves.find((s) => s.id === c.id) : null);
+      const record = grade(
+        c,
+        same ? reviews[c.answer] : null,
+        same ? solves.find((s) => s.id === c.id) : null,
+      );
+      const retired = lifecycle.retired['desk-2.0-' + c.id];
+      const batch = lifecycle.batches.find((b) => c.id >= b.firstId && c.id <= b.lastId);
+      if (!batch?.provenance?.trim() || !batch.createdAt || !batch.version)
+        record.issues.push('missing provenance');
+      if (retired) record.issues.push('retired');
+      if (record.issues.length) record.status = 'held';
+      return record;
     });
 }
 export function compatible(c, p) {

@@ -103,9 +103,9 @@ export function brief(answer, tier = 'standard') {
 export function intake(lines, offset = 0, tier = 'standard') {
   const seen = new Set();
   return lines.map((line, i) => {
-    const c = parse(line, offset + i + 1, tier);
     try {
-      if (line.split('|').length !== 7 || seen.has(c.surface)) throw Error('duplicate or malformed draft');
+      const c = parse(line, offset + i + 1, tier);
+      if (seen.has(c.surface)) throw Error('duplicate draft');
       seen.add(c.surface);
       const guide = teach(c);
       return { status: 'awaiting review', candidate: c, guide, request: blind(c) };

@@ -30,12 +30,34 @@ export function coverage(days, day, tier = 'standard') {
   while (days[nextDay(day, n)]?.[tier]) n++;
   return n;
 }
-export function history(days) {
-  return Object.entries(days).flatMap(([day, tiers]) =>
-    Object.values(tiers).flatMap((id) =>
-      json('../../app/puzzles/' + id + '.json').entries.map((e) => ({ ...e, day })),
-    ),
-  );
+export function history(
+  days,
+  load = (id) => json('../../app/puzzles/' + id + '.json'),
+  manifest = json('../../app/puzzles/manifest.json').puzzles,
+) {
+  const used = new Set();
+  return Object.entries(days).flatMap(([day, tiers]) => {
+    assert(nextDay(day, 0) === day, 'bad date');
+    return Object.entries(tiers).flatMap(([tier, id]) => {
+      assert(
+        ['standard', 'hard'].includes(tier) && manifest.includes(id) && !used.has(id),
+        'unknown or repeated schedule entry ' + id,
+      );
+      used.add(id);
+      const p = load(id);
+      assert(
+        p.id === id && (p.tier || 'standard') === tier && p.entries?.length === 6,
+        'missing puzzle, wrong tier or incomplete entries for ' + id,
+      );
+      return p.entries.map((e) => ({
+        ...e,
+        day,
+        tier,
+        indicator: e.guide?.indicator,
+        definition: e.guide?.definition,
+      }));
+    });
+  });
 }
 // Rank by editorial score and rolling device deficit. The compiler tests
 // alternative sixes instead of forcing an inferior clue into a hole.
@@ -141,14 +163,19 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
     process.argv.slice(2);
   const { days } = json('../../app/puzzles/daily.json');
   if (action === 'check') {
+    const entries = history(days).length;
     const last = Object.keys(days).sort().at(-1);
     const standard = coverage(days, start);
+    const hard = coverage(days, start, 'hard');
     console.log({
       start,
       last,
+      entries,
+      daysSinceLast: Math.max(0, (Date.parse(start) - Date.parse(last)) / 86400000),
       standard,
-      hard: coverage(days, start, 'hard'),
+      hard,
       standardGap: Math.max(0, 90 - standard),
+      hardGap: Math.max(0, 30 - hard),
     });
     if (standard === 0) process.exitCode = 2;
   } else if (action === 'select') {

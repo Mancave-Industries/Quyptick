@@ -128,3 +128,21 @@ test('existing archive storage remains accessible without guidance', () => {
     assert(game(p, g.stored).state.solved.has(idx));
   }
 });
+test('backspace can cross a solved letter without changing it', () => {
+  const g = game(series[0]);
+  g.setActiveEntry(1);
+  g.guess('SPRING');
+  g.drain();
+  g.setActiveEntry(3);
+  for (const ch of 'OLI') g.typeLetter(ch);
+  g.backspace();
+  assert.equal(g.state.cursor, 1);
+  assert.equal(g.state.letters['3,3'], 'I');
+  assert.equal(g.state.letters['2,3'], undefined);
+  for (const ch of 'L') g.typeLetter(ch);
+  g.backspace();
+  assert.equal(g.state.cursor, 1);
+  for (const ch of 'LIVE') g.typeLetter(ch);
+  g.submitEntry();
+  assert(g.state.solved.has(3));
+});

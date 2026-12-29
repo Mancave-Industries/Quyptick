@@ -84,6 +84,11 @@ const signals = {
   homophone: /hear|sound|report|say|radio|aloud/i,
   container: /inside|around|in\b|hous|include|hold|through|into|contain|trap/i,
   deletion: /los|off|miss|without|cut|early end|remove|drop|short|endless|headless/i,
+  centre: /heart|centr|middle|core/i,
+  edges: /case|outer|outside|edges|extrem|ends|shell/i,
+  movement: /mov|shift|first|last|switch|bring|comes|goes/i,
+  substitution: /replac|instead|swap|chang|exchange|substitut|switch|becomes/i,
+  spoonerism: /spooner/i,
 };
 export function verify({
   answer: a,
@@ -148,8 +153,8 @@ export function verify({
     case 'reversal':
       visible();
       assert(
-        !(direction === 'down' && /westwards|to the left/i.test(i)) &&
-          !(direction === 'across' && /rising|upwards|from below/i.test(i)),
+        !(direction === 'down' && /westward|to the left/i.test(i)) &&
+          !(direction === 'across' && /rising|upward|from below/i.test(i)),
         'wrong direction',
       );
       gives([...x].reverse().join(''));
@@ -206,11 +211,12 @@ export function verify({
       return names[t] + ' of ' + x + ' give ' + a + '.';
     case 'substitution':
     case 'movement': {
+      assert(/^[A-Za-z]+:[A-Za-z0-9]+>[A-Za-z0-9]+$/.test(f), 'malformed change');
       const [base, op] = f.toUpperCase().split(':'),
         [u, v] = (op || '').split('>');
       assert(contains(s, base) && u && v && u !== v, 'invalid change');
       if (t === 'movement') {
-        assert([u, v].every((k) => /^\d+$/.test(k) && +k < base.length));
+        assert([u, v].every((k) => /^\d+$/.test(k) && +k < base.length) && +u !== +v);
         const b = [...base];
         b.splice(+v, 0, ...b.splice(+u, 1));
         gives(b.join(''));
@@ -264,7 +270,7 @@ export function teach(c) {
     split: 'Look for a new place to split the word.',
     abbreviation: 'Use short forms.',
   };
-  assert(n);
+  assert(n && !words(n).includes(c.answer.toLowerCase()), 'missing nudge or answer in hint');
   return {
     technique: names[t],
     indicator: i,

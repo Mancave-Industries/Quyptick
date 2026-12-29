@@ -332,13 +332,13 @@ function backspace() {
   const entry = state.puzzle.entries[state.activeEntry];
   if (isEntrySolved(state.activeEntry)) return;
   const cells = entryCells(entry);
-  const { r, c } = cells[state.cursor];
-  if (state.letters[`${r},${c}`]) {
-    if (!isCellLocked(r, c)) delete state.letters[`${r},${c}`];
-  } else {
-    state.cursor = Math.max(0, state.cursor - 1);
-    const prev = cells[state.cursor];
-    if (!isCellLocked(prev.r, prev.c)) delete state.letters[`${prev.r},${prev.c}`];
+  // A solved crossing must never trap the cursor when correcting an earlier letter.
+  let k = state.cursor;
+  if (!state.letters[cells[k].r + ',' + cells[k].c]) k--;
+  while (k >= 0 && isCellLocked(cells[k].r, cells[k].c)) k--;
+  if (k >= 0) {
+    state.cursor = k;
+    delete state.letters[cells[k].r + ',' + cells[k].c];
   }
   render();
   saveProgress();

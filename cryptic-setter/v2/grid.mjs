@@ -2,8 +2,13 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 export const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 export const json = (path) => JSON.parse(read(path));
-export function parse(line, id, tier = 'standard') {
-  const [answer, device, surface, definition, indicator, material, nudge] = line.split('|');
+export function parse(line, id, tier) {
+  const fields = line.split('|');
+  const [answer, device, surface, definition, indicator, material, nudge, label] = fields;
+  assert(fields.length === 7 || fields.length === 8, 'expected seven fields and an optional tier');
+  assert(!tier || !label || label === tier, 'inconsistent tier');
+  tier = label ?? tier ?? 'standard';
+  assert(['standard', 'hard'].includes(tier), 'unknown tier');
   return {
     id,
     answer,
@@ -169,6 +174,7 @@ export function fit(batch) {
 export function compile(bank, picks = selection()) {
   const used = new Set();
   return picks.map((row) => {
+    assert(row.length === 6, 'expected six entries');
     const group = row.map((a) => {
       assert(!used.has(a), 'duplicate answer');
       used.add(a);
@@ -176,6 +182,10 @@ export function compile(bank, picks = selection()) {
       assert(c && !c.issues?.length, 'unavailable ' + a);
       return c;
     });
+    assert(
+      group.every((c) => c.tier === group[0].tier),
+      'mixed tiers',
+    );
     const g = fit(group);
     assert(g, 'no legal grid for ' + row);
     return g;

@@ -196,3 +196,66 @@ test('all ten proof copies pass scheduling in a disposable calendar with test si
   assert.equal(coverage(days, day), 0);
   assert.deepEqual(staged.days['2026-10-17'], days['2026-10-17']);
 });
+test('the calendar requires puzzle files and matching identifiers, tiers and entries', () => {
+  const date = '2027-01-01',
+    id = 'new',
+    days = { [date]: { standard: id } };
+  const p = { id, tier: 'standard', entries: Array(6).fill({}) };
+  assert.equal(history(days, () => p, [id]).length, 6);
+  for (const bad of [
+    { ...p, entries: [] },
+    { ...p, id: 'wrong' },
+    { ...p, tier: 'hard' },
+  ])
+    assert.throws(() => history(days, () => bad, [id]));
+  assert.throws(() => history(days, () => p, []));
+  assert.throws(() => history({ ...days, '2027-01-02': days[date] }, () => p, [id]));
+});
+test('only bind a Hard draft to a Hard review and a Hard grid', () => {
+  const l = read('desk.txt').split('\n')[0] + '|hard';
+  const h = parse(l, 1);
+  assert.equal(h.tier, 'hard');
+  assert.equal(intake([l], 0, 'standard')[0].status, 'rejected');
+  assert.equal(intake([l], 0, 'hard')[0].request.tier, 'hard');
+  assert.throws(() => parse(l + '|extra', 1));
+  assert.throws(() => compile(records.map((c) => (c.id === 1 ? { ...c, tier: 'hard' } : c))), /mixed tiers/);
+  assert.throws(() => select(records, [], '2027-01-01', 1, 'hard'), /insufficient/);
+});
+test('editing, retiring, scheduling and proving publication are distinct', async () => {
+  const { ledger } = await import('./ledger.mjs');
+  const desk = ledger();
+  assert.equal(desk.filter((e) => e.reviewStatus === 'shortlisted').length, 74);
+  assert.equal(desk.filter((e) => e.reviewStatus === 'rejected').length, 5);
+  assert(desk.every((e) => e.usageCount === 0 && e.provenance));
+  const e = reviewGrid(grids[0], replies)[0],
+    key = e.reviewId,
+    day = '2026-12-30';
+  const evidence = { batches: [], published: {}, retired: {} };
+  const current = () => ledger({ entries: [grids[0][0]], calendar: [{ ...e, day }], evidence })[0];
+  assert.equal(current().reviewStatus, 'scheduled');
+  evidence.published[key] = { [day]: 'fixture only' };
+  assert.equal(current().reviewStatus, 'published');
+  assert.equal(current().lastUsed, day);
+  evidence.retired[key] = 'obsolete sense';
+  assert.equal(current().reviewStatus, 'retired');
+  assert.equal(current().usageCount, 1);
+});
+test('invalid directional and substitution cues and spoiler hints fail', () => {
+  assert.throws(() =>
+    verify({
+      ...records.find((c) => c.answer === 'LOOT'),
+      surface: 'Tool westward to plunder',
+      indicator: 'westward',
+      direction: 'down',
+    }),
+  );
+  assert.throws(() => verify({ ...records.find((c) => c.answer === 'HONEY'), material: 'money:M>H>G' }));
+  assert.throws(() => teach({ ...a, nudge: 'The answer is DANGER.' }));
+});
+test('a retired record or a batch without provenance cannot enter a grid', () => {
+  const life = json('lifecycle.json');
+  life.retired['desk-2.0-1'] = 'obsolete sense';
+  assert.throws(() => compile(bank(life)), /unavailable DANGER/);
+  life.batches = [];
+  assert(bank(life).every((c) => c.status === 'held'));
+});
