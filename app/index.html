@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>QUYPTICK — daily mini cryptic</title>
-  <link rel="stylesheet" href="style.css?v=8" />
+  <link rel="stylesheet" href="style.css?v=9" />
 </head>
 <body>
   <div class="menu-overlay" id="menu-overlay">
@@ -35,7 +35,7 @@
         <p class="menu-text">
           Fill in the grid from the clues below. Type a full answer and press
           <strong>Enter</strong> — correct letters turn green, right-letter-wrong-spot
-          turns yellow, and letters not in the answer turn gray, same as Wordle.
+          turns yellow, and letters not in the answer turn grey, same as Wordle.
           Solve all five visible clues to unlock a sixth bonus entry that closes off the grid.
           You have <strong>5 wrong guesses</strong> shared across the whole puzzle — use them
           all up before solving everything and the grid reveals as a loss.
@@ -44,10 +44,11 @@
 
       <div class="menu-section">
         <p class="menu-text">
-          Real, full-length answers with one bonus entry that unlocks once the other
-          five are solved. Clues are generated and mechanically verified by the
-          <a href="../cryptic-setter" target="_blank" rel="noopener">cryptic setter</a> —
-          the LLM only ever writes the surface reading; the wordplay itself is checked by code.
+          Most clues have two ways in. One end usually defines the answer.
+          The other part tells you how to build it. Look for a word that
+          suggests mixing, hiding or reversing letters. In guided puzzles,
+          tap <strong>Hint</strong> for one step at a time. Hints cost no guesses.
+          Tap <strong>Why?</strong> after solving to see the wordplay.
         </p>
       </div>
 
@@ -112,6 +113,7 @@
 
     <div class="kbd" id="keyboard">
       <div class="active-clue" id="active-clue">
+        <button id="hint" class="coach-action" type="button" hidden>Hint</button>
         <span class="tag" id="active-clue-tag"></span>
         <span class="clue-text" id="active-clue-text"></span>
       </div>
@@ -137,9 +139,18 @@
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <dialog id="coach" aria-labelledby="coach-title">
+    <form method="dialog"><button type="submit" class="theme-toggle" aria-label="Close hints">✕</button></form>
+    <div class="eyebrow" id="coach-ref"></div>
+    <h2 id="coach-title"></h2>
+    <div id="steps" aria-live="polite"></div>
+    <button id="more" type="button"></button>
+    <form method="dialog"><button type="submit" id="return">Back to grid</button></form>
+  </dialog>
+  <div role="status" class="toast" id="toast"></div>
 
-  <script src="app.js?v=7"></script>
+  <script src="calendar.js?v=1"></script>
+  <script src="app.js?v=9"></script>
 <script src="/Gameshed/nav.js" data-pos="top-right" defer></script>
 </body>
 </html>

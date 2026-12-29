@@ -21,6 +21,7 @@ const state = {
   feedback: null, // { entryIndex, cells: {"r,c": 'green'|'yellow'|'gray'} } while a wrong guess is flashing
   submitting: false, // true during the flash window — input is paused
   justSolvedEntry: null, // entry index to flip-animate for one render, then cleared
+  help: {},
   guessHistory: {}, // entryIndex -> [{ letters: 'ABCDEFGH', statuses: [...] }, ...], every submitted attempt
   attemptsUsed: 0, // wrong full-submissions across the WHOLE puzzle, shared pool (not per-entry)
   maxAttempts: 5,
@@ -202,6 +203,7 @@ async function loadArchivePuzzle() {
   const puzzle = await (await fetch(`puzzles/${id}.json`, { cache: 'no-store' })).json();
   puzzle._id = id;
   puzzle._mode = 'archive';
+  puzzle._preview = !!manifest.preview;
   puzzle._index = index;
   puzzle._total = manifest.puzzles.length;
   puzzle._manifest = manifest.puzzles;
@@ -216,26 +218,9 @@ async function loadDailyPuzzle() {
   const res = await fetch('puzzles/daily.json', { cache: 'no-store' });
   if (!res.ok) return null;
   const daily = await res.json();
-  const days = Object.keys(daily.days || {}).sort();
-  if (days.length === 0) return null;
-
-  const key = todayKey();
-  let usingKey = days.includes(key) ? key : null;
-  let usingFallback = false;
-  if (!usingKey) {
-    const past = days.filter((d) => d <= key);
-    usingKey = past.length ? past[past.length - 1] : days[days.length - 1];
-    usingFallback = true;
-  }
-
-  const dayEntry = daily.days[usingKey];
-  let tier = getDailyTierChoice();
-  const league = loadLeague();
-  if (tier === 'hard' && !league.hardUnlocked) tier = 'standard';
-  if (!dayEntry[tier]) tier = 'standard';
-  const id = dayEntry[tier];
-  if (!id) return null;
-
+  const choice = dailyChoice(daily.days || {}, todayKey(), getDailyTierChoice(), loadLeague().hardUnlocked);
+  if (!choice) return null;
+  const { key: usingKey, tier, id, stale: usingFallback } = choice;
   const puzzle = await (await fetch(`puzzles/${id}.json`, { cache: 'no-store' })).json();
   const manifest = await (await fetch('puzzles/manifest.json', { cache: 'no-store' })).json();
   puzzle._id = id;
@@ -243,7 +228,7 @@ async function loadDailyPuzzle() {
   puzzle._dailyKey = usingKey;
   puzzle._tier = tier;
   puzzle._usingFallback = usingFallback;
-  puzzle._hasHardToday = !!dayEntry.hard;
+  puzzle._hasHardToday = choice.hasHard;
   puzzle._manifest = manifest.puzzles;
   puzzle._index = manifest.puzzles.indexOf(id);
   puzzle._total = manifest.puzzles.length;
@@ -279,6 +264,10 @@ function switchDailyTier(tier) {
     showToast('Build a 5-day streak to unlock Hard');
     return;
   }
+  if (tier === 'hard' && !state.puzzle._hasHardToday) {
+    showToast('No Hard puzzle scheduled today');
+    return;
+  }
   setDailyTierChoice(tier);
   setViewMode('daily');
   location.reload();
@@ -309,7 +298,7 @@ function checkBonusUnlock() {
 
 function checkAllSolved() {
   if (state.puzzle.entries.every((_, i) => state.solved.has(i))) {
-    state.finishTime = Date.now();
+    state.finishTime ??= Date.now();
     showSolvedPanel();
     saveStreak();
     updateLeagueOnSolve();
@@ -323,14 +312,7 @@ function setActiveEntry(idx) {
   render();
 }
 
-// Cursor advances exactly one cell per keystroke and always overwrites
-// whatever's there — including a letter a crossing entry already placed.
-// Correct play reproduces the same letter at shared cells, so this is a
-// no-op visually; it also keeps keystroke count and cursor position in
-// exact lockstep with the answer. Filling the last cell no longer
-// auto-submits — Wordle mechanics call for an explicit Enter, which is
-// also what makes per-letter green/yellow/gray feedback meaningful (you
-// see it, then act on it, rather than it flashing past mid-keystroke).
+// Type full answers, but never erase a confirmed crossing.
 function typeLetter(letter) {
   if (state.submitting || state.failed) return;
   const entry = state.puzzle.entries[state.activeEntry];
@@ -338,7 +320,7 @@ function typeLetter(letter) {
   const cells = entryCells(entry);
   if (state.cursor >= cells.length) return;
   const { r, c } = cells[state.cursor];
-  state.letters[`${r},${c}`] = letter.toUpperCase();
+  if (!isCellLocked(r, c)) state.letters[r + ',' + c] = letter.toUpperCase();
   playTick();
   state.cursor = Math.min(state.cursor + 1, cells.length - 1);
   render();
@@ -352,11 +334,11 @@ function backspace() {
   const cells = entryCells(entry);
   const { r, c } = cells[state.cursor];
   if (state.letters[`${r},${c}`]) {
-    delete state.letters[`${r},${c}`];
+    if (!isCellLocked(r, c)) delete state.letters[`${r},${c}`];
   } else {
     state.cursor = Math.max(0, state.cursor - 1);
     const prev = cells[state.cursor];
-    delete state.letters[`${prev.r},${prev.c}`];
+    if (!isCellLocked(prev.r, prev.c)) delete state.letters[`${prev.r},${prev.c}`];
   }
   render();
   saveProgress();
@@ -534,6 +516,8 @@ function syncKbdHeight() {
 
 function renderGrid() {
   const grid = document.getElementById('grid');
+  grid.style.aspectRatio = state.cols + ' / ' + state.rows;
+  grid.style.setProperty('--grid-ratio', state.cols / state.rows);
   grid.style.gridTemplateColumns = `repeat(${state.cols}, 1fr)`;
   grid.style.gridTemplateRows = `repeat(${state.rows}, 1fr)`;
   grid.innerHTML = '';
@@ -658,6 +642,10 @@ function renderActiveClue() {
   const text = document.getElementById('active-clue-text');
   const label = `${entry.number} ${entry.direction.toUpperCase()}${entry.bonus ? ' · BONUS' : ''} · (${entry.answer.length})`;
   tag.textContent = label;
+  const hint = document.getElementById('hint');
+  hint.hidden = !entry.guide;
+  hint.disabled = state.submitting;
+  hint.textContent = state.solved.has(state.activeEntry) ? 'Why?' : 'Hint';
   text.textContent = entry.clue.replace(/\s*\(\d+\)\s*$/, '');
 }
 
@@ -714,14 +702,34 @@ function renderClueList() {
       ? '🔒 solve the other five to reveal'
       : `${entry.clue}`;
     li.append(num, txt);
-    if (!isLocked) li.addEventListener('click', () => setActiveEntry(idx));
+    if (!isLocked) {
+      if (entry.guide && (state.solved.has(idx) || state.failed)) {
+        const why = document.createElement('button');
+        why.type = 'button';
+        why.className = 'coach-action';
+        why.textContent = 'Why?';
+        why.addEventListener('click', () => coach(idx));
+        li.appendChild(why);
+      } else {
+        li.tabIndex = 0;
+        li.setAttribute('role', 'button');
+        li.addEventListener('click', () => setActiveEntry(idx));
+        li.addEventListener('keydown', ev => {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            ev.stopPropagation();
+            setActiveEntry(idx);
+          }
+        });
+      }
+    }
     list.appendChild(li);
   };
 
   addHeading('ACROSS');
-  across.forEach(addEntry);
+  across.sort((a,b) => state.puzzle.entries[a].number - state.puzzle.entries[b].number).forEach(addEntry);
   addHeading('DOWN');
-  down.forEach(addEntry);
+  down.sort((a,b) => state.puzzle.entries[a].number - state.puzzle.entries[b].number).forEach(addEntry);
 }
 
 function renderKeyboard() {
@@ -752,7 +760,7 @@ function showSolvedPanel() {
   const elapsed = Math.max(0, Math.round((state.finishTime - state.startTime) / 1000));
   const mm = Math.floor(elapsed / 60);
   const ss = String(elapsed % 60).padStart(2, '0');
-  document.getElementById('solved-time').textContent = `${mm}:${ss} · no reveals`;
+  document.getElementById('solved-time').textContent = `${mm}:${ss} · ${assistance()}`;
   const bonusEntry = state.puzzle.entries[bonusEntryIndex()];
   document.getElementById('solved-bonus-line').textContent = bonusEntry
     ? `✦ bonus word found: ${bonusEntry.answer}`
@@ -785,9 +793,8 @@ function showFailPanel() {
 }
 
 function shareResult() {
-  const bonusEntry = state.puzzle.entries[bonusEntryIndex()];
   const squares = state.puzzle.entries.map((e) => (e.bonus ? '🟨' : '🟩')).join('');
-  const text = `QUYPTICK ${state.puzzle._id}\n${squares}\nBonus word: ${bonusEntry ? bonusEntry.answer : ''}`;
+  const text = `QUYPTICK ${state.puzzle._id}\n${squares}\n${assistance()}`;
   if (navigator.clipboard) {
     navigator.clipboard.writeText(text).then(() => showToast('Copied result to clipboard'));
   } else {
@@ -820,6 +827,8 @@ function saveProgress() {
       bonusUnlocked: state.bonusUnlocked,
       startTime: state.startTime,
       letterStatus: state.letterStatus,
+      help: state.help,
+      finishTime: state.finishTime,
       guessHistory: state.guessHistory,
       attemptsUsed: state.attemptsUsed,
       failed: state.failed,
@@ -849,8 +858,10 @@ function loadProgress() {
     state.startTime = saved.startTime || Date.now();
     state.letterStatus = saved.letterStatus || {};
     state.guessHistory = saved.guessHistory || {};
+    state.help = saved.help || {};
+    state.finishTime = saved.finishTime || null;
     state.attemptsUsed = saved.attemptsUsed || 0;
-    state.failed = !!saved.failed;
+    state.failed = !!saved.failed || state.attemptsUsed >= state.maxAttempts;
   } catch {
     state.startTime = Date.now();
   }
@@ -919,7 +930,7 @@ function isNextCalendarDay(prevKey, key) {
 // Archive play never touches league state: back-playing an old puzzle
 // isn't "today's" puzzle, so it can't be used to farm the streak.
 function updateLeagueOnSolve() {
-  if (state.puzzle._mode !== 'daily') return;
+  if (state.puzzle._mode !== 'daily' || state.puzzle._usingFallback) return;
   const league = loadLeague();
   const key = state.puzzle._dailyKey;
   if (league.lastCompletedDate === key) return; // already counted today
@@ -945,7 +956,7 @@ function updateLeagueOnSolve() {
 // the 3-fail demotion — unlike Wordle, a broken streak here can also take
 // away access, not just the badge.
 function updateLeagueOnFail() {
-  if (state.puzzle._mode !== 'daily' || state.puzzle._tier !== 'hard') return;
+  if (state.puzzle._mode !== 'daily' || state.puzzle._usingFallback || state.puzzle._tier !== 'hard') return;
   const league = loadLeague();
   const key = state.puzzle._dailyKey;
   if (league.lastHardResultDate === key) return; // already counted today
@@ -990,6 +1001,10 @@ function renderModeChrome() {
   document.getElementById('puzzle-nav').classList.toggle('hidden', isDaily);
   document.getElementById('archive-banner').classList.toggle('hidden', isDaily);
 
+  if (state.puzzle._preview) {
+    document.getElementById('archive-banner').classList.add('hidden');
+    document.getElementById('date-label').textContent = 'Playtest · ' + (state.puzzle._index + 1) + ' of ' + state.puzzle._total;
+  }
   if (!isDaily) return;
   const league = loadLeague();
   const standardTab = document.getElementById('tab-standard');
@@ -999,7 +1014,7 @@ function renderModeChrome() {
   hardTab.classList.toggle('locked', !league.hardUnlocked);
 
   document.getElementById('daily-status').textContent = state.puzzle._usingFallback
-    ? `catching up · ${state.puzzle._dailyKey}`
+    ? `Archive practice · ${state.puzzle._dailyKey}`
     : 'today';
 }
 
@@ -1070,8 +1085,72 @@ function setupMenu() {
   });
 }
 
+function assistance() {
+  const records = Object.values(state.help);
+  const answers = records.filter(r => r.step === 6).length;
+  if (answers) return answers + (answers === 1 ? ' answer shown' : ' answers shown');
+  if (records.some(r => r.letter)) return 'letter help';
+  return records.length ? 'with hints' : 'unassisted';
+}
+
+function coach(idx) {
+  const entry = state.puzzle.entries[idx];
+  const guide = entry.guide;
+  const done = state.solved.has(idx) || state.failed;
+  if (!guide || state.submitting || (entry.bonus && !state.bonusUnlocked && !state.failed)) return;
+  const dialog = document.getElementById('coach');
+  const steps = document.getElementById('steps');
+  const more = document.getElementById('more');
+  const record = done ? {step: 6} : (state.help[idx] ??= {step: 1});
+  const label = entry.number + ' ' + entry.direction;
+  document.getElementById('coach-title').textContent = entry.clue;
+  function draw() {
+    steps.replaceChildren();
+    const level = record.step;
+    document.getElementById('coach-ref').textContent = label + (level === 6 ? ' · Explained' : ' · Hint ' + level + ' of 5');
+    function row(title, message) {
+      const p = document.createElement('p');
+      const tag = document.createElement('strong');
+      tag.textContent = title;
+      p.append(tag, document.createTextNode(message));
+      steps.append(p);
+    }
+    const titles = ['Technique','What to notice','Definition','How to start'];
+    if (level === 6) {
+      row('Answer',entry.answer);
+      row(guide.technique, guide.explanation);
+      if (guide.indicator) row('Signal',guide.indicator);
+      if (entry.device !== 'cryptic') row('Definition',guide.definition);
+      if (['charade','container','homophone','substitution'].includes(entry.device)) row('Wordplay', guide.hints[3]);
+    } else {
+      guide.hints.slice(0,level).forEach((text,i) => row(titles[i], text));
+      if (level === 5) row('One letter',record.letter);
+    }
+    more.hidden = level === 6;
+    more.textContent = level === 5 ? 'Show answer and explanation' : level === 4 ? 'Reveal one letter' : 'Next hint';
+    if (!done) saveProgress();
+  }
+  more.onclick = () => {
+    if (record.step >= 6) return;
+    if (++record.step === 5) {
+      const known = state.guessHistory[idx] || [];
+      const cell = entryCells(entry).find(({r,c,i}) =>
+        state.letters[r + ',' + c] !== entry.answer[i] && !known.some(g => g.statuses[i] === 'green'));
+      record.letter = cell ? 'Letter ' + (cell.i+1) + ' is ' + entry.answer[cell.i] + '.' : 'You have already found every letter.';
+    }
+    draw();
+    dialog.scrollTop = dialog.scrollHeight;
+  };
+  draw();
+  dialog.showModal();
+}
+
 function setupInput() {
+  document.getElementById('hint').addEventListener('click', () => coach(state.activeEntry));
   document.addEventListener('keydown', (e) => {
+    if (document.getElementById('coach').open || document.getElementById('menu-overlay').classList.contains('show')) return;
+    if (e.key === 'Enter' && e.target.closest('button')) return;
+    if (/^[a-z]$/i.test(e.key) && e.target.closest('button')) e.target.blur();
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (/^[a-zA-Z]$/.test(e.key)) {
       typeLetter(e.key);
@@ -1129,7 +1208,7 @@ async function main() {
   render();
 
   if (puzzle.entries.every((_, i) => state.solved.has(i))) {
-    state.finishTime = Date.now();
+    state.finishTime ??= Date.now();
     showSolvedPanel();
   } else if (state.failed) {
     // Reloading a failed puzzle — the reveal already rendered flat (no
