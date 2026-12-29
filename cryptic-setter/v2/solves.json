@@ -1,0 +1,721 @@
+[
+  {
+    "id": 1,
+    "guess": "DANGER",
+    "alternatives": [],
+    "confidence": 0.99,
+    "parse": "‘Dug up’ rearranges GARDEN to give a risk.",
+    "difficulty": 2,
+    "noviceIssue": "‘Dug up’ can look like a reversal cue."
+  },
+  {
+    "id": 2,
+    "guess": "ELBOW",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "‘Dislocated’ rearranges BELOW into a joint.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 3,
+    "guess": "CARTHORSE",
+    "alternatives": [],
+    "confidence": 0.99,
+    "parse": "‘Playing’ rearranges ORCHESTRA into a farm workhorse.",
+    "difficulty": 3,
+    "noviceIssue": "The nine-letter anagram is longer and some may write it as two words."
+  },
+  {
+    "id": 4,
+    "guess": "RESCUE",
+    "alternatives": [],
+    "confidence": 0.98,
+    "parse": "‘Broadcast’ scatters the letters of SECURE to give ‘save’.",
+    "difficulty": 3,
+    "noviceIssue": "‘Broadcast’ may suggest a soundalike."
+  },
+  {
+    "id": 5,
+    "guess": "LISTEN",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "‘For a change’ rearranges SILENT to mean ‘pay attention’.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 6,
+    "guess": "NIGHT",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "‘Strange’ rearranges THING into the time after sunset.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 7,
+    "guess": "EARTH",
+    "alternatives": [],
+    "confidence": 0.99,
+    "parse": "A ‘change of’ HEART gives EARTH, meaning ground.",
+    "difficulty": 2,
+    "noviceIssue": "‘Change of heart’ may point to swapping a middle letter."
+  },
+  {
+    "id": 8,
+    "guess": "DESERT",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "‘Uneasily’ rearranges RESTED into what the Sahara is.",
+    "difficulty": 2,
+    "noviceIssue": ""
+  },
+  {
+    "id": 9,
+    "guess": "STREAM",
+    "alternatives": [],
+    "confidence": 0.99,
+    "parse": "MASTER in a new arrangement gives ‘broadcast’ online.",
+    "difficulty": 2,
+    "noviceIssue": "Think of ‘broadcast’ as a verb."
+  },
+  {
+    "id": 10,
+    "guess": "STEAM",
+    "alternatives": [],
+    "confidence": 0.99,
+    "parse": "‘Working’ rearranges TEAMS to complete ‘a head of steam’.",
+    "difficulty": 2,
+    "noviceIssue": "The definition relies on the expression ‘work up a head of steam’."
+  },
+  {
+    "id": 11,
+    "guess": "SILVER",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "‘Twisted’ rearranges SLIVER into a precious metal.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 12,
+    "guess": "SPRING",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "A season and a sudden leap.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 13,
+    "guess": "MATCH",
+    "alternatives": [],
+    "confidence": 0.99,
+    "parse": "You can strike a match and play a match.",
+    "difficulty": 1,
+    "noviceIssue": "‘Before’ links the two senses."
+  },
+  {
+    "id": 14,
+    "guess": "COURT",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "To court is to woo. Tennis is played on a court.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 15,
+    "guess": "FAIR",
+    "alternatives": [],
+    "confidence": 0.99,
+    "parse": "Fair means reasonable. A fair may have a big wheel.",
+    "difficulty": 2,
+    "noviceIssue": "A big wheel is a fairground ride."
+  },
+  {
+    "id": 16,
+    "guess": "BARK",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "A dog’s sound and the outer layer of a tree.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 17,
+    "guess": "TIP",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "A piece of advice and a waiter’s gratuity.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 18,
+    "guess": "PITCH",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "A sales presentation and a football field.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 19,
+    "guess": "CURRENT",
+    "alternatives": [],
+    "confidence": 0.99,
+    "parse": "Current means present. A strong current can endanger a swimmer.",
+    "difficulty": 2,
+    "noviceIssue": "‘Present’ is an adjective here."
+  },
+  {
+    "id": 20,
+    "guess": "CHANGE",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "To alter and the loose coins in a pocket.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 21,
+    "guess": "LIGHT",
+    "alternatives": [],
+    "confidence": 0.99,
+    "parse": "Light means easy to carry. A lamp is a light.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 22,
+    "guess": "MINT",
+    "alternatives": [],
+    "confidence": 0.99,
+    "parse": "An herb and a fortune, as in ‘worth a mint’.",
+    "difficulty": 2,
+    "noviceIssue": "The second sense depends on the idiom."
+  },
+  {
+    "id": 23,
+    "guess": "SOLE",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "Sole means only and names a fish.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 24,
+    "guess": "TRAIN",
+    "alternatives": [],
+    "confidence": 0.99,
+    "parse": "To coach is to train. A train can be a string of carriages.",
+    "difficulty": 2,
+    "noviceIssue": "Read ‘coach’ as a verb."
+  },
+  {
+    "id": 25,
+    "guess": "CARPET",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "CAR (motor) + PET (family favourite) gives a floor covering.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 26,
+    "guess": "SUNSET",
+    "alternatives": [],
+    "confidence": 0.99,
+    "parse": "SUN (star) + SET (ready) gives the end of daylight.",
+    "difficulty": 2,
+    "noviceIssue": "‘Set’ means ready as in ‘all set’."
+  },
+  {
+    "id": 27,
+    "guess": "RAINBOW",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "RAIN (shower) + BOW (bend at the waist) gives a colourful arc.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 28,
+    "guess": "BEDROCK",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "BED (place to sleep) + ROCK (stone) gives a foundation.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 29,
+    "guess": "POSTMAN",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "POST (job) + MAN (fellow) gives a letter carrier.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 30,
+    "guess": "OUTLAW",
+    "alternatives": [],
+    "confidence": 0.99,
+    "parse": "OUT (away from home) + LAW (rule) gives a fugitive.",
+    "difficulty": 2,
+    "noviceIssue": ""
+  },
+  {
+    "id": 31,
+    "guess": "LAPTOP",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "LAP (circuit) + TOP (best) gives a portable computer.",
+    "difficulty": 2,
+    "noviceIssue": "The possessive ending on ‘circuit’s’ adds no letters."
+  },
+  {
+    "id": 32,
+    "guess": "DOORMAT",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "An entrance rug and someone easily pushed around.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 33,
+    "guess": "FLOUR",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "FLOWER (bloom) sounds like the baking ingredient FLOUR.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 34,
+    "guess": "KNIGHT",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "NIGHT (hours of darkness) sounds like an armoured rider.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 35,
+    "guess": "PEACE",
+    "alternatives": [
+      "PIECE"
+    ],
+    "confidence": 0.95,
+    "parse": "PIECE (slice of cake) sounds like PEACE (quiet).",
+    "difficulty": 2,
+    "noviceIssue": "Both spellings fit the length. ‘We hear’ most naturally applies to the slice."
+  },
+  {
+    "id": 36,
+    "guess": "BRAKE",
+    "alternatives": [
+      "BREAK"
+    ],
+    "confidence": 0.77,
+    "parse": "BREAK (a rest) sounds like BRAKE (bring to a stop).",
+    "difficulty": 3,
+    "noviceIssue": "BREAK also fits ‘stop’ and ‘rest’. The homophone cue favours BRAKE, but a crossing would help."
+  },
+  {
+    "id": 37,
+    "guess": "CEREAL",
+    "alternatives": [
+      "SERIAL"
+    ],
+    "confidence": 0.95,
+    "parse": "SERIAL (drama in instalments) sounds like the breakfast food CEREAL.",
+    "difficulty": 2,
+    "noviceIssue": "Both spellings have six letters and ‘sounds like’ falls between them."
+  },
+  {
+    "id": 38,
+    "guess": "STEEL",
+    "alternatives": [
+      "STEAL"
+    ],
+    "confidence": 0.96,
+    "parse": "STEAL (nick) sounds like the metal STEEL.",
+    "difficulty": 2,
+    "noviceIssue": "Both spellings have five letters. ‘Reportedly’ most naturally goes with ‘nick’."
+  },
+  {
+    "id": 39,
+    "guess": "WEIGHT",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "WAIT (delay) sounds like WEIGHT (heaviness).",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 40,
+    "guess": "DRAWER",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "Send REWARD backwards to get a desk compartment.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 41,
+    "guess": "WOLF",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "Read FLOW backwards to get a predator.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 42,
+    "guess": "LOOT",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "Reverse TOOL to get ‘plunder’.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 43,
+    "guess": "GOLF",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "FLOG backwards gives a sport played with clubs.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 44,
+    "guess": "LEVER",
+    "alternatives": [],
+    "confidence": 0.99,
+    "parse": "Read REVEL backwards to get a bar used for leverage.",
+    "difficulty": 2,
+    "noviceIssue": "‘Bar’ means a rigid rod here."
+  },
+  {
+    "id": 45,
+    "guess": "DESSERTS",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "Reverse STRESSED to get puddings.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 46,
+    "guess": "PIANO",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "Hidden across EthioPIAN Orchestra is an instrument.",
+    "difficulty": 2,
+    "noviceIssue": "The answer crosses a word boundary."
+  },
+  {
+    "id": 47,
+    "guess": "ANGEL",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "A heavenly figure is hidden in Los ANGELes.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 48,
+    "guess": "TIGER",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "The predator is hidden in anTI-GERm.",
+    "difficulty": 1,
+    "noviceIssue": "Ignore the hyphen."
+  },
+  {
+    "id": 49,
+    "guess": "OLIVE",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "The fruit is hidden across twO LIVEr.",
+    "difficulty": 2,
+    "noviceIssue": "The answer crosses a word boundary."
+  },
+  {
+    "id": 50,
+    "guess": "LEMON",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "The fruit is hidden across doubLE MONey.",
+    "difficulty": 2,
+    "noviceIssue": ""
+  },
+  {
+    "id": 51,
+    "guess": "SPOT",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "‘Notice’ is hidden across thiS POTtery.",
+    "difficulty": 2,
+    "noviceIssue": ""
+  },
+  {
+    "id": 52,
+    "guess": "COAST",
+    "alternatives": [],
+    "confidence": 0.99,
+    "parse": "COST (price) includes A to give a stretch of shoreline.",
+    "difficulty": 3,
+    "noviceIssue": "The small word ‘a’ supplies a letter. ‘Includes’ may suggest a hidden word."
+  },
+  {
+    "id": 53,
+    "guess": "PAINT",
+    "alternatives": [],
+    "confidence": 0.99,
+    "parse": "Insert A (first of amber) into PINT to get ‘decorate’.",
+    "difficulty": 2,
+    "noviceIssue": "‘A dash of’ suggests taking just the first letter."
+  },
+  {
+    "id": 54,
+    "guess": "EIGHT",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "Drop the leading W from WEIGHT to get a number.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 55,
+    "guess": "ANGER",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "Remove the head D of DANGER to get fury.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 56,
+    "guess": "TABLE",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "STABLE without the first letter S gives a piece of furniture.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 57,
+    "guess": "PLAN",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "Cut the final E off PLANE to get a scheme.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 58,
+    "guess": "MILE",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "Remove the opening S from SMILE to get a distance.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 59,
+    "guess": "RAIN",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "Remove the leading T from TRAIN to get a shower.",
+    "difficulty": 1,
+    "noviceIssue": "The ‘engine’ stands for the first letter."
+  },
+  {
+    "id": 60,
+    "guess": "STAR",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "The initials of Shooting The Action Replay give a lead actor.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 61,
+    "guess": "BEAR",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "The initials of Bad Excuses And Rudeness give ‘put up with’.",
+    "difficulty": 2,
+    "noviceIssue": "Include ‘and’ in the initials."
+  },
+  {
+    "id": 62,
+    "guess": "RUST",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "The initials of Ruining Untreated Steel Tanks give corrosion.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 63,
+    "guess": "LION",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "The initials of Lurking In Our Neighbourhood give a big cat.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 64,
+    "guess": "ECHO",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "The initials of Everyone Calls Hello Outside give a returning sound.",
+    "difficulty": 1,
+    "noviceIssue": "‘Returning’ belongs to the definition and can look like a reversal cue."
+  },
+  {
+    "id": 65,
+    "guess": "TEA",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "The final letters of aT thE spA give a drink.",
+    "difficulty": 3,
+    "noviceIssue": "‘To finish’ applies to all three words."
+  },
+  {
+    "id": 66,
+    "guess": "COIN",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "Replace R (right) in CORN with I (one) to get money.",
+    "difficulty": 2,
+    "noviceIssue": "Requires R for right and Roman I for one."
+  },
+  {
+    "id": 67,
+    "guess": "HONEY",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "Replace M in MONEY with H, the head of household, to get something sweet.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 68,
+    "guess": "SCARE",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "Move the last S of CARES to the front to get a fright.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 69,
+    "guess": "NEEDLE",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "A needle has one eye for thread and cannot see.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 70,
+    "guess": "MIRROR",
+    "alternatives": [],
+    "confidence": 0.99,
+    "parse": "The reflection of a left hand looks like a right hand.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 71,
+    "guess": "POSTCODE",
+    "alternatives": [],
+    "confidence": 0.99,
+    "parse": "A British postcode uses letters and numbers to direct mail.",
+    "difficulty": 1,
+    "noviceIssue": "The clue assumes the British postal term."
+  },
+  {
+    "id": 72,
+    "guess": "CAT",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "Take the odd positions 1, 3 and 5 of CrAfT to get a pet.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 73,
+    "guess": "TRAP",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "Turn PART round to get ‘catch’.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 74,
+    "guess": "GRIN",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "Stop GRIND one letter early to get a smile.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 75,
+    "guess": "SHORE",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "Insert R (river) into SHOE to get a beach.",
+    "difficulty": 2,
+    "noviceIssue": "R stands for river."
+  },
+  {
+    "id": 76,
+    "guess": "BLOAT",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "Insert L (litre) into BOAT to get ‘swell’.",
+    "difficulty": 2,
+    "noviceIssue": "L stands for litre."
+  },
+  {
+    "id": 77,
+    "guess": "BEAST",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "BEST (finest) houses A to give a wild animal.",
+    "difficulty": 2,
+    "noviceIssue": "The article ‘a’ supplies the inserted letter."
+  },
+  {
+    "id": 78,
+    "guess": "PLATE",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "Insert L (first of lettuce) into PATE to get a dish.",
+    "difficulty": 2,
+    "noviceIssue": "‘A little lettuce’ supplies L."
+  },
+  {
+    "id": 79,
+    "guess": "SPEAR",
+    "alternatives": [],
+    "confidence": 0.99,
+    "parse": "Insert E (energy) into SPAR (wooden pole) to get a weapon.",
+    "difficulty": 3,
+    "noviceIssue": "Requires E for energy and the less familiar word ‘spar’ for a pole."
+  }
+]
