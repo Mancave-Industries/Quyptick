@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Rebuilds app/puzzles/daily.json — the date -> puzzle mapping the game's
+// Stages a proposed calendar at dist/calendar-proposal.json — the date -> puzzle mapping the game's
 // daily mode reads — from whatever puzzle files exist on disk.
 // Run with: npx tsx scripts/scheduleDaily.ts [hardEveryNDays] [startDate]
 //
@@ -11,11 +11,11 @@
 // instead, spacing the hard ones through the run so most days are an
 // ordinary puzzle and a harder one turns up periodically.
 
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const PUZZLES_DIR = join(process.cwd(), '..', 'app', 'puzzles');
-const DAILY_PATH = join(PUZZLES_DIR, 'daily.json');
+const DAILY_PATH = join(process.cwd(), 'dist', 'calendar-proposal.json');
 
 const HARD_EVERY_N_DAYS = Number(process.argv[2] ?? '4');
 const START = process.argv[3] ?? new Date().toISOString().slice(0, 10);
@@ -44,32 +44,25 @@ function main() {
     process.exit(1);
   }
 
-  // One puzzle per day. Standard fills the run; every Nth day swaps in a
-  // hard one instead, so the harder puzzles are spread through rather than
-  // clustered at the start or doubled up alongside every standard day.
-  const days: Record<string, { standard?: string; hard?: string }> = {};
-  let s = 0;
+  // Never replace a Standard day with Hard. The v2 release tool owns
+  // date collision checks and refuses to overwrite historical IDs.
+  if (!Number.isInteger(HARD_EVERY_N_DAYS) || HARD_EVERY_N_DAYS < 1)
+    throw new Error('Expected a positive interval');
+  const days: Record<string, { standard: string; hard?: string }> = {};
   let h = 0;
-  let day = 0;
-
-  while (s < standard.length || h < hard.length) {
-    const date = addDays(START, day);
-    const wantHard = (day + 1) % HARD_EVERY_N_DAYS === 0;
-
-    if (wantHard && h < hard.length) days[date] = { hard: hard[h++] };
-    else if (s < standard.length) days[date] = { standard: standard[s++] };
-    else if (h < hard.length) days[date] = { hard: hard[h++] };
-
-    day++;
-    if (day > 3650) throw new Error('Refusing to schedule more than 10 years out');
+  for (const [i, id] of standard.entries()) {
+    const date = addDays(START, i);
+    days[date] = { standard: id };
+    if ((i+1) % HARD_EVERY_N_DAYS === 0 && h < hard.length) days[date].hard = hard[h++];
   }
-
+  if (h < hard.length) console.warn('Hard puzzles awaiting a Standard date', hard.length - h);
+  mkdirSync(join(process.cwd(), 'dist'), {recursive: true});
   writeFileSync(DAILY_PATH, JSON.stringify({ days }, null, 2) + '\n');
 
   const dates = Object.keys(days).sort();
   const hardDates = dates.filter((d) => days[d].hard);
   console.log(`Scheduled ${dates.length} days: ${dates[0]} -> ${dates[dates.length - 1]}`);
-  console.log(`  ${standard.length} standard, ${hard.length} hard (a hard one every ${HARD_EVERY_N_DAYS} days)`);
+  console.log(`  ${standard.length} standard, ${h} hard (a hard one every ${HARD_EVERY_N_DAYS} days)`);
   console.log(`  hard days: ${hardDates.join(', ')}`);
 }
 

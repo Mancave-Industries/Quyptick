@@ -2,12 +2,12 @@
 // Assembles new QUYPTICK puzzles from the clue bank: solves a valid 6-word
 // interlocking grid, reuses an existing bank clue for each answer where
 // one exists, generates a fresh one (real LLM call, verified same as
-// everything else) where it doesn't, and writes app/puzzles/<id>.json +
+// everything else) where it doesn't, and writes dist/legacy/<id>.json +
 // updates the manifest. Run with:
 //   npx tsx src/assemble/assemblePuzzles.ts [count] [standard|hard]
 // tier defaults to "standard" if omitted.
 
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fillTemplate } from './fillTemplate.js';
 import { GRID_TEMPLATES, type GridTemplate } from './gridTemplates.js';
@@ -44,7 +44,7 @@ function templateOrderFor(puzzleNumber: number): GridTemplate[] {
 
 if (existsSync('.env')) process.loadEnvFile('.env');
 
-const PUZZLES_DIR = join(process.cwd(), '..', 'app', 'puzzles');
+const PUZZLES_DIR = join(process.cwd(), 'dist', 'legacy');
 const MANIFEST_PATH = join(PUZZLES_DIR, 'manifest.json');
 const DAILY_PATH = join(PUZZLES_DIR, 'daily.json');
 
@@ -176,15 +176,7 @@ function cappedDevices(
   );
 }
 
-// homophone/doubleDefinition clues always land in review-queue.json first
-// (they're tier 3 — see devices/index.ts) and need an explicit human
-// approval step (clueBank.ts's approveFromReviewQueue) before a real puzzle
-// can use them. Every other device's review-queue entries (a definition
-// that didn't clear WordNet) stay reusable as before — this restriction is
-// specifically about gating the two judgement devices, not review status
-// in general.
-const TIER3_GATED_DEVICES: DeviceType[] = ['homophone', 'doubleDefinition'];
-
+// All devices require approval. The review queue is never a fallback.
 // Reversal/alternates can mechanically construct for well under 1% of
 // words (measured: 0.8%/0.5% at length 6) — real words whose reverse (or
 // every-other-letter) is ALSO a real word are just rare, and these
@@ -346,12 +338,12 @@ function loadUsedAnswers(): Set<string> {
 // on every call since the bank grows as this run's own attempts succeed.
 function loadBankAnswers(): Set<string> {
   const answers = new Set<string>();
-  for (const file of ['clues.json', 'review-queue.json']) {
+  for (const file of ['clues.json']) {
     const path = join(process.cwd(), 'src', 'data', 'bank', file);
     if (!existsSync(path)) continue;
     const list: Clue[] = JSON.parse(readFileSync(path, 'utf8'));
     for (const clue of list) {
-      if (file === 'review-queue.json' && TIER3_GATED_DEVICES.includes(clue.device)) continue;
+      if (!clue.verified || clue.reviewRequired) continue;
       answers.add(clue.answer.toUpperCase());
     }
   }
@@ -368,13 +360,13 @@ function loadBankAnswers(): Set<string> {
 // generating a fresh one first.
 function loadBankClue(answer: string, avoidDevices: DeviceType[] = []): Clue | null {
   let fallback: Clue | null = null;
-  for (const file of ['clues.json', 'review-queue.json']) {
+  for (const file of ['clues.json']) {
     const path = join(process.cwd(), 'src', 'data', 'bank', file);
     if (!existsSync(path)) continue;
     const list: Clue[] = JSON.parse(readFileSync(path, 'utf8'));
     for (const clue of list) {
       if (clue.answer.toUpperCase() !== answer.toUpperCase()) continue;
-      if (file === 'review-queue.json' && TIER3_GATED_DEVICES.includes(clue.device)) continue;
+      if (!clue.verified || clue.reviewRequired) continue;
       if (!avoidDevices.includes(clue.device as DeviceType)) return clue;
       if (!fallback) fallback = clue;
     }
@@ -449,7 +441,8 @@ async function getOrGenerateClue(
       console.log(`  ${answer}: ✗ generation failed`);
       return null;
     }
-    appendToBank(result.clue);
+    const saved = appendToBank(result.clue);
+    if (saved.destination !== 'bank' || !result.clue.verified || result.clue.reviewRequired) return null;
     return { clue: result.clue.surface, device: result.clue.device };
   } catch (err) {
     // A malformed model response or transient API error shouldn't crash
@@ -562,6 +555,7 @@ async function assembleOne(
 }
 
 async function main() {
+  mkdirSync(PUZZLES_DIR, {recursive: true});
   const count = Number(process.argv[2] ?? '3');
   const tierArg = process.argv[3] ?? 'standard';
   if (tierArg !== 'standard' && tierArg !== 'hard') {
