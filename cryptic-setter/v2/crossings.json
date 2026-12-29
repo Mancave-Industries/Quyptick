@@ -1,0 +1,602 @@
+[
+  {
+    "id": 64,
+    "mask": "...O",
+    "guess": "ECHO",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "The initials of Everyone Calls Hello Outside give a returning sound.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 12,
+    "mask": "...I.G",
+    "guess": "SPRING",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "A season and a sudden leap are both a spring.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 1,
+    "mask": "...G.R",
+    "guess": "DANGER",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "“Dug up” asks for an anagram of GARDEN meaning risk.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 49,
+    "mask": "O.I.E",
+    "guess": "OLIVE",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "The fruit is hidden in twO LIVEr.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 61,
+    "mask": ".E.R",
+    "guess": "BEAR",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "The first letters of Bad Excuses And Rudeness give a verb meaning put up with.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 77,
+    "mask": ".E.S.",
+    "guess": "BEAST",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "BEST means finest. Put A inside to get a wild animal.",
+    "difficulty": 2,
+    "noviceIssue": ""
+  },
+  {
+    "id": 23,
+    "mask": "...E",
+    "guess": "SOLE",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "Sole means only and is also an edible fish.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 29,
+    "mask": "...T..N",
+    "guess": "POSTMAN",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "POST for job plus MAN for fellow gives the person bringing letters.",
+    "difficulty": 2,
+    "noviceIssue": ""
+  },
+  {
+    "id": 8,
+    "mask": ".E.E.T",
+    "guess": "DESERT",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "“Uneasily” signals an anagram of RESTED. The Sahara is an example.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 46,
+    "mask": "...N.",
+    "guess": "PIANO",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "The instrument spans EthioPIAN Orchestra.",
+    "difficulty": 2,
+    "noviceIssue": "Look across the word boundary."
+  },
+  {
+    "id": 38,
+    "mask": "...E.",
+    "guess": "STEEL",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "The metal sounds like STEAL, meaning nick.",
+    "difficulty": 1,
+    "noviceIssue": "Nick means steal in informal British English."
+  },
+  {
+    "id": 71,
+    "mask": ".O.T.O..",
+    "guess": "POSTCODE",
+    "alternatives": [],
+    "confidence": 0.99,
+    "parse": "A British postcode uses letters and numbers to route letters to an area.",
+    "difficulty": 2,
+    "noviceIssue": "The two senses of letters supply the joke. There is no separate word construction."
+  },
+  {
+    "id": 21,
+    "mask": "..G.T",
+    "guess": "LIGHT",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "Light means easy to carry and can also mean a lamp.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 54,
+    "mask": "E.G.T",
+    "guess": "EIGHT",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "Drop the leading W from WEIGHT to get a number.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 30,
+    "mask": "..T.A.",
+    "guess": "OUTLAW",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "OUT means away from home and LAW means rule. Together they give a fugitive.",
+    "difficulty": 2,
+    "noviceIssue": ""
+  },
+  {
+    "id": 44,
+    "mask": ".E...",
+    "guess": "LEVER",
+    "alternatives": [],
+    "confidence": 0.99,
+    "parse": "Reverse REVEL to get a bar used to move something.",
+    "difficulty": 2,
+    "noviceIssue": "Bar suggests a pub on first reading. REVEL fits the mask too, but the reversal points to LEVER."
+  },
+  {
+    "id": 65,
+    "mask": "T.A",
+    "guess": "TEA",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "The final letters of aT thE spA spell the drink.",
+    "difficulty": 2,
+    "noviceIssue": "Take the last letter of each of the three words."
+  },
+  {
+    "id": 2,
+    "mask": ".L.O.",
+    "guess": "ELBOW",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "“Dislocated” signals an anagram of BELOW giving a joint.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 60,
+    "mask": ".T..",
+    "guess": "STAR",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "The first letters of Shooting The Action Replay give a lead actor.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 15,
+    "mask": ".A..",
+    "guess": "FAIR",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "Fair means reasonable. A big wheel is a ride at a fair.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 53,
+    "mask": "P...T",
+    "guess": "PAINT",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "Insert A, the first letter of amber, into PINT to get a verb meaning decorate.",
+    "difficulty": 2,
+    "noviceIssue": "“A dash of” suggests the first letter without specifying it precisely."
+  },
+  {
+    "id": 35,
+    "mask": "P.A.E",
+    "guess": "PEACE",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "Quiet is PEACE, which sounds like PIECE, a slice of cake.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 7,
+    "mask": "E....",
+    "guess": "EARTH",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "A change of the letters in HEART gives EARTH, meaning ground.",
+    "difficulty": 2,
+    "noviceIssue": ""
+  },
+  {
+    "id": 70,
+    "mask": ".I.R.R",
+    "guess": "MIRROR",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "A left hand appears right-handed in a mirror.",
+    "difficulty": 1,
+    "noviceIssue": "This is a riddle, with no second route through wordplay."
+  },
+  {
+    "id": 57,
+    "mask": "...N",
+    "guess": "PLAN",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "Remove the final E of PLANE to get a scheme.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 6,
+    "mask": "N.G.T",
+    "guess": "NIGHT",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "“Strange” signals an anagram of THING giving the time after sunset.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 73,
+    "mask": ".R.P",
+    "guess": "TRAP",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "Read PART backwards to get a verb meaning catch.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 48,
+    "mask": "..G.R",
+    "guess": "TIGER",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "The predator is hidden in anTI-GERm, ignoring the hyphen.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 31,
+    "mask": "...T.P",
+    "guess": "LAPTOP",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "LAP for circuit plus TOP for best gives a portable computer.",
+    "difficulty": 2,
+    "noviceIssue": ""
+  },
+  {
+    "id": 24,
+    "mask": "T.A..",
+    "guess": "TRAIN",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "To coach is to train. A string of carriages is a train.",
+    "difficulty": 1,
+    "noviceIssue": "Read coach as a verb."
+  },
+  {
+    "id": 32,
+    "mask": ".O...A.",
+    "guess": "DOORMAT",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "An entrance rug and a person easily pushed around can both be called a doormat.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 68,
+    "mask": "..A.E",
+    "guess": "SCARE",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "Move the final S in CARES to the front to get a fright.",
+    "difficulty": 2,
+    "noviceIssue": ""
+  },
+  {
+    "id": 17,
+    "mask": "T..",
+    "guess": "TIP",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "A piece of advice and a reward for a waiter are both a tip.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 26,
+    "mask": "S...ET",
+    "guess": "SUNSET",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "SUN for star plus SET for ready gives the end of daylight.",
+    "difficulty": 2,
+    "noviceIssue": ""
+  },
+  {
+    "id": 52,
+    "mask": ".O.S.",
+    "guess": "COAST",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "COST, meaning price, contains A to make a stretch of shoreline.",
+    "difficulty": 2,
+    "noviceIssue": ""
+  },
+  {
+    "id": 74,
+    "mask": ".R.N",
+    "guess": "GRIN",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "End GRIND one letter early to get a smile.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 45,
+    "mask": ".E.SER..",
+    "guess": "DESSERTS",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "Reverse STRESSED to get puddings.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 59,
+    "mask": "R...",
+    "guess": "RAIN",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "Remove the first letter, the “engine”, of TRAIN to get a shower.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 75,
+    "mask": "S....",
+    "guess": "SHORE",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "Put R for river into SHOE to give a beach.",
+    "difficulty": 2,
+    "noviceIssue": "R is a conventional map abbreviation for river."
+  },
+  {
+    "id": 36,
+    "mask": "....E",
+    "guess": "BRAKE",
+    "alternatives": [],
+    "confidence": 0.99,
+    "parse": "To BRAKE is to slow or stop. It sounds like BREAK, a rest.",
+    "difficulty": 2,
+    "noviceIssue": "The crossing E selects BRAKE over BREAK. Braking can also mean slowing down."
+  },
+  {
+    "id": 4,
+    "mask": ".E....",
+    "guess": "RESCUE",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "“Broadcast” signals an anagram of SECURE meaning save.",
+    "difficulty": 2,
+    "noviceIssue": "Broadcast can suggest a sound clue, but here it means scattered."
+  },
+  {
+    "id": 19,
+    "mask": ".U.R.N.",
+    "guess": "CURRENT",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "Current means present and a strong current can endanger a swimmer.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 13,
+    "mask": "...C.",
+    "guess": "MATCH",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "You can strike a match, and a match is a game.",
+    "difficulty": 1,
+    "noviceIssue": "Before links the two meanings and adds no letters."
+  },
+  {
+    "id": 25,
+    "mask": "C.R...",
+    "guess": "CARPET",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "CAR for motor plus PET for family favourite gives a floor covering.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 56,
+    "mask": ".A...",
+    "guess": "TABLE",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "Remove the initial S of STABLE to get a piece of furniture.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 9,
+    "mask": "S.R.A.",
+    "guess": "STREAM",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "Rearrange MASTER to give a verb meaning broadcast.",
+    "difficulty": 2,
+    "noviceIssue": "Read broadcast as a verb for transmitting online."
+  },
+  {
+    "id": 79,
+    "mask": "S....",
+    "guess": "SPEAR",
+    "alternatives": [],
+    "confidence": 0.99,
+    "parse": "Insert E for energy into SPAR, a wooden pole, to make a weapon.",
+    "difficulty": 3,
+    "noviceIssue": "SPAR for a pole may be unfamiliar, and E is a standard physics abbreviation."
+  },
+  {
+    "id": 37,
+    "mask": ".E.E.L",
+    "guess": "CEREAL",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "The breakfast food sounds like SERIAL, a drama broadcast in instalments.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 34,
+    "mask": "....H.",
+    "guess": "KNIGHT",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "The armoured rider sounds like NIGHT, the hours of darkness.",
+    "difficulty": 1,
+    "noviceIssue": "The six-letter length chooses KNIGHT."
+  },
+  {
+    "id": 67,
+    "mask": "H..E.",
+    "guess": "HONEY",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "Replace the first letter of MONEY with H, the head of household, to get something sweet.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 11,
+    "mask": "..L.E.",
+    "guess": "SILVER",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "“Twisted” signals an anagram of SLIVER giving a precious metal.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 42,
+    "mask": "...T",
+    "guess": "LOOT",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "Reverse TOOL to get a word meaning plunder.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 78,
+    "mask": ".L.T.",
+    "guess": "PLATE",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "Put L, the first letter of lettuce, in PATE to get a dish.",
+    "difficulty": 2,
+    "noviceIssue": "“A little lettuce” suggests L without explicitly saying to take the first letter."
+  },
+  {
+    "id": 51,
+    "mask": "S.O.",
+    "guess": "SPOT",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "A verb meaning notice is hidden in thiS POTtery.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 28,
+    "mask": ".E...C.",
+    "guess": "BEDROCK",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "BED for a place to sleep plus ROCK for stone gives a foundation.",
+    "difficulty": 2,
+    "noviceIssue": ""
+  },
+  {
+    "id": 40,
+    "mask": "..A.E.",
+    "guess": "DRAWER",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "REWARD backwards is a desk compartment.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 47,
+    "mask": "A....",
+    "guess": "ANGEL",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "The heavenly figure is hidden in Los ANGELes.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 72,
+    "mask": "C.T",
+    "guess": "CAT",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "Take positions 1, 3 and 5 in CrAfT to get a pet.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  },
+  {
+    "id": 22,
+    "mask": "...T",
+    "guess": "MINT",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "Mint is a herb, and “a mint” can mean a fortune.",
+    "difficulty": 2,
+    "noviceIssue": "The money sense is idiomatic, as in “cost a mint”."
+  },
+  {
+    "id": 55,
+    "mask": "..G.R",
+    "guess": "ANGER",
+    "alternatives": [],
+    "confidence": 1,
+    "parse": "Remove the initial D of DANGER to get fury.",
+    "difficulty": 1,
+    "noviceIssue": ""
+  }
+]
