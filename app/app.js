@@ -321,6 +321,7 @@ function typeLetter(letter) {
   if (state.cursor >= cells.length) return;
   const { r, c } = cells[state.cursor];
   if (!isCellLocked(r, c)) state.letters[r + ',' + c] = letter.toUpperCase();
+  state.startTime ??= Date.now();
   playTick();
   state.cursor = Math.min(state.cursor + 1, cells.length - 1);
   render();
@@ -399,6 +400,7 @@ function submitEntry() {
   state.feedback = { entryIndex: idx, cells: feedbackCells };
   state.submitting = true;
   state.attemptsUsed += 1;
+  if (state.attemptsUsed >= state.maxAttempts) state.finishTime ??= Date.now();
   playWrong();
   render();
   flashShake();
@@ -644,8 +646,8 @@ function renderActiveClue() {
   tag.textContent = label;
   const hint = document.getElementById('hint');
   hint.hidden = !entry.guide;
-  hint.disabled = state.submitting;
-  hint.textContent = state.solved.has(state.activeEntry) ? 'Why?' : 'Hint';
+  hint.disabled = state.submitting || (!state.solved.has(state.activeEntry) && !state.help[state.activeEntry] && hintsUsed() >= 3);
+  hint.textContent = state.solved.has(state.activeEntry) ? 'Why?' : 'Hint · ' + (3 - hintsUsed()) + ' left';
   text.textContent = entry.clue.replace(/\s*\(\d+\)\s*$/, '');
 }
 
@@ -757,10 +759,7 @@ function showSolvedPanel() {
   document.getElementById('solved-panel').classList.add('show');
   document.getElementById('keyboard').style.display = 'none';
   syncKbdHeight();
-  const elapsed = Math.max(0, Math.round((state.finishTime - state.startTime) / 1000));
-  const mm = Math.floor(elapsed / 60);
-  const ss = String(elapsed % 60).padStart(2, '0');
-  document.getElementById('solved-time').textContent = `${mm}:${ss} · ${assistance()}`;
+  document.getElementById('solved-time').textContent = scoreLine();
   const bonusEntry = state.puzzle.entries[bonusEntryIndex()];
   document.getElementById('solved-bonus-line').textContent = bonusEntry
     ? `✦ bonus word found: ${bonusEntry.answer}`
@@ -792,14 +791,30 @@ function showFailPanel() {
   nextBtn.disabled = state.puzzle._total <= 1;
 }
 
-function shareResult() {
-  const squares = state.puzzle.entries.map((e) => (e.bonus ? '🟨' : '🟩')).join('');
-  const text = `QUYPTICK ${state.puzzle._id}\n${squares}\n${assistance()}`;
-  if (navigator.clipboard) {
-    navigator.clipboard.writeText(text).then(() => showToast('Copied result to clipboard'));
-  } else {
-    showToast(text);
+function hintsUsed() {
+  return Math.min(3, Object.values(state.help).reduce((n, r) => n + r.step, 0));
+}
+function elapsedTime() {
+  const total = state.startTime == null ? 0 :
+    Math.max(0, Math.floor(((state.finishTime ?? Date.now()) - state.startTime) / 1000));
+  const parts = [Math.floor(total / 60) % 60, total % 60];
+  if (total >= 3600) parts.unshift(Math.floor(total / 3600));
+  return parts.map(n => String(n).padStart(2, '0')).join(':');
+}
+function scoreLine() {
+  return '⏱ ' + elapsedTime() + ' · Hints ' + hintsUsed() + '/3';
+}
+async function shareResult() {
+  const squares = state.puzzle.entries.map(e => e.bonus ? '🟨' : '🟩').join('');
+  const text = `QUYPTICK ${state.puzzle._dailyKey || state.puzzle._id}\n${squares}\n${scoreLine()}\nhttps://mancaveindustries.store/Quyptick/\nhttps://mancaveindustries.store/`;
+  if (navigator.share) {
+    try { await navigator.share({text}); return; }
+    catch (error) { if (error.name === 'AbortError') return; }
   }
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast('Result copied');
+  } catch { window.prompt('Copy your result', text); }
 }
 
 function progressKey() {
@@ -839,7 +854,7 @@ function saveProgress() {
 function loadProgress() {
   const raw = localStorage.getItem(progressKey());
   if (!raw) {
-    state.startTime = Date.now();
+    state.startTime = null;
     return;
   }
   try {
@@ -849,13 +864,13 @@ function loadProgress() {
       // it rather than filling the current grid with answers from a
       // different puzzle.
       localStorage.removeItem(progressKey());
-      state.startTime = Date.now();
+      state.startTime = null;
       return;
     }
     state.letters = saved.letters || {};
     state.solved = new Set(saved.solved || []);
     state.bonusUnlocked = !!saved.bonusUnlocked;
-    state.startTime = saved.startTime || Date.now();
+    state.startTime = saved.startTime ?? null;
     state.letterStatus = saved.letterStatus || {};
     state.guessHistory = saved.guessHistory || {};
     state.help = saved.help || {};
@@ -863,7 +878,7 @@ function loadProgress() {
     state.attemptsUsed = saved.attemptsUsed || 0;
     state.failed = !!saved.failed || state.attemptsUsed >= state.maxAttempts;
   } catch {
-    state.startTime = Date.now();
+    state.startTime = null;
   }
 }
 
@@ -1101,13 +1116,15 @@ function coach(idx) {
   const dialog = document.getElementById('coach');
   const steps = document.getElementById('steps');
   const more = document.getElementById('more');
+  if (!done && !state.help[idx] && hintsUsed() >= 3) return;
+  if (!done) state.startTime ??= Date.now();
   const record = done ? {step: 6} : (state.help[idx] ??= {step: 1});
   const label = entry.number + ' ' + entry.direction;
   document.getElementById('coach-title').textContent = entry.clue;
   function draw() {
     steps.replaceChildren();
     const level = record.step;
-    document.getElementById('coach-ref').textContent = label + (level === 6 ? ' · Explained' : ' · Hint ' + level + ' of 5');
+    document.getElementById('coach-ref').textContent = label + (level === 6 ? ' · Explained' : ' · Hints used ' + hintsUsed() + '/3');
     function row(title, message) {
       const p = document.createElement('p');
       const tag = document.createElement('strong');
@@ -1126,18 +1143,16 @@ function coach(idx) {
       guide.hints.slice(0,level).forEach((text,i) => row(titles[i], text));
       if (level === 5) row('One letter',record.letter);
     }
-    more.hidden = level === 6;
-    more.textContent = level === 5 ? 'Show answer and explanation' : level === 4 ? 'Reveal one letter' : 'Next hint';
-    if (!done) saveProgress();
+    more.hidden = done || hintsUsed() >= 3;
+    more.textContent = 'Next hint';
+    if (!done) {
+      saveProgress();
+      document.getElementById('hint').textContent = 'Hint · ' + (3 - hintsUsed()) + ' left';
+    }
   }
   more.onclick = () => {
-    if (record.step >= 6) return;
-    if (++record.step === 5) {
-      const known = state.guessHistory[idx] || [];
-      const cell = entryCells(entry).find(({r,c,i}) =>
-        state.letters[r + ',' + c] !== entry.answer[i] && !known.some(g => g.statuses[i] === 'green'));
-      record.letter = cell ? 'Letter ' + (cell.i+1) + ' is ' + entry.answer[cell.i] + '.' : 'You have already found every letter.';
-    }
+    if (done || hintsUsed() >= 3) return;
+    record.step++;
     draw();
     dialog.scrollTop = dialog.scrollHeight;
   };
@@ -1197,6 +1212,10 @@ async function main() {
   state.cursor = 0;
   if (state.bonusUnlocked) document.getElementById('bonus-badge').classList.add('show');
 
+  const clock = document.getElementById('clock');
+  const tick = () => { clock.textContent = '⏱ ' + elapsedTime(); };
+  tick();
+  setInterval(tick, 500);
   setupInput();
   setupMenu();
   document.getElementById('prev-puzzle').addEventListener('click', () => goToPuzzle(puzzle._index - 1));
