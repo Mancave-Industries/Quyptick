@@ -115,7 +115,7 @@ export function balanced(g) {
   return (
     new Set(type).size >= 4 &&
     type.filter((t) => t === 'hidden').length <= 1 &&
-    type.filter((t) => t === 'anagram').length <= 2 &&
+    type.every((device) => type.filter((t) => t === device).length <= 2) &&
     g.every((c, k) => g.slice(0, k).every((p) => compatible(c, p))) &&
     g[0].difficulty <= 2 &&
     g.some((c) => c.wit >= 8)
