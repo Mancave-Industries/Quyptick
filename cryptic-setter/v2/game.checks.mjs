@@ -39,7 +39,7 @@ function game(data, stored = new Map()) {
         'state.puzzle={...data,_id:data.id,_mode:"archive"};',
         'state.cellMap=buildCellMap(data.entries).map;state.soundOn=false;loadProgress();',
         'state.activeEntry=nonBonusEntries().find(i=>!isEntrySolved(i))??bonusEntryIndex();',
-        '({state,typeLetter,submitEntry,backspace,setActiveEntry,coach,assistance,computeWordleFeedback})',
+        '({context:globalThis,elapsedTime,shareResult,state,typeLetter,submitEntry,backspace,setActiveEntry,coach,assistance,computeWordleFeedback})',
       ].join('\n'),
     context,
   );
@@ -78,19 +78,21 @@ for (const p of series)
     assert(reload.nodes.coach.open);
     assert.equal(reload.assistance(), 'unassisted');
   });
-test('five hints, answer reveal, storage and attempts', () => {
-  const p = series[0],
-    g = game(p);
+test('three shared hints survive reload and repeat views cost nothing', () => {
+  const g = game(series[0]);
+  assert.equal(g.state.startTime, null);
   g.coach(0);
-  for (let k = 0; k < 4; k++) g.nodes.more.onclick();
-  assert.equal(g.state.help[0].letter, 'Letter 1 is E.');
-  assert.equal(g.assistance(), 'letter help');
-  assert.equal(g.state.attemptsUsed, 0);
-  const next = game(p, g.stored);
-  next.coach(0);
+  g.nodes.more.onclick();
+  g.coach(1);
+  const next = game(series[0], g.stored);
+  next.coach(1);
   next.nodes.more.onclick();
-  assert.equal(next.assistance(), '1 answer shown');
-  assert.equal(next.state.solved.size, 0);
+  next.coach(2);
+  assert.equal(next.state.help[0].step, 2);
+  assert.equal(next.state.help[1].step, 1);
+  assert.equal(next.state.help[2], undefined);
+  assert.equal(next.state.attemptsUsed, 0);
+  assert.equal(next.state.startTime, g.state.startTime);
 });
 test('five wrong answers end the game even if reloaded during the last animation', () => {
   const p = series[0],
@@ -145,4 +147,30 @@ test('backspace can cross a solved letter without changing it', () => {
   for (const ch of 'LIVE') g.typeLetter(ch);
   g.submitEntry();
   assert(g.state.solved.has(3));
+});
+test('time freezes through reload and both share routes keep links without answers', async () => {
+  const g = game(series[0]);
+  assert.equal(g.elapsedTime(), '00:00');
+  g.typeLetter('E');
+  assert(g.state.startTime);
+  g.state.startTime = Date.now() - 3661000;
+  g.coach(0);
+  for (const entry of series[0].entries) {
+    g.state.cursor = 0;
+    g.guess(entry.answer);
+    g.drain();
+  }
+  const next = game(series[0], g.stored);
+  assert(next.state.finishTime);
+  assert.equal(next.elapsedTime(), '01:01:01');
+  let native, copy;
+  next.context.navigator = {share: async ({text}) => { native = text; }};
+  await next.shareResult();
+  next.context.showToast = () => {};
+  next.context.navigator = {clipboard: {writeText: async t => { copy = t; }}};
+  await next.shareResult();
+  assert.equal(native, copy);
+  assert(native.includes('⏱ 01:01:01 · Hints 1/3'));
+  assert(native.endsWith('https://mancaveindustries.store/Quyptick/\nhttps://mancaveindustries.store/'));
+  for (const e of series[0].entries) assert(!native.includes(e.answer));
 });
