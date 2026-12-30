@@ -224,7 +224,8 @@ test('only bind a Hard draft to a Hard review and a Hard grid', () => {
 test('editing, retiring, scheduling and proving publication are distinct', async () => {
   const { ledger } = await import('./ledger.mjs');
   const desk = ledger();
-  assert.equal(desk.filter((e) => e.reviewStatus === 'shortlisted').length, 74);
+  assert.equal(desk.filter((e) => ['shortlisted', 'approved'].includes(e.reviewStatus)).length, 74);
+  assert.equal(desk.filter((e) => e.reviewStatus === 'approved').length, 60);
   assert.equal(desk.filter((e) => e.reviewStatus === 'rejected').length, 5);
   assert(desk.every((e) => e.usageCount === 0 && e.provenance));
   const e = reviewGrid(grids[0], replies)[0],
