@@ -93,3 +93,5 @@ html,body{height:100%;margin:0;overflow:hidden}
 @media(max-height:650px){.topbar{padding:6px 10px;grid-template-columns:38px minmax(0,1fr) 40px}.mci-badge{width:38px;height:38px}.kbd-key{height:40px}.kbd{padding-bottom:8px}.grid-area{padding:3px 10px}#grid{width:min(94%,calc(34dvh * var(--grid-ratio,1)))}}
 @media(max-width:350px){.kbd-key{font-size:13px}.kbd-key.wide{font-size:9px}.kbd-row{gap:3px}.kbd{padding-inline:5px}}
 @media (prefers-reduced-motion: reduce){.cell.reveal{animation:none;background:var(--reveal-bg)!important;color:var(--reveal-text)!important}}
+
+#clue-list .coach-action { color:#231b13; background:#f0e2c6; font-weight:750; }
