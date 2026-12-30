@@ -693,3 +693,12 @@ body {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; transition: none !important; }
 }
+
+.topbar, .game-strip, .menu-header { background:#151412; color:#fff1d6; }
+.topbar .theme-toggle, .menu-header .theme-toggle, .topbar .streak { color:#fff1d6; border-color:#766e61; }
+.logo { font:900 22px/1 system-ui,sans-serif; letter-spacing:-.04em; color:#fff1d6; }
+.logo em { color:#ff813e; }
+.game-strip { display:flex; justify-content:space-between; align-items:center; padding:6px 18px; border-bottom:3px solid #e96825; }
+.game-strip span:first-child { font:700 10px system-ui,sans-serif; text-transform:uppercase; letter-spacing:.16em; }
+#clock { font:600 14px ui-monospace,monospace; }
+@media(max-width:390px) { .topbar {padding:10px 8px;} .topbar-meta {gap:4px;font-size:10px;} .logo {font-size:19px;} }
