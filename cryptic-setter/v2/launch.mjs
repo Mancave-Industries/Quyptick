@@ -23,3 +23,30 @@ else {
  const release=stage(ordered,start,days,history(days),solves,json('signoffs.json'));
  console.log(release.puzzles.length+' Standard puzzles staged in memory. Public calendar unchanged.');
 }
+
+// Export a dated rehearsal outside app/. Never ship future answers in the archive.
+if (process.argv[2] === 'export') {
+ const {mkdirSync,writeFileSync,cpSync}=await import('node:fs');
+ const {join,resolve,relative}=await import('node:path');
+ const {fileURLToPath}=await import('node:url');
+ const app=fileURLToPath(new URL('../../app/',import.meta.url));
+ const cutoff=process.argv[3],out=resolve(process.argv[4]);
+ assert(relative(app,out).startsWith('..'+(await import('node:path')).sep));
+ const release=stage(ordered,start,days,history(days),solves,json('signoffs.json'));
+ assert(release.puzzles.some(p=>p.id.endsWith('-'+cutoff) && cutoff.length===10),'Choose a signed launch date');
+ const manifest=json('../../app/puzzles/manifest.json');
+ mkdirSync(out);
+ cpSync(app,out,{recursive:true});
+ const put=(name,data)=>writeFileSync(join(out,'puzzles',name+'.json'),JSON.stringify(data,null,2)+'\n');
+ for(const p of release.puzzles){
+   const date=p.id.slice(-10);
+   if(date>cutoff) continue;
+   assert(!manifest.puzzles.includes(p.id));
+   manifest.puzzles.push(p.id);
+   days[date]=release.days[date];
+   put(p.id,p);
+ }
+ put('manifest',manifest);
+ put('daily',{days});
+ console.log('Rehearsal through '+cutoff+' exported to '+out);
+}
