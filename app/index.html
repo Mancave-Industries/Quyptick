@@ -3,14 +3,18 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href="https://mancaveindustries.store/Quyptick/" />
+  <meta property="og:url" content="https://mancaveindustries.store/Quyptick/" />
+  <meta property="og:title" content="QUYPTICK — The Daily Cryptic" />
+  <meta property="og:description" content="Six answers. Three hints. One daily challenge. Play free with ManCave Industries." />
   <title>QUYPTICK — daily mini cryptic</title>
-  <link rel="stylesheet" href="style.css?v=9" />
+  <link rel="stylesheet" href="style.css?v=10" />
 </head>
 <body>
   <div class="menu-overlay" id="menu-overlay">
     <div class="menu-panel" id="menu-panel">
       <div class="menu-header">
-        <div class="logo">QUYP<em>TICK</em></div>
+        <div class="logo">QU<em>YPT</em>ICK</div>
         <button class="theme-toggle" id="menu-close" title="Close menu" type="button">✕</button>
       </div>
 
@@ -47,7 +51,7 @@
           Most clues have two ways in. One end usually defines the answer.
           The other part tells you how to build it. Look for a word that
           suggests mixing, hiding or reversing letters. In guided puzzles,
-          tap <strong>Hint</strong> for one step at a time. Hints cost no guesses.
+          tap <strong>Hint</strong> for one step at a time. Three hints are shared across all six answers. Reopening a hint is free.
           Tap <strong>Why?</strong> after solving to see the wordplay.
         </p>
       </div>
@@ -64,13 +68,14 @@
     <div class="scroll-area">
       <div class="topbar">
         <button class="theme-toggle" id="menu-toggle" title="Menu" type="button">☰</button>
-        <div class="logo">QUYP<em>TICK</em></div>
+        <div class="logo">QU<em>YPT</em>ICK</div>
         <div class="topbar-meta">
           <span class="league" id="league"></span>
           <span class="streak" id="streak"></span>
         </div>
       </div>
 
+      <div class="game-strip"><span>The daily cryptic</span><span id="clock" role="timer">⏱ 00:00</span></div>
       <div class="tier-tabs" id="tier-tabs">
         <button class="tier-tab" id="tab-standard" type="button">Standard</button>
         <button class="tier-tab" id="tab-hard" type="button">Hard <span class="lock-icon">🔒</span></button>
@@ -150,7 +155,7 @@
   <div role="status" class="toast" id="toast"></div>
 
   <script src="calendar.js?v=1"></script>
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=10"></script>
 <script src="/Gameshed/nav.js" data-pos="top-right" defer></script>
 </body>
 </html>
