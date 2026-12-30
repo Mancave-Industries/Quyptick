@@ -14,7 +14,7 @@ export function build(target, prepare = false) {
   }
   const { stats, series } = result();
   mkdirSync(join(out, 'puzzles'), { recursive: true });
-  for (const name of ['style.css', 'app.js', 'calendar.js']) copyFileSync(join(app, name), join(out, name));
+  for (const name of ['style.css', 'app.js', 'calendar.js', 'foundry.css']) copyFileSync(join(app, name), join(out, name));
   writeFileSync(
     join(out, 'index.html'),
     read('../../app/index.html')
