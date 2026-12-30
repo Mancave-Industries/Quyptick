@@ -56,7 +56,7 @@ function game(data, stored = new Map()) {
     },
   };
 }
-for (const p of series)
+for (const p of Object.values(json('signoffs.json')).map(s => s.snapshot))
   test('solve and restore ' + p.id, () => {
     let g = game(p);
     g.setActiveEntry(5);
