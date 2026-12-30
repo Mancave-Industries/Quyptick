@@ -95,3 +95,10 @@ html,body{height:100%;margin:0;overflow:hidden}
 @media (prefers-reduced-motion: reduce){.cell.reveal{animation:none;background:var(--reveal-bg)!important;color:var(--reveal-text)!important}}
 
 #clue-list .coach-action { color:#231b13; background:#f0e2c6; font-weight:750; }
+
+/* Review fixes */
+#clue-list .coach-action{color:#211709;background:#f6e5c4;border-color:#c86525;font-weight:750}
+#clue-list li.solved .txt{text-decoration:none;opacity:1;color:var(--text-dim)}
+.cell .num{font-size:clamp(7px,1.8vw,9px);top:0;left:1px;line-height:1}
+.cell:has(.num){padding-top:3px}
+.attempt-bar:has(.attempts-indicator:not(.show)),.attempt-bar:has(.attempts-indicator[style*="display: none"]){display:none}
