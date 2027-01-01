@@ -21,12 +21,22 @@ try{
  await pwa.send('PWA.install',{manifestId:url});
  try{
    await pwa.send('PWA.changeAppUserSettings',{manifestId:url,displayMode:'standalone'});
-   const opened=context.waitForEvent('page',{timeout:15000});
+   // Installation may create its own tab. Attach only to the target returned by launch.
    const {targetId}=await pwa.send('PWA.launch',{manifestId:url});
-   const installed=await opened;
+   let installed;
+   for (let i=0;i<60&&!installed;i++){
+     for(const candidate of context.pages()){
+       if (candidate.isClosed()) continue;
+       const appSession=await context.newCDPSession(candidate).catch(()=>null);
+       if (!appSession) continue;
+       const info=await appSession.send('Target.getTargetInfo').catch(()=>null);
+       await appSession.detach().catch(()=>{});
+       if(info?.targetInfo.targetId===targetId){installed=candidate;break}
+     }
+     if(!installed)await new Promise(resolve=>setTimeout(resolve,200));
+   }
+   assert(installed,'Chrome did not expose the launched PWA window');
    await installed.locator('#grid .fillable').first().waitFor();
-   const appSession=await context.newCDPSession(installed);
-   assert.equal((await appSession.send('Target.getTargetInfo')).targetInfo.targetId,targetId);
    await installed.waitForFunction(()=>matchMedia('(display-mode: standalone)').matches,null,{timeout:10000});
    assert(await installed.evaluate(()=>matchMedia('(display-mode: standalone)').matches));
    console.log('Standalone Chrome install and launch passed');
