@@ -3,7 +3,7 @@ import {chromium} from 'playwright-core';
 import assert from 'node:assert/strict';
 const url='http://127.0.0.1:8792/Quyptick/';
 const context=await chromium.launchPersistentContext('',{channel:'chrome',headless:false,
-  viewport:{width:390,height:844},timezoneId:'Europe/London'});
+  viewport:null,timezoneId:'Europe/London'});
 try{
  const page=context.pages()[0];
  await page.clock.setFixedTime(new Date('2027-01-01T10:00Z'));
@@ -20,10 +20,14 @@ try{
  const pwa=session;
  await pwa.send('PWA.install',{manifestId:url});
  try{
+   await pwa.send('PWA.changeAppUserSettings',{manifestId:url,displayMode:'standalone'});
    const opened=context.waitForEvent('page',{timeout:15000});
-   await pwa.send('PWA.launch',{manifestId:url});
+   const {targetId}=await pwa.send('PWA.launch',{manifestId:url});
    const installed=await opened;
    await installed.locator('#grid .fillable').first().waitFor();
+   const appSession=await context.newCDPSession(installed);
+   assert.equal((await appSession.send('Target.getTargetInfo')).targetInfo.targetId,targetId);
+   await installed.waitForFunction(()=>matchMedia('(display-mode: standalone)').matches,null,{timeout:10000});
    assert(await installed.evaluate(()=>matchMedia('(display-mode: standalone)').matches));
    console.log('Standalone Chrome install and launch passed');
  }finally{await pwa.send('PWA.uninstall',{manifestId:url})}
