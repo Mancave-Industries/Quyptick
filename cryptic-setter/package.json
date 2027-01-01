@@ -6,8 +6,11 @@
   "description": "Setter agent: generates fair, deterministically-verified cryptic crossword clues into a reusable clue bank. Decoupled from any game format or UI.",
   "scripts": {
     "cli": "tsx src/cli.ts",
-    "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "test": "vitest run && npm run test:editorial",
+    "typecheck": "tsc --noEmit",
+    "test:editorial": "node --test v2/*.checks.mjs",
+    "playtest": "node v2/build.mjs",
+    "coverage": "node v2/release.mjs check"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.115.0",

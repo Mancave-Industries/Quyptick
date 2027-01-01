@@ -1,0 +1,224 @@
+{
+  "status": "approved",
+  "approvedBy": "Astra editorial review",
+  "blindBy": "Independent isolated solver",
+  "checksum": "7b2f6455e148afc6ed45feee1893c3d332cfa1bcd9c71ee3ad29cfb10a39153b",
+  "snapshot": {
+    "id": "q2-standard-2027-01-22",
+    "tier": "standard",
+    "entries": [
+      {
+        "reviewId": "desk-2.0-1043",
+        "answer": "BILL",
+        "device": "double",
+        "clue": "Invoice for a duck’s beak (4)",
+        "row": 0,
+        "col": 5,
+        "direction": "down",
+        "bonus": false,
+        "number": 1,
+        "guide": {
+          "technique": "Double definition",
+          "indicator": "",
+          "definition": "Invoice",
+          "explanation": "A BILL can be a request for payment or the beak of a bird.",
+          "hints": [
+            "Double definition",
+            "Find two meanings for one word.",
+            "The definition is “Invoice”.",
+            "Think of what you ask for after a restaurant meal, and part of a bird."
+          ]
+        }
+      },
+      {
+        "reviewId": "desk-2.0-1044",
+        "answer": "CLOCK",
+        "device": "hidden",
+        "clue": "Timepiece hidden in public locker (5)",
+        "row": 3,
+        "col": 4,
+        "direction": "across",
+        "bonus": false,
+        "number": 2,
+        "guide": {
+          "technique": "Hidden word",
+          "indicator": "hidden in",
+          "definition": "Timepiece",
+          "explanation": "Take five letters across the join in publiC LOCKer to find CLOCK, a timepiece.",
+          "hints": [
+            "Hidden word",
+            "Look at “hidden in”.",
+            "The definition is “Timepiece”.",
+            "Run PUBLIC and LOCKER together and look for five letters in a row."
+          ]
+        }
+      },
+      {
+        "reviewId": "desk-2.0-1045",
+        "answer": "COACH",
+        "device": "double",
+        "clue": "Trainer taking the team bus? (5)",
+        "row": 3,
+        "col": 4,
+        "direction": "down",
+        "bonus": false,
+        "number": 2,
+        "guide": {
+          "technique": "Double definition",
+          "indicator": "",
+          "definition": "Trainer",
+          "explanation": "A COACH trains a team. A COACH is also a bus that might take them to a match.",
+          "hints": [
+            "Double definition",
+            "Find two meanings for one word.",
+            "The definition is “Trainer”.",
+            "Think of the person running a training session and the vehicle going to an away match."
+          ]
+        }
+      },
+      {
+        "reviewId": "desk-2.0-1046",
+        "answer": "SNAP",
+        "device": "reversal",
+        "clue": "Break when pans are reversed (4)",
+        "row": 5,
+        "col": 2,
+        "direction": "down",
+        "bonus": false,
+        "number": 3,
+        "guide": {
+          "technique": "Reversal",
+          "indicator": "reversed",
+          "definition": "Break",
+          "explanation": "Turning PANS around gives SNAP, meaning to break suddenly.",
+          "hints": [
+            "Reversal",
+            "Look at “reversed”.",
+            "The definition is “Break”.",
+            "Read PANS backwards."
+          ]
+        }
+      },
+      {
+        "reviewId": "desk-2.0-1047",
+        "answer": "PEACH",
+        "device": "anagram",
+        "clue": "Fruit from cheap mix (5)",
+        "row": 7,
+        "col": 0,
+        "direction": "across",
+        "bonus": false,
+        "number": 4,
+        "guide": {
+          "technique": "Anagram",
+          "indicator": "mix",
+          "definition": "Fruit",
+          "explanation": "Mix up CHEAP to get PEACH, a fruit with a stone.",
+          "hints": [
+            "Anagram",
+            "Look at “mix”.",
+            "The definition is “Fruit”.",
+            "Reorder the letters of CHEAP to get a stone fruit."
+          ]
+        }
+      },
+      {
+        "reviewId": "desk-2.0-1048",
+        "answer": "STALE",
+        "device": "container",
+        "clue": "Past its best, with time in a sale (5)",
+        "row": 5,
+        "col": 2,
+        "direction": "across",
+        "bonus": true,
+        "number": 3,
+        "guide": {
+          "technique": "Insertion",
+          "indicator": "in",
+          "definition": "Past its best",
+          "explanation": "Put T for time inside SALE to get S(T)ALE. STALE means past its best.",
+          "hints": [
+            "Insertion",
+            "Look at “in”.",
+            "The definition is “Past its best”.",
+            "Put the abbreviation for time inside SALE."
+          ]
+        }
+      }
+    ]
+  },
+  "review": [
+    {
+      "id": "desk-2.0-1043",
+      "clue": "Invoice for a duck’s beak (4)",
+      "guess": "BILL",
+      "material": "a duck’s beak",
+      "proof": "“Invoice” and “a duck’s beak” are two meanings of BILL.",
+      "reasoning": "An invoice and a duck’s beak are both a bill.",
+      "comments": "Clean double definition.",
+      "mask": "...L",
+      "crossGuess": "BILL",
+      "verdict": "pass"
+    },
+    {
+      "id": "desk-2.0-1044",
+      "clue": "Timepiece hidden in public locker (5)",
+      "guess": "CLOCK",
+      "material": "public locker",
+      "proof": "publiCLOCKer hides CLOCK.",
+      "reasoning": "Hidden in publiC LOCKer. A clock is a timepiece.",
+      "comments": "",
+      "mask": "CL...",
+      "crossGuess": "CLOCK",
+      "verdict": "pass"
+    },
+    {
+      "id": "desk-2.0-1045",
+      "clue": "Trainer taking the team bus? (5)",
+      "guess": "COACH",
+      "material": "the team bus",
+      "proof": "“Trainer” and “the team bus” are two meanings of COACH.",
+      "reasoning": "Trainer and team bus both give coach.",
+      "comments": "Playful double definition. The coach need not literally be the team bus, but it is a plausible example.",
+      "mask": "C...H",
+      "crossGuess": "COACH",
+      "verdict": "pass"
+    },
+    {
+      "id": "desk-2.0-1046",
+      "clue": "Break when pans are reversed (4)",
+      "guess": "SNAP",
+      "material": "pans",
+      "proof": "Read PANS backwards for SNAP.",
+      "reasoning": "PANS backwards gives SNAP, to break.",
+      "comments": "Clean.",
+      "mask": "..A.",
+      "crossGuess": "SNAP",
+      "verdict": "pass"
+    },
+    {
+      "id": "desk-2.0-1047",
+      "clue": "Fruit from cheap mix (5)",
+      "guess": "PEACH",
+      "material": "Cheap",
+      "proof": "Rearrange CHEAP to get PEACH.",
+      "reasoning": "Mix CHEAP to make a fruit.",
+      "comments": "Clear, though ‘cheap mix’ is a thin surface.",
+      "mask": "..A.H",
+      "crossGuess": "PEACH",
+      "verdict": "pass"
+    },
+    {
+      "id": "desk-2.0-1048",
+      "clue": "Past its best, with time in a sale (5)",
+      "guess": "STALE",
+      "material": "SALE+T@1",
+      "proof": "Put T inside SALE to make S(T)ALE.",
+      "reasoning": "Insert T for time into S-ALE. Stale means past its best.",
+      "comments": "",
+      "mask": "S.A..",
+      "crossGuess": "STALE",
+      "verdict": "pass"
+    }
+  ]
+}

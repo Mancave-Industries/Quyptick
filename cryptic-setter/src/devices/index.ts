@@ -16,7 +16,7 @@ import { doubleDefinitionDevice } from './doubleDefinition.js';
 // it's downstream: generateClue.ts sets reviewRequired: true for any
 // tier-3 clue, and clueBank.ts routes that straight to review-queue.json
 // instead of clues.json. A human has to explicitly approve one before
-// assemblePuzzles.ts's tier-3-restricted bank lookup (clues.json only —
+// assemblePuzzles.ts's approved bank lookup (clues.json only —
 // see loadBankClue/loadBankAnswers) will ever use it in a real puzzle.
 // crypticDefinition, allInOne, and spoonerism remain unimplemented.
 const deviceRegistry: Partial<Record<DeviceType, DeviceModule>> = {

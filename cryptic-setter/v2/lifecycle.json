@@ -1,0 +1,13 @@
+{
+  "batches": [
+    {
+      "firstId": 1,
+      "lastId": 79,
+      "version": "desk-2.0",
+      "createdAt": "2026-12-29",
+      "provenance": "Original in-session drafts for Quyptick. Separate model review and blind solves. No human testing recorded."
+    }
+  ],
+  "retired": {},
+  "published": {}
+}

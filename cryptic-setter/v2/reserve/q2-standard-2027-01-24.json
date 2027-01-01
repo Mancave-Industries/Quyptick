@@ -1,0 +1,224 @@
+{
+  "status": "approved",
+  "approvedBy": "Astra editorial review",
+  "blindBy": "Independent isolated solver",
+  "checksum": "e5ded7ba661adede5cf0e9336cbb2804aa1f4183c3572764fd4127a274068e02",
+  "snapshot": {
+    "id": "q2-standard-2027-01-24",
+    "tier": "standard",
+    "entries": [
+      {
+        "reviewId": "desk-2.0-1055",
+        "answer": "EEL",
+        "device": "hidden",
+        "clue": "Fish caught inside wheelhouse (3)",
+        "row": 6,
+        "col": 3,
+        "direction": "across",
+        "bonus": false,
+        "number": 6,
+        "guide": {
+          "technique": "Hidden word",
+          "indicator": "inside",
+          "definition": "Fish",
+          "explanation": "whEELhouse hides EEL, a long, slender fish.",
+          "hints": [
+            "Hidden word",
+            "Look at “inside”.",
+            "The definition is “Fish”.",
+            "Read three letters together near the beginning of WHEELHOUSE."
+          ]
+        }
+      },
+      {
+        "reviewId": "desk-2.0-1056",
+        "answer": "CRICKET",
+        "device": "double",
+        "clue": "Insect playing a summer sport? (7)",
+        "row": 3,
+        "col": 1,
+        "direction": "across",
+        "bonus": false,
+        "number": 4,
+        "guide": {
+          "technique": "Double definition",
+          "indicator": "",
+          "definition": "Insect",
+          "explanation": "A CRICKET is a chirping insect. CRICKET is also the game played with bats, a ball and wickets.",
+          "hints": [
+            "Double definition",
+            "Find two meanings for one word.",
+            "The definition is “Insect”.",
+            "Think of a chirping creature and a game with bats and wickets."
+          ]
+        }
+      },
+      {
+        "reviewId": "desk-2.0-1057",
+        "answer": "RICE",
+        "device": "deletion",
+        "clue": "Grain as price drops a penny (4)",
+        "row": 0,
+        "col": 6,
+        "direction": "down",
+        "bonus": false,
+        "number": 1,
+        "guide": {
+          "technique": "Deletion",
+          "indicator": "drops",
+          "definition": "Grain",
+          "explanation": "Drop P for penny from PRICE. The rest spells RICE, a grain.",
+          "hints": [
+            "Deletion",
+            "Look at “drops”.",
+            "The definition is “Grain”.",
+            "Remove P, the abbreviation for a penny, from PRICE."
+          ]
+        }
+      },
+      {
+        "reviewId": "desk-2.0-1058",
+        "answer": "FINGER",
+        "device": "anagram",
+        "clue": "Digit from a moving fringe (6)",
+        "row": 2,
+        "col": 3,
+        "direction": "down",
+        "bonus": false,
+        "number": 3,
+        "guide": {
+          "technique": "Anagram",
+          "indicator": "moving",
+          "definition": "Digit",
+          "explanation": "Move the letters of FRINGE around to get FINGER, a digit on your hand.",
+          "hints": [
+            "Anagram",
+            "Look at “moving”.",
+            "The definition is “Digit”.",
+            "Shuffle the letters in FRINGE to find part of a hand."
+          ]
+        }
+      },
+      {
+        "reviewId": "desk-2.0-1059",
+        "answer": "SECURE",
+        "device": "anagram",
+        "clue": "Rescue mixed up but safe (6)",
+        "row": 1,
+        "col": 1,
+        "direction": "down",
+        "bonus": false,
+        "number": 2,
+        "guide": {
+          "technique": "Anagram",
+          "indicator": "mixed up",
+          "definition": "safe",
+          "explanation": "Mix up RESCUE to get SECURE, meaning safe.",
+          "hints": [
+            "Anagram",
+            "Look at “mixed up”.",
+            "The definition is “safe”.",
+            "Make a new arrangement of the six letters in RESCUE."
+          ]
+        }
+      },
+      {
+        "reviewId": "desk-2.0-1060",
+        "answer": "FROG",
+        "device": "initials",
+        "clue": "Pond jumper initially found resting on grass (4)",
+        "row": 5,
+        "col": 0,
+        "direction": "across",
+        "bonus": true,
+        "number": 5,
+        "guide": {
+          "technique": "First letters",
+          "indicator": "initially",
+          "definition": "Pond jumper",
+          "explanation": "The initials of Found Resting On Grass spell FROG, a jumping amphibian.",
+          "hints": [
+            "First letters",
+            "Look at “initially”.",
+            "The definition is “Pond jumper”.",
+            "Use the first letter of each of the last four words."
+          ]
+        }
+      }
+    ]
+  },
+  "review": [
+    {
+      "id": "desk-2.0-1055",
+      "clue": "Fish caught inside wheelhouse (3)",
+      "guess": "EEL",
+      "material": "wheelhouse",
+      "proof": "whEELhouse hides EEL.",
+      "reasoning": "The fish is hidden in whEELhouse.",
+      "comments": "Clean.",
+      "mask": "E..",
+      "crossGuess": "EEL",
+      "verdict": "pass"
+    },
+    {
+      "id": "desk-2.0-1056",
+      "clue": "Insect playing a summer sport? (7)",
+      "guess": "CRICKET",
+      "material": "a summer sport",
+      "proof": "“Insect” and “a summer sport” are two meanings of CRICKET.",
+      "reasoning": "Cricket is both an insect and a summer sport.",
+      "comments": "Clean double definition, especially in British English.",
+      "mask": "C.I..E.",
+      "crossGuess": "CRICKET",
+      "verdict": "pass"
+    },
+    {
+      "id": "desk-2.0-1057",
+      "clue": "Grain as price drops a penny (4)",
+      "guess": "RICE",
+      "material": "PRICE-0",
+      "proof": "Remove P (letter 1) from PRICE to get RICE.",
+      "reasoning": "Drop P for penny from PRICE to obtain a grain.",
+      "comments": "",
+      "mask": "...E",
+      "crossGuess": "RICE",
+      "verdict": "pass"
+    },
+    {
+      "id": "desk-2.0-1058",
+      "clue": "Digit from a moving fringe (6)",
+      "guess": "FINGER",
+      "material": "fringe",
+      "proof": "Rearrange FRINGE to get FINGER.",
+      "reasoning": "Rearrange FRINGE to make a digit.",
+      "comments": "",
+      "mask": ".I..E.",
+      "crossGuess": "FINGER",
+      "verdict": "pass"
+    },
+    {
+      "id": "desk-2.0-1059",
+      "clue": "Rescue mixed up but safe (6)",
+      "guess": "SECURE",
+      "material": "Rescue",
+      "proof": "Rearrange RESCUE to get SECURE.",
+      "reasoning": "Mix up RESCUE to get a word for safe.",
+      "comments": "Clear and economical.",
+      "mask": "..C...",
+      "crossGuess": "SECURE",
+      "verdict": "pass"
+    },
+    {
+      "id": "desk-2.0-1060",
+      "clue": "Pond jumper initially found resting on grass (4)",
+      "guess": "FROG",
+      "material": "found resting on grass",
+      "proof": "The first letters of “found resting on grass” spell FROG.",
+      "reasoning": "Take the initials of Found Resting On Grass to make a pond jumper.",
+      "comments": "",
+      "mask": ".R.G",
+      "crossGuess": "FROG",
+      "verdict": "pass"
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "status": "approved",
+  "approvedBy": "Astra editorial review",
+  "blindBy": "Independent isolated solver",
+  "checksum": "78f969f694c30afeeffa077f390ccce2749a91fca11a0f171442f3a6e1eec532",
+  "snapshot": {
+    "id": "q2-standard-2027-01-18",
+    "tier": "standard",
+    "entries": [
+      {
+        "reviewId": "desk-2.0-1019",
+        "answer": "WEAK",
+        "device": "homophone",
+        "clue": "Feeble for seven days, they say (4)",
+        "row": 4,
+        "col": 7,
+        "direction": "down",
+        "bonus": false,
+        "number": 5,
+        "guide": {
+          "technique": "Sound-alike",
+          "indicator": "they say",
+          "definition": "Feeble",
+          "explanation": "Seven days make a WEEK. It sounds like WEAK, meaning feeble.",
+          "hints": [
+            "Sound-alike",
+            "Look at “they say”.",
+            "The definition is “Feeble”.",
+            "Say the word for a period of seven days, then use the spelling that means feeble."
+          ]
+        }
+      },
+      {
+        "reviewId": "desk-2.0-1020",
+        "answer": "ROME",
+        "device": "hidden",
+        "clue": "Capital tied up in euro merger (4)",
+        "row": 3,
+        "col": 0,
+        "direction": "across",
+        "bonus": false,
+        "number": 2,
+        "guide": {
+          "technique": "Hidden word",
+          "indicator": "tied up in",
+          "definition": "Capital",
+          "explanation": "euRO MErger hides ROME, the capital of Italy.",
+          "hints": [
+            "Hidden word",
+            "Look at “tied up in”.",
+            "The definition is “Capital”.",
+            "Look either side of the gap in EURO MERGER."
+          ]
+        }
+      },
+      {
+        "reviewId": "desk-2.0-1021",
+        "answer": "STRAW",
+        "device": "reversal",
+        "clue": "Drinking tube as warts return (5)",
+        "row": 4,
+        "col": 3,
+        "direction": "across",
+        "bonus": false,
+        "number": 4,
+        "guide": {
+          "technique": "Reversal",
+          "indicator": "return",
+          "definition": "Drinking tube",
+          "explanation": "Read WARTS backwards to make STRAW, a tube for sipping a drink.",
+          "hints": [
+            "Reversal",
+            "Look at “return”.",
+            "The definition is “Drinking tube”.",
+            "Read WARTS from the last letter to the first."
+          ]
+        }
+      },
+      {
+        "reviewId": "desk-2.0-1022",
+        "answer": "CHARM",
+        "device": "anagram",
+        "clue": "Lucky token from a strange march (5)",
+        "row": 6,
+        "col": 5,
+        "direction": "across",
+        "bonus": false,
+        "number": 6,
+        "guide": {
+          "technique": "Anagram",
+          "indicator": "strange",
+          "definition": "Lucky token",
+          "explanation": "An anagram of MARCH gives CHARM, a token carried for luck.",
+          "hints": [
+            "Anagram",
+            "Look at “strange”.",
+            "The definition is “Lucky token”.",
+            "Rearrange MARCH to find something you might wear for luck."
+          ]
+        }
+      },
+      {
+        "reviewId": "desk-2.0-1024",
+        "answer": "CARES",
+        "device": "anagram",
+        "clue": "Races wildly, showing concerns (5)",
+        "row": 0,
+        "col": 3,
+        "direction": "down",
+        "bonus": false,
+        "number": 1,
+        "guide": {
+          "technique": "Anagram",
+          "indicator": "wildly",
+          "definition": "concerns",
+          "explanation": "Rearrange RACES to make CARES, meaning worries or concerns.",
+          "hints": [
+            "Anagram",
+            "Look at “wildly”.",
+            "The definition is “concerns”.",
+            "Rearrange RACES to find another word for worries."
+          ]
+        }
+      },
+      {
+        "reviewId": "desk-2.0-1023",
+        "answer": "ARMCHAIR",
+        "device": "charade",
+        "clue": "Supply weapons to committee leader for a comfy seat (8)",
+        "row": 3,
+        "col": 5,
+        "direction": "down",
+        "bonus": true,
+        "number": 3,
+        "guide": {
+          "technique": "Charade",
+          "indicator": "",
+          "definition": "a comfy seat",
+          "explanation": "To ARM is to equip with weapons and a CHAIR leads a committee. Together they make ARMCHAIR, a comfortable seat.",
+          "hints": [
+            "Charade",
+            "Solve the parts in order, then join them.",
+            "The definition is “a comfy seat”.",
+            "Start with a verb meaning to provide weapons, then add the person who runs a meeting."
+          ]
+        }
+      }
+    ]
+  },
+  "review": [
+    {
+      "id": "desk-2.0-1019",
+      "clue": "Feeble for seven days, they say (4)",
+      "guess": "WEAK",
+      "material": "WEEK",
+      "proof": "WEEK sounds like WEAK.",
+      "reasoning": "Feeble means WEAK, which sounds like WEEK, seven days.",
+      "comments": "",
+      "mask": "W.A.",
+      "crossGuess": "WEAK",
+      "verdict": "pass"
+    },
+    {
+      "id": "desk-2.0-1020",
+      "clue": "Capital tied up in euro merger (4)",
+      "guess": "ROME",
+      "material": "euro merger",
+      "proof": "euROMErger hides ROME.",
+      "reasoning": "Hidden across euRO MErger. Rome is a capital.",
+      "comments": "",
+      "mask": "...E",
+      "crossGuess": "ROME",
+      "verdict": "pass"
+    },
+    {
+      "id": "desk-2.0-1021",
+      "clue": "Drinking tube as warts return (5)",
+      "guess": "STRAW",
+      "material": "warts",
+      "proof": "Read WARTS backwards for STRAW.",
+      "reasoning": "Reverse WARTS to get a drinking tube.",
+      "comments": "",
+      "mask": "S...W",
+      "crossGuess": "STRAW",
+      "verdict": "pass"
+    },
+    {
+      "id": "desk-2.0-1022",
+      "clue": "Lucky token from a strange march (5)",
+      "guess": "CHARM",
+      "material": "march",
+      "proof": "Rearrange MARCH to get CHARM.",
+      "reasoning": "A strange arrangement of MARCH makes a lucky token.",
+      "comments": "",
+      "mask": "..A..",
+      "crossGuess": "CHARM",
+      "verdict": "pass"
+    },
+    {
+      "id": "desk-2.0-1024",
+      "clue": "Races wildly, showing concerns (5)",
+      "guess": "CARES",
+      "material": "Races",
+      "proof": "Rearrange RACES to get CARES.",
+      "reasoning": "Rearrange RACES to get concerns.",
+      "comments": "",
+      "mask": "...ES",
+      "crossGuess": "CARES",
+      "verdict": "pass"
+    },
+    {
+      "id": "desk-2.0-1023",
+      "clue": "Supply weapons to committee leader for a comfy seat (8)",
+      "guess": "ARMCHAIR",
+      "material": "ARM+CHAIR",
+      "proof": "ARM + CHAIR gives ARMCHAIR.",
+      "reasoning": "ARM means supply weapons to. A committee leader is a CHAIR. Together they make a comfy seat.",
+      "comments": "",
+      "mask": ".R.C....",
+      "crossGuess": "ARMCHAIR",
+      "verdict": "pass"
+    }
+  ]
+}

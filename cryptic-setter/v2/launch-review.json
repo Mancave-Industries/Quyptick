@@ -1,0 +1,515 @@
+{
+  "method": "Independent AI solves with no inherited conversation or answer key. Editor estimates unmasked confidence and difficulty. Marks are AI editorial judgements. No human or device test inferred.",
+  "firstPass": "83 of 84 answers matched including tentative PEAR. PAT? for TEA rejected. Fresh crossing solve confirmed aT thE spA, PEACE and BRAKE. Two solvers misread original PEAR wordplay. Revised to distinguish the definition from OLIVE and explicitly signal the hidden word. Fresh solves checked riPE ARrangement. STARLING originally exposed REST in its surface. Two fresh solvers confirmed the revised initials with risk.",
+  "originalResolved": [
+    "ECHO SPRING DANGER OLIVE BEAR BEAST",
+    "SOLE POSTMAN DESERT PIANO STEEL POSTCODE",
+    "LIGHT EIGHT OUTLAW LEVER TEA ELBOW",
+    "STAR FAIR PAINT PEACE EARTH MIRROR",
+    "PLAN NIGHT TRAP TIGER LAPTOP TRAIN",
+    "DOORMAT SCARE TIP SUNSET COAST GRIN",
+    "DESSERTS RAIN SHORE BRAKE RESCUE CURRENT",
+    "MATCH CARPET TABLE STREAM SPEAR CEREAL",
+    "KNIGHT HONEY SILVER LOOT PLATE SPOT",
+    "BEDROCK DRAWER ANGEL CAT MINT ANGER"
+  ],
+  "reviews": {
+    "R0": {
+      "clue": "Lender by the side of a river (4)",
+      "guess": "BANK",
+      "crossGuess": "BANK",
+      "mask": ".A..",
+      "confidence": 0.9,
+      "crossConfidence": 1,
+      "difficulty": 1,
+      "marks": [
+        20,
+        19,
+        14,
+        10,
+        7,
+        9,
+        4,
+        4,
+        5
+      ]
+    },
+    "R19": {
+      "clue": "Loose icons make small change (5)",
+      "guess": "COINS",
+      "crossGuess": "COINS",
+      "mask": "..I..",
+      "confidence": 0.9,
+      "crossConfidence": 1,
+      "difficulty": 1,
+      "marks": [
+        20,
+        19,
+        14,
+        10,
+        9,
+        9,
+        4,
+        4,
+        5
+      ]
+    },
+    "R20": {
+      "clue": "Coast where the ocean meets a team (7)",
+      "guess": "SEASIDE",
+      "crossGuess": "SEASIDE",
+      "mask": "S.A.I.E",
+      "confidence": 0.9,
+      "crossConfidence": 1,
+      "difficulty": 1,
+      "marks": [
+        20,
+        19,
+        14,
+        10,
+        8,
+        9,
+        4,
+        4,
+        5
+      ]
+    },
+    "R9": {
+      "clue": "Orchard fruit hidden in a ripe arrangement (4)",
+      "guess": "PEAR",
+      "crossGuess": "PEAR",
+      "mask": ".E..",
+      "confidence": 0.95,
+      "crossConfidence": 0.95,
+      "difficulty": 1,
+      "marks": [
+        20,
+        19,
+        14,
+        10,
+        7,
+        9,
+        4,
+        4,
+        5
+      ]
+    },
+    "R10": {
+      "clue": "Home for birds initially needing extra shelter tonight (4)",
+      "guess": "NEST",
+      "crossGuess": "NEST",
+      "mask": "..S.",
+      "confidence": 0.9,
+      "crossConfidence": 1,
+      "difficulty": 1,
+      "marks": [
+        20,
+        19,
+        14,
+        10,
+        8,
+        9,
+        4,
+        4,
+        5
+      ]
+    },
+    "R23": {
+      "clue": "Fine mist from a small branch (5)",
+      "guess": "SPRAY",
+      "crossGuess": "SPRAY",
+      "mask": "S.R..",
+      "confidence": 0.9,
+      "crossConfidence": 1,
+      "difficulty": 2,
+      "marks": [
+        20,
+        19,
+        14,
+        10,
+        9,
+        9,
+        4,
+        4,
+        5
+      ]
+    },
+    "R22": {
+      "clue": "Bird spotted taking a risk late in November gardens initially (8)",
+      "guess": "STARLING",
+      "crossGuess": "STARLING",
+      "mask": ".T..L...",
+      "confidence": 0.9,
+      "crossConfidence": 0.99,
+      "difficulty": 2,
+      "marks": [
+        20,
+        19,
+        14,
+        10,
+        9,
+        9,
+        4,
+        4,
+        5
+      ]
+    },
+    "R17": {
+      "clue": "Take a break with the remainder (4)",
+      "guess": "REST",
+      "crossGuess": "REST",
+      "mask": ".E..",
+      "confidence": 0.9,
+      "crossConfidence": 1,
+      "difficulty": 1,
+      "marks": [
+        20,
+        19,
+        14,
+        10,
+        8,
+        9,
+        4,
+        4,
+        5
+      ]
+    },
+    "R6": {
+      "clue": "Marine mammal with an official stamp (4)",
+      "guess": "SEAL",
+      "crossGuess": "SEAL",
+      "mask": ".E.L",
+      "confidence": 0.9,
+      "crossConfidence": 1,
+      "difficulty": 1,
+      "marks": [
+        20,
+        19,
+        14,
+        10,
+        8,
+        9,
+        4,
+        4,
+        5
+      ]
+    },
+    "R7": {
+      "clue": "Centre of a wild hater (5)",
+      "guess": "HEART",
+      "crossGuess": "HEART",
+      "mask": ".E...",
+      "confidence": 0.9,
+      "crossConfidence": 1,
+      "difficulty": 2,
+      "marks": [
+        20,
+        19,
+        12,
+        10,
+        7,
+        9,
+        4,
+        4,
+        5
+      ]
+    },
+    "R2": {
+      "clue": "Brewing vessel for a hot drink and a wager pool (6)",
+      "guess": "TEAPOT",
+      "crossGuess": "TEAPOT",
+      "mask": ".E...T",
+      "confidence": 0.9,
+      "crossConfidence": 1,
+      "difficulty": 2,
+      "marks": [
+        20,
+        19,
+        12,
+        10,
+        7,
+        9,
+        4,
+        4,
+        5
+      ]
+    },
+    "R21": {
+      "clue": "Wading bird concealed in her only photograph (5)",
+      "guess": "HERON",
+      "crossGuess": "HERON",
+      "mask": "..R.N",
+      "confidence": 0.9,
+      "crossConfidence": 1,
+      "difficulty": 1,
+      "marks": [
+        20,
+        19,
+        14,
+        10,
+        9,
+        9,
+        4,
+        4,
+        5
+      ]
+    },
+    "R11": {
+      "clue": "Call from a boxing arena (4)",
+      "guess": "RING",
+      "crossGuess": "RING",
+      "mask": "..N.",
+      "confidence": 0.9,
+      "crossConfidence": 1,
+      "difficulty": 1,
+      "marks": [
+        20,
+        19,
+        14,
+        10,
+        9,
+        9,
+        4,
+        4,
+        5
+      ]
+    },
+    "R12": {
+      "clue": "Gentle offer to do the work (6)",
+      "guess": "TENDER",
+      "crossGuess": "TENDER",
+      "mask": "T.N..R",
+      "confidence": 0.9,
+      "crossConfidence": 1,
+      "difficulty": 1,
+      "marks": [
+        20,
+        19,
+        14,
+        10,
+        9,
+        9,
+        4,
+        4,
+        5
+      ]
+    },
+    "R1": {
+      "clue": "Rock made from notes playing (5)",
+      "guess": "STONE",
+      "crossGuess": "STONE",
+      "mask": "...N.",
+      "confidence": 0.9,
+      "crossConfidence": 1,
+      "difficulty": 1,
+      "marks": [
+        20,
+        19,
+        14,
+        10,
+        9,
+        9,
+        4,
+        4,
+        5
+      ]
+    },
+    "R8": {
+      "clue": "Wet weather gear for a shower and a layer of paint (8)",
+      "guess": "RAINCOAT",
+      "crossGuess": "RAINCOAT",
+      "mask": "...N...T",
+      "confidence": 0.9,
+      "crossConfidence": 1,
+      "difficulty": 1,
+      "marks": [
+        20,
+        19,
+        14,
+        10,
+        8,
+        9,
+        4,
+        4,
+        5
+      ]
+    },
+    "R15": {
+      "clue": "Animal hiding inside a pottery shop (5)",
+      "guess": "OTTER",
+      "crossGuess": "OTTER",
+      "mask": "....R",
+      "confidence": 0.9,
+      "crossConfidence": 1,
+      "difficulty": 1,
+      "marks": [
+        20,
+        19,
+        14,
+        10,
+        8,
+        9,
+        4,
+        4,
+        5
+      ]
+    },
+    "R4": {
+      "clue": "Seasoning starters of soup and lemon tart (4)",
+      "guess": "SALT",
+      "crossGuess": "SALT",
+      "mask": "S..T",
+      "confidence": 0.9,
+      "crossConfidence": 1,
+      "difficulty": 1,
+      "marks": [
+        20,
+        19,
+        14,
+        10,
+        9,
+        9,
+        4,
+        4,
+        5
+      ]
+    },
+    "R18": {
+      "clue": "Bend at the front of a ship (3)",
+      "guess": "BOW",
+      "crossGuess": "BOW",
+      "mask": "B..",
+      "confidence": 0.9,
+      "crossConfidence": 1,
+      "difficulty": 1,
+      "marks": [
+        20,
+        19,
+        14,
+        10,
+        9,
+        9,
+        4,
+        4,
+        5
+      ]
+    },
+    "R13": {
+      "clue": "Food from a wild beard (5)",
+      "guess": "BREAD",
+      "crossGuess": "BREAD",
+      "mask": "B...D",
+      "confidence": 0.9,
+      "crossConfidence": 1,
+      "difficulty": 1,
+      "marks": [
+        20,
+        19,
+        12,
+        10,
+        7,
+        9,
+        4,
+        4,
+        5
+      ]
+    },
+    "R14": {
+      "clue": "Footwear for grit and a chap called Al (6)",
+      "guess": "SANDAL",
+      "crossGuess": "SANDAL",
+      "mask": "S..D.L",
+      "confidence": 0.9,
+      "crossConfidence": 1,
+      "difficulty": 1,
+      "marks": [
+        20,
+        19,
+        12,
+        10,
+        7,
+        9,
+        4,
+        4,
+        5
+      ]
+    },
+    "R3": {
+      "clue": "Flower found in a prose poem (4)",
+      "guess": "ROSE",
+      "crossGuess": "ROSE",
+      "mask": "..S.",
+      "confidence": 0.9,
+      "crossConfidence": 1,
+      "difficulty": 1,
+      "marks": [
+        20,
+        19,
+        14,
+        10,
+        8,
+        9,
+        4,
+        4,
+        5
+      ]
+    },
+    "R16": {
+      "clue": "Overdue library accounts trouble everyone initially (4)",
+      "guess": "LATE",
+      "crossGuess": "LATE",
+      "mask": "L...",
+      "confidence": 0.9,
+      "crossConfidence": 1,
+      "difficulty": 1,
+      "marks": [
+        20,
+        19,
+        14,
+        10,
+        9,
+        9,
+        4,
+        4,
+        5
+      ]
+    },
+    "R5": {
+      "clue": "Bird or lifting machine (5)",
+      "guess": "CRANE",
+      "crossGuess": "CRANE",
+      "mask": ".R..E",
+      "confidence": 0.9,
+      "crossConfidence": 1,
+      "difficulty": 1,
+      "marks": [
+        20,
+        19,
+        14,
+        10,
+        6,
+        9,
+        4,
+        4,
+        5
+      ]
+    }
+  },
+  "standardWords": "accounts al application arena authority bank beard between bidding bird birds boxing branch bread brew brewing building called centre chap check coat concealed contract crane creature do droplets facial falling fight fine flowers footwear full gap gardens gear gentle gesture grains grit hair hater her heron hidden hiding hot icons kindness late layer leading lender library lifting loathing long loose machine make mammal marine mark meets mist musical neck needing nest notes november ocean offer official orchard otter overdue pear person phone photograph poem poker pool popular pot prose raincoat relaxing remainder ring ripe rose salt sand sandal sea seal seaside seasoning shelter shop side site soup spray sprig stamp starling starters stern symbols taking tart team teapot tender tonight trouble vessel wading wager winnings work",
+  "order": [
+    1,
+    2,
+    11,
+    3,
+    12,
+    5,
+    4,
+    13,
+    6,
+    14,
+    7,
+    8,
+    9,
+    10
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "status": "approved",
+  "approvedBy": "Astra editorial review",
+  "blindBy": "Independent isolated solver",
+  "checksum": "6eeea9d8029ccce04ae5a28d047484fafb1cf9af9202f0026bab585b68d31512",
+  "snapshot": {
+    "id": "q2-standard-2027-01-20",
+    "tier": "standard",
+    "entries": [
+      {
+        "reviewId": "desk-2.0-1031",
+        "answer": "MOUSE",
+        "device": "double",
+        "clue": "Rodent doubling as a computer accessory? (5)",
+        "row": 3,
+        "col": 1,
+        "direction": "down",
+        "bonus": false,
+        "number": 4,
+        "guide": {
+          "technique": "Double definition",
+          "indicator": "",
+          "definition": "Rodent",
+          "explanation": "A MOUSE can be a small rodent or the device used to move a pointer on screen.",
+          "hints": [
+            "Double definition",
+            "Find two meanings for one word.",
+            "The definition is “Rodent”.",
+            "Think of a small animal and something you click at a desk."
+          ]
+        }
+      },
+      {
+        "reviewId": "desk-2.0-1032",
+        "answer": "OWL",
+        "device": "hidden",
+        "clue": "Night hunter hiding in the slow lane (3)",
+        "row": 2,
+        "col": 2,
+        "direction": "across",
+        "bonus": false,
+        "number": 2,
+        "guide": {
+          "technique": "Hidden word",
+          "indicator": "hiding in",
+          "definition": "Night hunter",
+          "explanation": "Look inside slOW Lane to find OWL, a bird that often hunts at night.",
+          "hints": [
+            "Hidden word",
+            "Look at “hiding in”.",
+            "The definition is “Night hunter”.",
+            "Run SLOW and LANE together to find three consecutive letters."
+          ]
+        }
+      },
+      {
+        "reviewId": "desk-2.0-1033",
+        "answer": "LATER",
+        "device": "anagram",
+        "clue": "Alert broadcast after a while (5)",
+        "row": 2,
+        "col": 4,
+        "direction": "down",
+        "bonus": false,
+        "number": 3,
+        "guide": {
+          "technique": "Anagram",
+          "indicator": "broadcast",
+          "definition": "after a while",
+          "explanation": "Scatter the letters of ALERT to get LATER, after a while.",
+          "hints": [
+            "Anagram",
+            "Look at “broadcast”.",
+            "The definition is “after a while”.",
+            "Mix up the letters of ALERT to find a word about timing."
+          ]
+        }
+      },
+      {
+        "reviewId": "desk-2.0-1034",
+        "answer": "SUNRISE",
+        "device": "charade",
+        "clue": "Dawn brings a star and a pay increase (7)",
+        "row": 6,
+        "col": 1,
+        "direction": "across",
+        "bonus": false,
+        "number": 6,
+        "guide": {
+          "technique": "Charade",
+          "indicator": "",
+          "definition": "Dawn",
+          "explanation": "Our nearest star is the SUN. A pay increase is a RISE. Together they make SUNRISE, the start of the day.",
+          "hints": [
+            "Charade",
+            "Solve the parts in order, then join them.",
+            "The definition is “Dawn”.",
+            "Start with our nearest star and add another word for an increase in pay."
+          ]
+        }
+      },
+      {
+        "reviewId": "desk-2.0-1035",
+        "answer": "PANCAKE",
+        "device": "charade",
+        "clue": "Frying vessel and sponge for a Shrove Tuesday treat (7)",
+        "row": 0,
+        "col": 7,
+        "direction": "down",
+        "bonus": false,
+        "number": 1,
+        "guide": {
+          "technique": "Charade",
+          "indicator": "",
+          "definition": "a Shrove Tuesday treat",
+          "explanation": "A frying PAN followed by a sponge CAKE gives PANCAKE, a traditional Shrove Tuesday treat.",
+          "hints": [
+            "Charade",
+            "Solve the parts in order, then join them.",
+            "The definition is “a Shrove Tuesday treat”.",
+            "Take a three-letter cooking vessel and follow it with a Victoria sponge, for example."
+          ]
+        }
+      },
+      {
+        "reviewId": "desk-2.0-1036",
+        "answer": "COMET",
+        "device": "container",
+        "clue": "Me inside a cot? A heavenly body! (5)",
+        "row": 4,
+        "col": 0,
+        "direction": "across",
+        "bonus": true,
+        "number": 5,
+        "guide": {
+          "technique": "Insertion",
+          "indicator": "inside",
+          "definition": "A heavenly body",
+          "explanation": "Put ME in COT to get CO(ME)T. A COMET is an icy body orbiting the Sun.",
+          "hints": [
+            "Insertion",
+            "Look at “inside”.",
+            "The definition is “A heavenly body”.",
+            "Put the two letters of ME somewhere inside COT."
+          ]
+        }
+      }
+    ]
+  },
+  "review": [
+    {
+      "id": "desk-2.0-1031",
+      "clue": "Rodent doubling as a computer accessory? (5)",
+      "guess": "MOUSE",
+      "material": "a computer accessory",
+      "proof": "“Rodent” and “a computer accessory” are two meanings of MOUSE.",
+      "reasoning": "A rodent and a computer input device are both a mouse.",
+      "comments": "Very direct double definition.",
+      "mask": "...S.",
+      "crossGuess": "MOUSE",
+      "verdict": "pass"
+    },
+    {
+      "id": "desk-2.0-1032",
+      "clue": "Night hunter hiding in the slow lane (3)",
+      "guess": "OWL",
+      "material": "slow lane",
+      "proof": "slOWLane hides OWL.",
+      "reasoning": "A night hunter hidden across slOW Lane.",
+      "comments": "Clean.",
+      "mask": "..L",
+      "crossGuess": "OWL",
+      "verdict": "pass"
+    },
+    {
+      "id": "desk-2.0-1033",
+      "clue": "Alert broadcast after a while (5)",
+      "guess": "LATER",
+      "material": "Alert",
+      "proof": "Rearrange ALERT to get LATER.",
+      "reasoning": "Broadcast the letters of ALERT to get ‘after a while’.",
+      "comments": "‘Broadcast’ can signal either an anagram or a homophone. Only the anagram fits here.",
+      "mask": "L...R",
+      "crossGuess": "LATER",
+      "verdict": "pass"
+    },
+    {
+      "id": "desk-2.0-1034",
+      "clue": "Dawn brings a star and a pay increase (7)",
+      "guess": "SUNRISE",
+      "material": "SUN+RISE",
+      "proof": "SUN + RISE gives SUNRISE.",
+      "reasoning": "A star is the SUN and a pay increase is a RISE. Together they give daybreak.",
+      "comments": "Dawn can precede sunrise. As an everyday synonym it is fair.",
+      "mask": "S..R..E",
+      "crossGuess": "SUNRISE",
+      "verdict": "pass"
+    },
+    {
+      "id": "desk-2.0-1035",
+      "clue": "Frying vessel and sponge for a Shrove Tuesday treat (7)",
+      "guess": "PANCAKE",
+      "material": "PAN+CAKE",
+      "proof": "PAN + CAKE gives PANCAKE.",
+      "reasoning": "A frying vessel is a PAN and a sponge is a CAKE. Together they give the Shrove Tuesday food.",
+      "comments": "Clean. The definition gives a big hint.",
+      "mask": "......E",
+      "crossGuess": "PANCAKE",
+      "verdict": "pass"
+    },
+    {
+      "id": "desk-2.0-1036",
+      "clue": "Me inside a cot? A heavenly body! (5)",
+      "guess": "COMET",
+      "material": "COT+ME@2",
+      "proof": "Put ME inside COT to make CO(ME)T.",
+      "reasoning": "Insert ME into CO-T to form a heavenly body.",
+      "comments": "",
+      "mask": ".O..T",
+      "crossGuess": "COMET",
+      "verdict": "pass"
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "status": "approved",
+  "approvedBy": "Astra editorial review",
+  "blindBy": "Independent isolated solver",
+  "checksum": "4eea0f52ad4baa5def51f79ed7adb06363da7efcac23c90d0df090bc4ffb0ef9",
+  "snapshot": {
+    "id": "q2-standard-2027-01-19",
+    "tier": "standard",
+    "entries": [
+      {
+        "reviewId": "desk-2.0-1025",
+        "answer": "HARE",
+        "device": "hidden",
+        "clue": "Fast runner found in search area (4)",
+        "row": 3,
+        "col": 3,
+        "direction": "down",
+        "bonus": false,
+        "number": 5,
+        "guide": {
+          "technique": "Hidden word",
+          "indicator": "found in",
+          "definition": "Fast runner",
+          "explanation": "A HARE runs fast. This one is hiding inside searcH AREa.",
+          "hints": [
+            "Hidden word",
+            "Look at “found in”.",
+            "The definition is “Fast runner”.",
+            "Join SEARCH to AREA. Start one letter before the gap."
+          ]
+        }
+      },
+      {
+        "reviewId": "desk-2.0-1026",
+        "answer": "EDIT",
+        "device": "reversal",
+        "clue": "Revise as the tide turns (4)",
+        "row": 0,
+        "col": 4,
+        "direction": "down",
+        "bonus": false,
+        "number": 1,
+        "guide": {
+          "technique": "Reversal",
+          "indicator": "turns",
+          "definition": "Revise",
+          "explanation": "Reverse TIDE to get EDIT, meaning to revise a text.",
+          "hints": [
+            "Reversal",
+            "Look at “turns”.",
+            "The definition is “Revise”.",
+            "Read TIDE from the end back to the start."
+          ]
+        }
+      },
+      {
+        "reviewId": "desk-2.0-1027",
+        "answer": "COD",
+        "device": "alternates",
+        "clue": "Fish in odd parts of crowd (3)",
+        "row": 1,
+        "col": 2,
+        "direction": "across",
+        "bonus": false,
+        "number": 2,
+        "guide": {
+          "technique": "Alternate letters",
+          "indicator": "odd parts of",
+          "definition": "Fish",
+          "explanation": "The odd-numbered letters in CrOwD spell COD, a sea fish.",
+          "hints": [
+            "Alternate letters",
+            "Look at “odd parts of”.",
+            "The definition is “Fish”.",
+            "Read letters one, three and five of CROWD."
+          ]
+        }
+      },
+      {
+        "reviewId": "desk-2.0-1028",
+        "answer": "SIGHT",
+        "device": "homophone",
+        "clue": "View from a building plot, reportedly (5)",
+        "row": 3,
+        "col": 0,
+        "direction": "across",
+        "bonus": false,
+        "number": 4,
+        "guide": {
+          "technique": "Sound-alike",
+          "indicator": "reportedly",
+          "definition": "View",
+          "explanation": "A building plot is a SITE. It sounds like SIGHT, a view.",
+          "hints": [
+            "Sound-alike",
+            "Look at “reportedly”.",
+            "The definition is “View”.",
+            "Say another word for a building plot. Use the spelling that means a view."
+          ]
+        }
+      },
+      {
+        "reviewId": "desk-2.0-1029",
+        "answer": "RIGHT",
+        "device": "homophone",
+        "clue": "Correct to put pen to paper, we hear (5)",
+        "row": 2,
+        "col": 1,
+        "direction": "down",
+        "bonus": false,
+        "number": 3,
+        "guide": {
+          "technique": "Sound-alike",
+          "indicator": "we hear",
+          "definition": "Correct",
+          "explanation": "To put pen to paper is to WRITE. It sounds like RIGHT, meaning correct.",
+          "hints": [
+            "Sound-alike",
+            "Look at “we hear”.",
+            "The definition is “Correct”.",
+            "Say the verb for putting words on paper. Use the spelling that means correct."
+          ]
+        }
+      },
+      {
+        "reviewId": "desk-2.0-1030",
+        "answer": "TIE",
+        "device": "double",
+        "clue": "Draw a piece of neckwear (3)",
+        "row": 6,
+        "col": 1,
+        "direction": "across",
+        "bonus": true,
+        "number": 6,
+        "guide": {
+          "technique": "Double definition",
+          "indicator": "",
+          "definition": "Draw",
+          "explanation": "A TIE is a draw in a game or an item worn round the neck.",
+          "hints": [
+            "Double definition",
+            "Find two meanings for one word.",
+            "The definition is “Draw”.",
+            "Think of a match with level scores and something worn with a shirt."
+          ]
+        }
+      }
+    ]
+  },
+  "review": [
+    {
+      "id": "desk-2.0-1025",
+      "clue": "Fast runner found in search area (4)",
+      "guess": "HARE",
+      "material": "search area",
+      "proof": "searcHAREa hides HARE.",
+      "reasoning": "A fast runner hidden in searcH AREa.",
+      "comments": "Clear.",
+      "mask": "H...",
+      "crossGuess": "HARE",
+      "verdict": "pass"
+    },
+    {
+      "id": "desk-2.0-1026",
+      "clue": "Revise as the tide turns (4)",
+      "guess": "EDIT",
+      "material": "tide",
+      "proof": "Read TIDE backwards for EDIT.",
+      "reasoning": "Reverse TIDE for the verb revise.",
+      "comments": "Clean reversal.",
+      "mask": ".D.T",
+      "crossGuess": "EDIT",
+      "verdict": "pass"
+    },
+    {
+      "id": "desk-2.0-1027",
+      "clue": "Fish in odd parts of crowd (3)",
+      "guess": "COD",
+      "material": "crowd",
+      "proof": "Read the odd positions in CROWD to get COD.",
+      "reasoning": "Odd positions 1, 3 and 5 of CROWD spell the fish.",
+      "comments": "Clean.",
+      "mask": "..D",
+      "crossGuess": "COD",
+      "verdict": "pass"
+    },
+    {
+      "id": "desk-2.0-1028",
+      "clue": "View from a building plot, reportedly (5)",
+      "guess": "SIGHT",
+      "material": "SITE",
+      "proof": "SITE sounds like SIGHT.",
+      "reasoning": "A view is a SIGHT, sounding like SITE, a building plot.",
+      "comments": "The different lengths remove any homophone ambiguity.",
+      "mask": ".I.HT",
+      "crossGuess": "SIGHT",
+      "verdict": "pass"
+    },
+    {
+      "id": "desk-2.0-1029",
+      "clue": "Correct to put pen to paper, we hear (5)",
+      "guess": "RIGHT",
+      "material": "WRITE",
+      "proof": "WRITE sounds like RIGHT.",
+      "reasoning": "RIGHT means correct and sounds like WRITE, to put pen to paper.",
+      "comments": "A solver could consider WRITE, though the final sound indicator favours the preceding verb phrase as fodder.",
+      "mask": ".I...",
+      "crossGuess": "RIGHT",
+      "verdict": "pass"
+    },
+    {
+      "id": "desk-2.0-1030",
+      "clue": "Draw a piece of neckwear (3)",
+      "guess": "TIE",
+      "material": "a piece of neckwear",
+      "proof": "“Draw” and “a piece of neckwear” are two meanings of TIE.",
+      "reasoning": "A drawn match and a piece of neckwear can both be a tie.",
+      "comments": "Clean double definition, with a good misleading verb reading.",
+      "mask": "T.E",
+      "crossGuess": "TIE",
+      "verdict": "pass"
+    }
+  ]
+}

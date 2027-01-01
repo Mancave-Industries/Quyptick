@@ -1,0 +1,224 @@
+{
+  "status": "approved",
+  "approvedBy": "Astra editorial review",
+  "blindBy": "Independent isolated solver",
+  "checksum": "c6e37754f81f1dc689f227c4aca6075bce4add7a6fe5a7e3a73bcdbb180fc3b3",
+  "snapshot": {
+    "id": "q2-standard-2027-01-15",
+    "tier": "standard",
+    "entries": [
+      {
+        "reviewId": "desk-2.0-1001",
+        "answer": "CROW",
+        "device": "hidden",
+        "clue": "Bird caught in frantic row (4)",
+        "row": 4,
+        "col": 0,
+        "direction": "down",
+        "bonus": false,
+        "number": 5,
+        "guide": {
+          "technique": "Hidden word",
+          "indicator": "caught in",
+          "definition": "Bird",
+          "explanation": "The last letter of frantiC and all of ROW make CROW, a black bird.",
+          "hints": [
+            "Hidden word",
+            "Look at “caught in”.",
+            "The definition is “Bird”.",
+            "Run the end of FRANTIC straight into ROW."
+          ]
+        }
+      },
+      {
+        "reviewId": "desk-2.0-1002",
+        "answer": "MELON",
+        "device": "anagram",
+        "clue": "Lemon twisted into another fruit (5)",
+        "row": 1,
+        "col": 2,
+        "direction": "across",
+        "bonus": false,
+        "number": 2,
+        "guide": {
+          "technique": "Anagram",
+          "indicator": "twisted",
+          "definition": "another fruit",
+          "explanation": "Twist the letters of LEMON into MELON, another fruit.",
+          "hints": [
+            "Anagram",
+            "Look at “twisted”.",
+            "The definition is “another fruit”.",
+            "Mix the five letters of LEMON."
+          ]
+        }
+      },
+      {
+        "reviewId": "desk-2.0-1003",
+        "answer": "EAST",
+        "device": "initials",
+        "clue": "Direction established as ships turn initially (4)",
+        "row": 1,
+        "col": 3,
+        "direction": "down",
+        "bonus": false,
+        "number": 3,
+        "guide": {
+          "technique": "First letters",
+          "indicator": "initially",
+          "definition": "Direction",
+          "explanation": "Take the first letters of Established As Ships Turn. They point EAST, towards the sunrise.",
+          "hints": [
+            "First letters",
+            "Look at “initially”.",
+            "The definition is “Direction”.",
+            "Look at the four words between DIRECTION and INITIALLY."
+          ]
+        }
+      },
+      {
+        "reviewId": "desk-2.0-1004",
+        "answer": "SNAIL",
+        "device": "anagram",
+        "clue": "Slow mover with broken nails (5)",
+        "row": 0,
+        "col": 6,
+        "direction": "down",
+        "bonus": false,
+        "number": 1,
+        "guide": {
+          "technique": "Anagram",
+          "indicator": "broken",
+          "definition": "Slow mover",
+          "explanation": "Rearrange NAILS to get SNAIL, famous for its slow pace.",
+          "hints": [
+            "Anagram",
+            "Look at “broken”.",
+            "The definition is “Slow mover”.",
+            "Put the five letters of NAILS in a new order."
+          ]
+        }
+      },
+      {
+        "reviewId": "desk-2.0-1005",
+        "answer": "CART",
+        "device": "container",
+        "clue": "Wagon for cat holding rat’s head (4)",
+        "row": 4,
+        "col": 0,
+        "direction": "across",
+        "bonus": false,
+        "number": 5,
+        "guide": {
+          "technique": "Insertion",
+          "indicator": "holding",
+          "definition": "Wagon",
+          "explanation": "Put R, the head of Rat, inside CAT. CA(R)T gives CART, a wagon.",
+          "hints": [
+            "Insertion",
+            "Look at “holding”.",
+            "The definition is “Wagon”.",
+            "Put the first letter of RAT inside CAT."
+          ]
+        }
+      },
+      {
+        "reviewId": "desk-2.0-1006",
+        "answer": "STAIR",
+        "device": "homophone",
+        "clue": "Step that sounds like a long look (5)",
+        "row": 3,
+        "col": 3,
+        "direction": "across",
+        "bonus": true,
+        "number": 4,
+        "guide": {
+          "technique": "Sound-alike",
+          "indicator": "sounds like",
+          "definition": "Step",
+          "explanation": "A long look is a STARE. Say it aloud and you hear STAIR, a single step.",
+          "hints": [
+            "Sound-alike",
+            "Look at “sounds like”.",
+            "The definition is “Step”.",
+            "Say the word for looking fixedly at someone. Now think of a step indoors."
+          ]
+        }
+      }
+    ]
+  },
+  "review": [
+    {
+      "id": "desk-2.0-1001",
+      "clue": "Bird caught in frantic row (4)",
+      "guess": "CROW",
+      "material": "frantic row",
+      "proof": "frantiCROW hides CROW.",
+      "reasoning": "Bird hidden across frantiC ROW. ‘Caught in’ signals the hidden answer.",
+      "comments": "Clean. The final three letters are conspicuous, which suits a starter.",
+      "mask": "C...",
+      "crossGuess": "CROW",
+      "verdict": "pass"
+    },
+    {
+      "id": "desk-2.0-1002",
+      "clue": "Lemon twisted into another fruit (5)",
+      "guess": "MELON",
+      "material": "Lemon",
+      "proof": "Rearrange LEMON to get MELON.",
+      "reasoning": "Twist the letters of LEMON to make another fruit.",
+      "comments": "Clean anagram with a natural surface.",
+      "mask": ".E..N",
+      "crossGuess": "MELON",
+      "verdict": "pass"
+    },
+    {
+      "id": "desk-2.0-1003",
+      "clue": "Direction established as ships turn initially (4)",
+      "guess": "EAST",
+      "material": "established as ships turn",
+      "proof": "The first letters of “established as ships turn” spell EAST.",
+      "reasoning": "The initials of Established As Ships Turn give the direction.",
+      "comments": "Clear. ‘Initially’ works at the end.",
+      "mask": "E..T",
+      "crossGuess": "EAST",
+      "verdict": "pass"
+    },
+    {
+      "id": "desk-2.0-1004",
+      "clue": "Slow mover with broken nails (5)",
+      "guess": "SNAIL",
+      "material": "nails",
+      "proof": "Rearrange NAILS to get SNAIL.",
+      "reasoning": "Break up NAILS and rearrange to find a slow mover.",
+      "comments": "Clean.",
+      "mask": ".N...",
+      "crossGuess": "SNAIL",
+      "verdict": "pass"
+    },
+    {
+      "id": "desk-2.0-1005",
+      "clue": "Wagon for cat holding rat’s head (4)",
+      "guess": "CART",
+      "material": "CAT+R@2",
+      "proof": "Put R inside CAT to make CA(R)T.",
+      "reasoning": "Put R, the head of rat, inside CAT to get a wagon.",
+      "comments": "Clean container. The definition fixes the insertion point.",
+      "mask": "C..T",
+      "crossGuess": "CART",
+      "verdict": "pass"
+    },
+    {
+      "id": "desk-2.0-1006",
+      "clue": "Step that sounds like a long look (5)",
+      "guess": "STAIR",
+      "material": "STARE",
+      "proof": "STARE sounds like STAIR.",
+      "reasoning": "A step sounds like STARE, a long look.",
+      "comments": "‘Sounds like’ sits between two five-letter answers, so STARE is a possible reverse reading. A sound cue at the end would help.",
+      "mask": "S..I.",
+      "crossGuess": "STAIR",
+      "verdict": "pass"
+    }
+  ]
+}

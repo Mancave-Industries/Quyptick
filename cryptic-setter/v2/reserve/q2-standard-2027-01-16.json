@@ -1,0 +1,224 @@
+{
+  "status": "approved",
+  "approvedBy": "Astra editorial review",
+  "blindBy": "Independent isolated solver",
+  "checksum": "d0c06f11eccba587b13e2b24b9f4d4d65dbc132449eb4c6af7c9d93ef5396ca3",
+  "snapshot": {
+    "id": "q2-standard-2027-01-16",
+    "tier": "standard",
+    "entries": [
+      {
+        "reviewId": "desk-2.0-1007",
+        "answer": "PLANE",
+        "device": "deletion",
+        "clue": "Aircraft on a planet cut short (5)",
+        "row": 0,
+        "col": 3,
+        "direction": "down",
+        "bonus": false,
+        "number": 2,
+        "guide": {
+          "technique": "Deletion",
+          "indicator": "cut short",
+          "definition": "Aircraft",
+          "explanation": "Cut the final T from PLANET to leave PLANE, an aircraft.",
+          "hints": [
+            "Deletion",
+            "Look at “cut short”.",
+            "The definition is “Aircraft”.",
+            "Take the last letter off PLANET."
+          ]
+        }
+      },
+      {
+        "reviewId": "desk-2.0-1008",
+        "answer": "JUMPER",
+        "device": "double",
+        "clue": "One who leaps into a woolly top? (6)",
+        "row": 0,
+        "col": 0,
+        "direction": "across",
+        "bonus": false,
+        "number": 1,
+        "guide": {
+          "technique": "Double definition",
+          "indicator": "",
+          "definition": "One who leaps",
+          "explanation": "A JUMPER can be an athlete who leaps or a warm knitted top.",
+          "hints": [
+            "Double definition",
+            "Find two meanings for one word.",
+            "The definition is “One who leaps”.",
+            "Think of a high jump competitor and something you might knit."
+          ]
+        }
+      },
+      {
+        "reviewId": "desk-2.0-1009",
+        "answer": "STAB",
+        "device": "reversal",
+        "clue": "Thrust as bats turn back (4)",
+        "row": 4,
+        "col": 0,
+        "direction": "down",
+        "bonus": false,
+        "number": 5,
+        "guide": {
+          "technique": "Reversal",
+          "indicator": "turn back",
+          "definition": "Thrust",
+          "explanation": "Reverse BATS to get STAB, a sharp thrust.",
+          "hints": [
+            "Reversal",
+            "Look at “turn back”.",
+            "The definition is “Thrust”.",
+            "Read BATS from right to left."
+          ]
+        }
+      },
+      {
+        "reviewId": "desk-2.0-1010",
+        "answer": "DATE",
+        "device": "double",
+        "clue": "Appointment with a fruit? (4)",
+        "row": 2,
+        "col": 5,
+        "direction": "down",
+        "bonus": false,
+        "number": 4,
+        "guide": {
+          "technique": "Double definition",
+          "indicator": "",
+          "definition": "Appointment",
+          "explanation": "A DATE can be a romantic appointment or the sweet fruit of a palm.",
+          "hints": [
+            "Double definition",
+            "Find two meanings for one word.",
+            "The definition is “Appointment”.",
+            "Think of a romantic rendezvous and a sweet fruit that grows on a palm."
+          ]
+        }
+      },
+      {
+        "reviewId": "desk-2.0-1011",
+        "answer": "SILENT",
+        "device": "initials",
+        "clue": "Quiet at first, students in library enjoy new thriller (6)",
+        "row": 4,
+        "col": 0,
+        "direction": "across",
+        "bonus": false,
+        "number": 5,
+        "guide": {
+          "technique": "First letters",
+          "indicator": "at first",
+          "definition": "Quiet",
+          "explanation": "The first letters of Students In Library Enjoy New Thriller spell SILENT, meaning quiet.",
+          "hints": [
+            "First letters",
+            "Look at “at first”.",
+            "The definition is “Quiet”.",
+            "Take the first letters of the six words from STUDENTS onwards."
+          ]
+        }
+      },
+      {
+        "reviewId": "desk-2.0-1012",
+        "answer": "SANDPIT",
+        "device": "charade",
+        "clue": "Play area with beach material and a large hole (7)",
+        "row": 2,
+        "col": 2,
+        "direction": "across",
+        "bonus": true,
+        "number": 3,
+        "guide": {
+          "technique": "Charade",
+          "indicator": "",
+          "definition": "Play area",
+          "explanation": "SAND from the beach, plus a PIT or large hole, makes a SANDPIT for children to play in.",
+          "hints": [
+            "Charade",
+            "Solve the parts in order, then join them.",
+            "The definition is “Play area”.",
+            "Join what you use to build castles at the seaside to a deep hole."
+          ]
+        }
+      }
+    ]
+  },
+  "review": [
+    {
+      "id": "desk-2.0-1007",
+      "clue": "Aircraft on a planet cut short (5)",
+      "guess": "PLANE",
+      "material": "PLANET-5",
+      "proof": "Remove T (letter 6) from PLANET to get PLANE.",
+      "reasoning": "Cut the last letter from PLANET to get an aircraft.",
+      "comments": "‘On a’ does little in the cryptic reading. ‘Aircraft from a planet cut short’ would make the link explicit.",
+      "mask": "P...E",
+      "crossGuess": "PLANE",
+      "verdict": "pass"
+    },
+    {
+      "id": "desk-2.0-1008",
+      "clue": "One who leaps into a woolly top? (6)",
+      "guess": "JUMPER",
+      "material": "a woolly top",
+      "proof": "“One who leaps” and “a woolly top” are two meanings of JUMPER.",
+      "reasoning": "Double definition. Someone who leaps and a woolly top in British English.",
+      "comments": "‘Into’ is loose as a link but adds to the joke. British vocabulary.",
+      "mask": "...P..",
+      "crossGuess": "JUMPER",
+      "verdict": "pass"
+    },
+    {
+      "id": "desk-2.0-1009",
+      "clue": "Thrust as bats turn back (4)",
+      "guess": "STAB",
+      "material": "bats",
+      "proof": "Read BATS backwards for STAB.",
+      "reasoning": "Turn BATS back to get a thrust.",
+      "comments": "Clear reversal.",
+      "mask": "S...",
+      "crossGuess": "STAB",
+      "verdict": "pass"
+    },
+    {
+      "id": "desk-2.0-1010",
+      "clue": "Appointment with a fruit? (4)",
+      "guess": "DATE",
+      "material": "a fruit",
+      "proof": "“Appointment” and “a fruit” are two meanings of DATE.",
+      "reasoning": "Double definition. An appointment and a fruit.",
+      "comments": "Clean, very easy.",
+      "mask": "..T.",
+      "crossGuess": "DATE",
+      "verdict": "pass"
+    },
+    {
+      "id": "desk-2.0-1011",
+      "clue": "Quiet at first, students in library enjoy new thriller (6)",
+      "guess": "SILENT",
+      "material": "students in library enjoy new thriller",
+      "proof": "The first letters of “students in library enjoy new thriller” spell SILENT.",
+      "reasoning": "Take the first letters of Students In Library Enjoy New Thriller for ‘quiet’.",
+      "comments": "Clear. ‘At first’ points forward after the definition.",
+      "mask": "S..E.T",
+      "crossGuess": "SILENT",
+      "verdict": "pass"
+    },
+    {
+      "id": "desk-2.0-1012",
+      "clue": "Play area with beach material and a large hole (7)",
+      "guess": "SANDPIT",
+      "material": "SAND+PIT",
+      "proof": "SAND + PIT gives SANDPIT.",
+      "reasoning": "SAND is beach material and PIT is a large hole. Together they make a play area.",
+      "comments": "Clean charade. British usage.",
+      "mask": ".A.D...",
+      "crossGuess": "SANDPIT",
+      "verdict": "pass"
+    }
+  ]
+}

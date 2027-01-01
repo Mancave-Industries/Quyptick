@@ -21,6 +21,7 @@ const state = {
   feedback: null, // { entryIndex, cells: {"r,c": 'green'|'yellow'|'gray'} } while a wrong guess is flashing
   submitting: false, // true during the flash window — input is paused
   justSolvedEntry: null, // entry index to flip-animate for one render, then cleared
+  help: {},
   guessHistory: {}, // entryIndex -> [{ letters: 'ABCDEFGH', statuses: [...] }, ...], every submitted attempt
   attemptsUsed: 0, // wrong full-submissions across the WHOLE puzzle, shared pool (not per-entry)
   maxAttempts: 5,
@@ -85,44 +86,79 @@ function updateLetterStatus(letters, statuses) {
   }
 }
 
-// Small synthesized sound effects via WebAudio — no audio files to fetch,
-// nothing to fail loading. AudioContext is created lazily on first use so
-// it starts inside a real user gesture (typing/clicking), satisfying
-// browser autoplay policies.
+// Create or resume the context inside the user's gesture. Safari can
+// interrupt a context on lock or after switching to another app.
 let audioCtx = null;
+function renderSound() {
+  const btn = document.getElementById('sound-toggle');
+  const status = state.soundOn ? 'On' : 'Off';
+  btn.setAttribute('aria-checked', String(state.soundOn));
+  btn.title = 'Sound ' + status.toLowerCase();
+  document.getElementById('sound-state').textContent = status;
+}
+
+function stopAudio() {
+  const ctx = audioCtx;
+  audioCtx = null;
+  // Discard pending tones so a muted session cannot replay them later.
+  try { ctx?.close()?.catch(() => {}); } catch { /* already stopped */ }
+}
+
+function audioUnavailable() {
+  stopAudio();
+  state.soundOn = false;
+  renderSound();
+  showToast('Sound unavailable. Tap to retry.');
+}
+
 function getAudioCtx() {
-  if (!audioCtx) {
-    const Ctx = window.AudioContext || window.webkitAudioContext;
-    if (!Ctx) return null;
-    audioCtx = new Ctx();
+  if (!state.soundOn) return null;
+  try {
+    if (!audioCtx || audioCtx.state === 'closed') {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new Ctx();
+    }
+    const ctx = audioCtx;
+    if (ctx.state === 'suspended' || ctx.state === 'interrupted') {
+      ctx.resume()?.catch(() => {
+        if (ctx === audioCtx) audioUnavailable();
+      });
+    }
+    return ctx;
+  } catch {
+    audioUnavailable();
+    return null;
   }
-  if (audioCtx.state === 'suspended') audioCtx.resume();
-  return audioCtx;
 }
 
 function beep(freq, duration, type, gainPeak, startDelay) {
-  if (!state.soundOn) return;
   const ctx = getAudioCtx();
   if (!ctx) return;
-  const t0 = ctx.currentTime + (startDelay || 0);
-  const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
-  osc.type = type || 'sine';
-  osc.frequency.setValueAtTime(freq, t0);
-  gain.gain.setValueAtTime(0, t0);
-  gain.gain.linearRampToValueAtTime(gainPeak || 0.12, t0 + 0.01);
-  gain.gain.exponentialRampToValueAtTime(0.001, t0 + duration);
-  osc.connect(gain).connect(ctx.destination);
-  osc.start(t0);
-  osc.stop(t0 + duration + 0.02);
+  try {
+    const t0 = ctx.currentTime + (startDelay || 0);
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t0);
+    gain.gain.setValueAtTime(0, t0);
+    gain.gain.linearRampToValueAtTime(gainPeak, t0 + 0.005);
+    gain.gain.exponentialRampToValueAtTime(0.001, t0 + duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(t0);
+    osc.stop(t0 + duration + 0.02);
+  } catch {
+    // Audio errors must never stop a guess being recorded or saved.
+    audioUnavailable();
+  }
 }
 
-function playTick() { beep(700, 0.035, 'square', 0.045); }
+function playTick() { beep(810, 0.045, 'triangle', 0.085); }
 function playCorrect() {
   beep(660, 0.09, 'sine', 0.12);
   beep(880, 0.12, 'sine', 0.12, 0.09);
 }
-function playWrong() { beep(170, 0.18, 'sawtooth', 0.09); }
+function playWrong() { beep(215, 0.18, 'triangle', 0.125); }
 function playComplete() {
   [523, 659, 784, 1046].forEach((f, i) => beep(f, 0.16, 'sine', 0.14, i * 0.09));
 }
@@ -168,10 +204,43 @@ function currentPuzzleIndex(total) {
   return Math.min(Math.max(saved, 0), total - 1);
 }
 
-// UTC calendar day, not the player's local day — avoids the daily puzzle
-// rolling over at a different real-world moment for every timezone.
-function todayKey() {
-  return new Date().toISOString().slice(0, 10);
+// All players change puzzle at UK midnight, including during BST.
+const londonDay = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Europe/London', day: '2-digit', month: '2-digit', year: 'numeric',
+});
+function todayKey(when = new Date()) {
+  const parts = Object.fromEntries(londonDay.formatToParts(when).map(p => [p.type, p.value]));
+  return [parts.year, parts.month, parts.day].join('-');
+}
+
+function setupDailyRollover() {
+  if (state.puzzle._preview || getViewMode() !== 'daily') return;
+  let checking = false;
+  async function check() {
+    if (checking || document.hidden || getViewMode() !== 'daily') return;
+    const today = todayKey();
+    if (state.puzzle._dailyKey === today) return;
+    checking = true;
+    if (state.puzzle._mode === 'daily' && !state.puzzle._usingFallback) {
+      state.puzzle._usingFallback = true;
+      renderModeChrome();
+    }
+    try {
+      // Keep the previous grid playable until the new release is complete.
+      // All edits are already saved under the previous puzzle's ID.
+      const next = await loadDailyPuzzle();
+      if (next?._dailyKey === today && getViewMode() === 'daily') location.reload();
+    } catch { /* Offline or a deploy in progress. Try again on the next minute. */ }
+    finally { checking = false; }
+  }
+  function onMinute() {
+    check();
+    setTimeout(onMinute, 60000 - Date.now() % 60000);
+  }
+  document.addEventListener('visibilitychange', check);
+  window.addEventListener('pageshow', check);
+  window.addEventListener('online', check);
+  onMinute();
 }
 
 function getViewMode() {
@@ -202,6 +271,7 @@ async function loadArchivePuzzle() {
   const puzzle = await (await fetch(`puzzles/${id}.json`, { cache: 'no-store' })).json();
   puzzle._id = id;
   puzzle._mode = 'archive';
+  puzzle._preview = !!manifest.preview;
   puzzle._index = index;
   puzzle._total = manifest.puzzles.length;
   puzzle._manifest = manifest.puzzles;
@@ -213,29 +283,13 @@ async function loadArchivePuzzle() {
 // has active. Returns null if daily.json doesn't exist yet or is empty —
 // the caller falls back to the archive rather than showing a dead screen.
 async function loadDailyPuzzle() {
-  const res = await fetch('puzzles/daily.json', { cache: 'no-store' });
+  const today = todayKey();
+  const res = await fetch('puzzles/daily.json?day=' + today, { cache: 'no-store' });
   if (!res.ok) return null;
   const daily = await res.json();
-  const days = Object.keys(daily.days || {}).sort();
-  if (days.length === 0) return null;
-
-  const key = todayKey();
-  let usingKey = days.includes(key) ? key : null;
-  let usingFallback = false;
-  if (!usingKey) {
-    const past = days.filter((d) => d <= key);
-    usingKey = past.length ? past[past.length - 1] : days[days.length - 1];
-    usingFallback = true;
-  }
-
-  const dayEntry = daily.days[usingKey];
-  let tier = getDailyTierChoice();
-  const league = loadLeague();
-  if (tier === 'hard' && !league.hardUnlocked) tier = 'standard';
-  if (!dayEntry[tier]) tier = 'standard';
-  const id = dayEntry[tier];
-  if (!id) return null;
-
+  const choice = dailyChoice(daily.days || {}, today, getDailyTierChoice(), loadLeague().hardUnlocked);
+  if (!choice) return null;
+  const { key: usingKey, tier, id, stale: usingFallback } = choice;
   const puzzle = await (await fetch(`puzzles/${id}.json`, { cache: 'no-store' })).json();
   const manifest = await (await fetch('puzzles/manifest.json', { cache: 'no-store' })).json();
   puzzle._id = id;
@@ -243,7 +297,7 @@ async function loadDailyPuzzle() {
   puzzle._dailyKey = usingKey;
   puzzle._tier = tier;
   puzzle._usingFallback = usingFallback;
-  puzzle._hasHardToday = !!dayEntry.hard;
+  puzzle._hasHardToday = choice.hasHard;
   puzzle._manifest = manifest.puzzles;
   puzzle._index = manifest.puzzles.indexOf(id);
   puzzle._total = manifest.puzzles.length;
@@ -279,6 +333,10 @@ function switchDailyTier(tier) {
     showToast('Build a 5-day streak to unlock Hard');
     return;
   }
+  if (tier === 'hard' && !state.puzzle._hasHardToday) {
+    showToast('No Hard puzzle scheduled today');
+    return;
+  }
   setDailyTierChoice(tier);
   setViewMode('daily');
   location.reload();
@@ -309,7 +367,7 @@ function checkBonusUnlock() {
 
 function checkAllSolved() {
   if (state.puzzle.entries.every((_, i) => state.solved.has(i))) {
-    state.finishTime = Date.now();
+    state.finishTime ??= Date.now();
     showSolvedPanel();
     saveStreak();
     updateLeagueOnSolve();
@@ -323,14 +381,7 @@ function setActiveEntry(idx) {
   render();
 }
 
-// Cursor advances exactly one cell per keystroke and always overwrites
-// whatever's there — including a letter a crossing entry already placed.
-// Correct play reproduces the same letter at shared cells, so this is a
-// no-op visually; it also keeps keystroke count and cursor position in
-// exact lockstep with the answer. Filling the last cell no longer
-// auto-submits — Wordle mechanics call for an explicit Enter, which is
-// also what makes per-letter green/yellow/gray feedback meaningful (you
-// see it, then act on it, rather than it flashing past mid-keystroke).
+// Type full answers, but never erase a confirmed crossing.
 function typeLetter(letter) {
   if (state.submitting || state.failed) return;
   const entry = state.puzzle.entries[state.activeEntry];
@@ -338,7 +389,8 @@ function typeLetter(letter) {
   const cells = entryCells(entry);
   if (state.cursor >= cells.length) return;
   const { r, c } = cells[state.cursor];
-  state.letters[`${r},${c}`] = letter.toUpperCase();
+  if (!isCellLocked(r, c)) state.letters[r + ',' + c] = letter.toUpperCase();
+  state.startTime ??= Date.now();
   playTick();
   state.cursor = Math.min(state.cursor + 1, cells.length - 1);
   render();
@@ -350,13 +402,13 @@ function backspace() {
   const entry = state.puzzle.entries[state.activeEntry];
   if (isEntrySolved(state.activeEntry)) return;
   const cells = entryCells(entry);
-  const { r, c } = cells[state.cursor];
-  if (state.letters[`${r},${c}`]) {
-    delete state.letters[`${r},${c}`];
-  } else {
-    state.cursor = Math.max(0, state.cursor - 1);
-    const prev = cells[state.cursor];
-    delete state.letters[`${prev.r},${prev.c}`];
+  // A solved crossing must never trap the cursor when correcting an earlier letter.
+  let k = state.cursor;
+  if (!state.letters[cells[k].r + ',' + cells[k].c]) k--;
+  while (k >= 0 && isCellLocked(cells[k].r, cells[k].c)) k--;
+  if (k >= 0) {
+    state.cursor = k;
+    delete state.letters[cells[k].r + ',' + cells[k].c];
   }
   render();
   saveProgress();
@@ -417,6 +469,7 @@ function submitEntry() {
   state.feedback = { entryIndex: idx, cells: feedbackCells };
   state.submitting = true;
   state.attemptsUsed += 1;
+  if (state.attemptsUsed >= state.maxAttempts) state.finishTime ??= Date.now();
   playWrong();
   render();
   flashShake();
@@ -534,6 +587,8 @@ function syncKbdHeight() {
 
 function renderGrid() {
   const grid = document.getElementById('grid');
+  grid.style.aspectRatio = state.cols + ' / ' + state.rows;
+  grid.style.setProperty('--grid-ratio', state.cols / state.rows);
   grid.style.gridTemplateColumns = `repeat(${state.cols}, 1fr)`;
   grid.style.gridTemplateRows = `repeat(${state.rows}, 1fr)`;
   grid.innerHTML = '';
@@ -658,6 +713,10 @@ function renderActiveClue() {
   const text = document.getElementById('active-clue-text');
   const label = `${entry.number} ${entry.direction.toUpperCase()}${entry.bonus ? ' · BONUS' : ''} · (${entry.answer.length})`;
   tag.textContent = label;
+  const hint = document.getElementById('hint');
+  hint.hidden = !entry.guide;
+  hint.disabled = state.submitting || (!state.solved.has(state.activeEntry) && !state.help[state.activeEntry] && hintsUsed() >= 3);
+  hint.textContent = state.solved.has(state.activeEntry) ? 'Why?' : 'Hint · ' + (3 - hintsUsed()) + ' left';
   text.textContent = entry.clue.replace(/\s*\(\d+\)\s*$/, '');
 }
 
@@ -714,14 +773,34 @@ function renderClueList() {
       ? '🔒 solve the other five to reveal'
       : `${entry.clue}`;
     li.append(num, txt);
-    if (!isLocked) li.addEventListener('click', () => setActiveEntry(idx));
+    if (!isLocked) {
+      if (entry.guide && (state.solved.has(idx) || state.failed)) {
+        const why = document.createElement('button');
+        why.type = 'button';
+        why.className = 'coach-action';
+        why.textContent = 'Why?';
+        why.addEventListener('click', () => coach(idx));
+        li.appendChild(why);
+      } else {
+        li.tabIndex = 0;
+        li.setAttribute('role', 'button');
+        li.addEventListener('click', () => setActiveEntry(idx));
+        li.addEventListener('keydown', ev => {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            ev.stopPropagation();
+            setActiveEntry(idx);
+          }
+        });
+      }
+    }
     list.appendChild(li);
   };
 
   addHeading('ACROSS');
-  across.forEach(addEntry);
+  across.sort((a,b) => state.puzzle.entries[a].number - state.puzzle.entries[b].number).forEach(addEntry);
   addHeading('DOWN');
-  down.forEach(addEntry);
+  down.sort((a,b) => state.puzzle.entries[a].number - state.puzzle.entries[b].number).forEach(addEntry);
 }
 
 function renderKeyboard() {
@@ -749,10 +828,7 @@ function showSolvedPanel() {
   document.getElementById('solved-panel').classList.add('show');
   document.getElementById('keyboard').style.display = 'none';
   syncKbdHeight();
-  const elapsed = Math.max(0, Math.round((state.finishTime - state.startTime) / 1000));
-  const mm = Math.floor(elapsed / 60);
-  const ss = String(elapsed % 60).padStart(2, '0');
-  document.getElementById('solved-time').textContent = `${mm}:${ss} · no reveals`;
+  document.getElementById('solved-time').textContent = scoreLine();
   const bonusEntry = state.puzzle.entries[bonusEntryIndex()];
   document.getElementById('solved-bonus-line').textContent = bonusEntry
     ? `✦ bonus word found: ${bonusEntry.answer}`
@@ -784,15 +860,30 @@ function showFailPanel() {
   nextBtn.disabled = state.puzzle._total <= 1;
 }
 
-function shareResult() {
-  const bonusEntry = state.puzzle.entries[bonusEntryIndex()];
-  const squares = state.puzzle.entries.map((e) => (e.bonus ? '🟨' : '🟩')).join('');
-  const text = `QUYPTICK ${state.puzzle._id}\n${squares}\nBonus word: ${bonusEntry ? bonusEntry.answer : ''}`;
-  if (navigator.clipboard) {
-    navigator.clipboard.writeText(text).then(() => showToast('Copied result to clipboard'));
-  } else {
-    showToast(text);
+function hintsUsed() {
+  return Math.min(3, Object.values(state.help).reduce((n, r) => n + r.step, 0));
+}
+function elapsedTime() {
+  const total = state.startTime == null ? 0 :
+    Math.max(0, Math.floor(((state.finishTime ?? Date.now()) - state.startTime) / 1000));
+  const parts = [Math.floor(total / 60) % 60, total % 60];
+  if (total >= 3600) parts.unshift(Math.floor(total / 3600));
+  return parts.map(n => String(n).padStart(2, '0')).join(':');
+}
+function scoreLine() {
+  return '⏱ ' + elapsedTime() + ' · Hints ' + hintsUsed() + '/3';
+}
+async function shareResult() {
+  const squares = state.puzzle.entries.map(e => e.bonus ? '🟨' : '🟩').join('');
+  const text = `QUYPTICK ${state.puzzle._dailyKey || state.puzzle._id}\n${squares}\n${scoreLine()}\nhttps://mancaveindustries.store/Quyptick/\nhttps://mancaveindustries.store/`;
+  if (navigator.share) {
+    try { await navigator.share({text}); return; }
+    catch (error) { if (error.name === 'AbortError') return; }
   }
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast('Result copied');
+  } catch { window.prompt('Copy your result', text); }
 }
 
 function progressKey() {
@@ -820,6 +911,8 @@ function saveProgress() {
       bonusUnlocked: state.bonusUnlocked,
       startTime: state.startTime,
       letterStatus: state.letterStatus,
+      help: state.help,
+      finishTime: state.finishTime,
       guessHistory: state.guessHistory,
       attemptsUsed: state.attemptsUsed,
       failed: state.failed,
@@ -830,7 +923,7 @@ function saveProgress() {
 function loadProgress() {
   const raw = localStorage.getItem(progressKey());
   if (!raw) {
-    state.startTime = Date.now();
+    state.startTime = null;
     return;
   }
   try {
@@ -840,19 +933,21 @@ function loadProgress() {
       // it rather than filling the current grid with answers from a
       // different puzzle.
       localStorage.removeItem(progressKey());
-      state.startTime = Date.now();
+      state.startTime = null;
       return;
     }
     state.letters = saved.letters || {};
     state.solved = new Set(saved.solved || []);
     state.bonusUnlocked = !!saved.bonusUnlocked;
-    state.startTime = saved.startTime || Date.now();
+    state.startTime = saved.startTime ?? null;
     state.letterStatus = saved.letterStatus || {};
     state.guessHistory = saved.guessHistory || {};
+    state.help = saved.help || {};
+    state.finishTime = saved.finishTime || null;
     state.attemptsUsed = saved.attemptsUsed || 0;
-    state.failed = !!saved.failed;
+    state.failed = !!saved.failed || state.attemptsUsed >= state.maxAttempts;
   } catch {
-    state.startTime = Date.now();
+    state.startTime = null;
   }
 }
 
@@ -919,7 +1014,7 @@ function isNextCalendarDay(prevKey, key) {
 // Archive play never touches league state: back-playing an old puzzle
 // isn't "today's" puzzle, so it can't be used to farm the streak.
 function updateLeagueOnSolve() {
-  if (state.puzzle._mode !== 'daily') return;
+  if (state.puzzle._mode !== 'daily' || state.puzzle._usingFallback) return;
   const league = loadLeague();
   const key = state.puzzle._dailyKey;
   if (league.lastCompletedDate === key) return; // already counted today
@@ -945,7 +1040,7 @@ function updateLeagueOnSolve() {
 // the 3-fail demotion — unlike Wordle, a broken streak here can also take
 // away access, not just the badge.
 function updateLeagueOnFail() {
-  if (state.puzzle._mode !== 'daily' || state.puzzle._tier !== 'hard') return;
+  if (state.puzzle._mode !== 'daily' || state.puzzle._usingFallback || state.puzzle._tier !== 'hard') return;
   const league = loadLeague();
   const key = state.puzzle._dailyKey;
   if (league.lastHardResultDate === key) return; // already counted today
@@ -990,6 +1085,10 @@ function renderModeChrome() {
   document.getElementById('puzzle-nav').classList.toggle('hidden', isDaily);
   document.getElementById('archive-banner').classList.toggle('hidden', isDaily);
 
+  if (state.puzzle._preview) {
+    document.getElementById('archive-banner').classList.add('hidden');
+    document.getElementById('date-label').textContent = 'Playtest · ' + (state.puzzle._index + 1) + ' of ' + state.puzzle._total;
+  }
   if (!isDaily) return;
   const league = loadLeague();
   const standardTab = document.getElementById('tab-standard');
@@ -999,7 +1098,7 @@ function renderModeChrome() {
   hardTab.classList.toggle('locked', !league.hardUnlocked);
 
   document.getElementById('daily-status').textContent = state.puzzle._usingFallback
-    ? `catching up · ${state.puzzle._dailyKey}`
+    ? `Archive practice · ${state.puzzle._dailyKey}`
     : 'today';
 }
 
@@ -1020,15 +1119,18 @@ function setupTheme() {
 }
 
 function setupSound() {
-  const stored = localStorage.getItem('quyptick-sound');
-  state.soundOn = stored !== 'off';
+  state.soundOn = localStorage.getItem('quyptick-sound') !== 'off';
   const btn = document.getElementById('sound-toggle');
-  btn.textContent = state.soundOn ? '♪' : '✕';
+  renderSound();
+  document.addEventListener('touchend', e => {
+    if (e.target.closest('.kbd-key, .cell, #hint')) getAudioCtx();
+  }, { passive: true });
   btn.addEventListener('click', () => {
     state.soundOn = !state.soundOn;
     localStorage.setItem('quyptick-sound', state.soundOn ? 'on' : 'off');
-    btn.textContent = state.soundOn ? '♪' : '✕';
-    if (state.soundOn) playTick();
+    renderSound();
+    if (state.soundOn) playCorrect();
+    else stopAudio();
   });
 }
 
@@ -1070,8 +1172,72 @@ function setupMenu() {
   });
 }
 
+function assistance() {
+  const records = Object.values(state.help);
+  const answers = records.filter(r => r.step === 6).length;
+  if (answers) return answers + (answers === 1 ? ' answer shown' : ' answers shown');
+  if (records.some(r => r.letter)) return 'letter help';
+  return records.length ? 'with hints' : 'unassisted';
+}
+
+function coach(idx) {
+  const entry = state.puzzle.entries[idx];
+  const guide = entry.guide;
+  const done = state.solved.has(idx) || state.failed;
+  if (!guide || state.submitting || (entry.bonus && !state.bonusUnlocked && !state.failed)) return;
+  const dialog = document.getElementById('coach');
+  const steps = document.getElementById('steps');
+  const more = document.getElementById('more');
+  if (!done && !state.help[idx] && hintsUsed() >= 3) return;
+  if (!done) state.startTime ??= Date.now();
+  const record = done ? {step: 6} : (state.help[idx] ??= {step: 1});
+  const label = entry.number + ' ' + entry.direction;
+  document.getElementById('coach-title').textContent = entry.clue;
+  function draw() {
+    steps.replaceChildren();
+    const level = record.step;
+    document.getElementById('coach-ref').textContent = label + (level === 6 ? ' · Explained' : ' · Hints used ' + hintsUsed() + '/3');
+    function row(title, message) {
+      const p = document.createElement('p');
+      const tag = document.createElement('strong');
+      tag.textContent = title;
+      p.append(tag, document.createTextNode(message));
+      steps.append(p);
+    }
+    const titles = ['Technique','What to notice','Definition','How to start'];
+    if (level === 6) {
+      row('Answer',entry.answer);
+      row(guide.technique, guide.explanation);
+      if (guide.indicator) row('Signal',guide.indicator);
+      if (entry.device !== 'cryptic') row('Definition',guide.definition);
+      if (['charade','container','homophone','substitution'].includes(entry.device)) row('Wordplay', guide.hints[3]);
+    } else {
+      guide.hints.slice(0,level).forEach((text,i) => row(titles[i], text));
+      if (level === 5) row('One letter',record.letter);
+    }
+    more.hidden = done || hintsUsed() >= 3;
+    more.textContent = 'Next hint';
+    if (!done) {
+      saveProgress();
+      document.getElementById('hint').textContent = 'Hint · ' + (3 - hintsUsed()) + ' left';
+    }
+  }
+  more.onclick = () => {
+    if (done || hintsUsed() >= 3) return;
+    record.step++;
+    draw();
+    dialog.scrollTop = dialog.scrollHeight;
+  };
+  draw();
+  dialog.showModal();
+}
+
 function setupInput() {
+  document.getElementById('hint').addEventListener('click', () => coach(state.activeEntry));
   document.addEventListener('keydown', (e) => {
+    if (document.getElementById('coach').open || document.getElementById('menu-overlay').classList.contains('show')) return;
+    if (e.key === 'Enter' && e.target.closest('button')) return;
+    if (/^[a-z]$/i.test(e.key) && e.target.closest('button')) e.target.blur();
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (/^[a-zA-Z]$/.test(e.key)) {
       typeLetter(e.key);
@@ -1099,7 +1265,16 @@ async function main() {
   setupTheme();
   setupSound();
   renderStreak();
-  const puzzle = await loadPuzzle();
+  let puzzle;
+  try {
+    puzzle = await loadPuzzle();
+  } catch {
+    document.querySelector('.app').hidden = true;
+    document.getElementById('load-error').hidden = false;
+    document.getElementById('retry').addEventListener('click', () => location.reload());
+    window.addEventListener('online', () => location.reload(), { once: true });
+    return;
+  }
   state.puzzle = puzzle;
   const { map, rows, cols } = buildCellMap(puzzle.entries);
   state.cellMap = map;
@@ -1118,8 +1293,13 @@ async function main() {
   state.cursor = 0;
   if (state.bonusUnlocked) document.getElementById('bonus-badge').classList.add('show');
 
+  const clock = document.getElementById('clock');
+  const tick = () => { clock.textContent = '⏱ ' + elapsedTime(); };
+  tick();
+  setInterval(tick, 500);
   setupInput();
   setupMenu();
+  setupDailyRollover();
   document.getElementById('prev-puzzle').addEventListener('click', () => goToPuzzle(puzzle._index - 1));
   document.getElementById('next-puzzle').addEventListener('click', () => goToPuzzle(puzzle._index + 1));
   document.getElementById('next-puzzle-btn').addEventListener('click', () => goToPuzzle(puzzle._index + 1));
@@ -1129,7 +1309,7 @@ async function main() {
   render();
 
   if (puzzle.entries.every((_, i) => state.solved.has(i))) {
-    state.finishTime = Date.now();
+    state.finishTime ??= Date.now();
     showSolvedPanel();
   } else if (state.failed) {
     // Reloading a failed puzzle — the reveal already rendered flat (no

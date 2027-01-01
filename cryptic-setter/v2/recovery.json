@@ -1,0 +1,722 @@
+[
+  {
+    "id": "recovery-11",
+    "status": "draft",
+    "entries": [
+      {
+        "id": "R0",
+        "answer": "BANK",
+        "device": "double",
+        "surface": "Lender by the side of a river",
+        "definition": "Lender",
+        "indicator": "",
+        "material": "side of a river",
+        "nudge": "Think money and water.",
+        "tier": "standard",
+        "clue": "Lender by the side of a river (4)",
+        "guide": {
+          "technique": "Double definition",
+          "indicator": "",
+          "definition": "Lender",
+          "explanation": "“Lender” and “side of a river” are two meanings of BANK.",
+          "hints": [
+            "Double definition",
+            "Find two meanings for one word.",
+            "The definition is “Lender”.",
+            "Think money and water."
+          ]
+        },
+        "bonus": false,
+        "direction": "down",
+        "row": 1,
+        "col": 2,
+        "number": 3
+      },
+      {
+        "id": "R19",
+        "answer": "COINS",
+        "device": "anagram",
+        "surface": "Loose icons make small change",
+        "definition": "small change",
+        "indicator": "Loose",
+        "material": "icons",
+        "nudge": "Shuffle the five symbols.",
+        "tier": "standard",
+        "clue": "Loose icons make small change (5)",
+        "guide": {
+          "technique": "Anagram",
+          "indicator": "Loose",
+          "definition": "small change",
+          "explanation": "Rearrange ICONS to get COINS.",
+          "hints": [
+            "Anagram",
+            "Look at “Loose”.",
+            "The definition is “small change”.",
+            "Shuffle the five symbols."
+          ]
+        },
+        "bonus": false,
+        "direction": "down",
+        "row": 0,
+        "col": 4,
+        "number": 2
+      },
+      {
+        "id": "R20",
+        "answer": "SEASIDE",
+        "device": "charade",
+        "surface": "Coast where the ocean meets a team",
+        "definition": "Coast",
+        "indicator": "",
+        "material": "SEA+SIDE",
+        "nudge": "Join salt water and a sporting team.",
+        "tier": "standard",
+        "clue": "Coast where the ocean meets a team (7)",
+        "guide": {
+          "technique": "Charade",
+          "indicator": "",
+          "definition": "Coast",
+          "explanation": "SEA + SIDE gives SEASIDE.",
+          "hints": [
+            "Charade",
+            "Solve the parts in order, then join them.",
+            "The definition is “Coast”.",
+            "Join salt water and a sporting team."
+          ]
+        },
+        "row": 2,
+        "col": 0,
+        "direction": "across",
+        "bonus": false,
+        "number": 5
+      },
+      {
+        "id": "R9",
+        "answer": "PEAR",
+        "device": "hidden",
+        "surface": "Orchard fruit hidden in a ripe arrangement",
+        "definition": "Orchard fruit",
+        "indicator": "hidden in",
+        "material": "ripe arrangement",
+        "nudge": "Look across the gap after ripe.",
+        "tier": "standard",
+        "clue": "Orchard fruit hidden in a ripe arrangement (4)",
+        "guide": {
+          "technique": "Hidden word",
+          "indicator": "hidden in",
+          "definition": "Orchard fruit",
+          "explanation": "riPEARrangement hides PEAR.",
+          "hints": [
+            "Hidden word",
+            "Look at “hidden in”.",
+            "The definition is “Orchard fruit”.",
+            "Look across the gap after ripe."
+          ]
+        },
+        "bonus": false,
+        "direction": "down",
+        "row": 1,
+        "col": 6,
+        "number": 4
+      },
+      {
+        "id": "R10",
+        "answer": "NEST",
+        "device": "initials",
+        "surface": "Home for birds initially needing extra shelter tonight",
+        "definition": "Home for birds",
+        "indicator": "initially",
+        "material": "needing extra shelter tonight",
+        "nudge": "Read the four opening letters.",
+        "tier": "standard",
+        "clue": "Home for birds initially needing extra shelter tonight (4)",
+        "guide": {
+          "technique": "First letters",
+          "indicator": "initially",
+          "definition": "Home for birds",
+          "explanation": "The first letters of “needing extra shelter tonight” spell NEST.",
+          "hints": [
+            "First letters",
+            "Look at “initially”.",
+            "The definition is “Home for birds”.",
+            "Read the four opening letters."
+          ]
+        },
+        "bonus": false,
+        "direction": "down",
+        "row": 0,
+        "col": 0,
+        "number": 1
+      },
+      {
+        "id": "R23",
+        "answer": "SPRAY",
+        "device": "double",
+        "surface": "Fine mist from a small branch",
+        "definition": "Fine mist",
+        "indicator": "",
+        "material": "a small branch",
+        "nudge": "Think of droplets and a sprig of flowers.",
+        "tier": "standard",
+        "clue": "Fine mist from a small branch (5)",
+        "guide": {
+          "technique": "Double definition",
+          "indicator": "",
+          "definition": "Fine mist",
+          "explanation": "“Fine mist” and “a small branch” are two meanings of SPRAY.",
+          "hints": [
+            "Double definition",
+            "Find two meanings for one word.",
+            "The definition is “Fine mist”.",
+            "Think of droplets and a sprig of flowers."
+          ]
+        },
+        "bonus": true,
+        "direction": "across",
+        "row": 4,
+        "col": 4,
+        "number": 6
+      }
+    ]
+  },
+  {
+    "id": "recovery-12",
+    "status": "draft",
+    "entries": [
+      {
+        "id": "R22",
+        "answer": "STARLING",
+        "device": "initials",
+        "surface": "Bird spotted taking a risk late in November gardens initially",
+        "definition": "Bird",
+        "indicator": "initially",
+        "material": "spotted taking a risk late in November gardens",
+        "nudge": "Read the eight leading letters.",
+        "tier": "standard",
+        "clue": "Bird spotted taking a risk late in November gardens initially (8)",
+        "guide": {
+          "technique": "First letters",
+          "indicator": "initially",
+          "definition": "Bird",
+          "explanation": "The first letters of “spotted taking a risk late in November gardens” spell STARLING.",
+          "hints": [
+            "First letters",
+            "Look at “initially”.",
+            "The definition is “Bird”.",
+            "Read the eight leading letters."
+          ]
+        },
+        "row": 5,
+        "col": 0,
+        "direction": "across",
+        "bonus": false,
+        "number": 6
+      },
+      {
+        "id": "R17",
+        "answer": "REST",
+        "device": "double",
+        "surface": "Take a break with the remainder",
+        "definition": "Take a break",
+        "indicator": "",
+        "material": "the remainder",
+        "nudge": "Think of relaxing and what is left.",
+        "tier": "standard",
+        "clue": "Take a break with the remainder (4)",
+        "guide": {
+          "technique": "Double definition",
+          "indicator": "",
+          "definition": "Take a break",
+          "explanation": "“Take a break” and “the remainder” are two meanings of REST.",
+          "hints": [
+            "Double definition",
+            "Find two meanings for one word.",
+            "The definition is “Take a break”.",
+            "Think of relaxing and what is left."
+          ]
+        },
+        "bonus": false,
+        "direction": "across",
+        "row": 1,
+        "col": 0,
+        "number": 2
+      },
+      {
+        "id": "R6",
+        "answer": "SEAL",
+        "device": "double",
+        "surface": "Marine mammal with an official stamp",
+        "definition": "Marine mammal",
+        "indicator": "",
+        "material": "official stamp",
+        "nudge": "Look for a creature and a mark of authority.",
+        "tier": "standard",
+        "clue": "Marine mammal with an official stamp (4)",
+        "guide": {
+          "technique": "Double definition",
+          "indicator": "",
+          "definition": "Marine mammal",
+          "explanation": "“Marine mammal” and “official stamp” are two meanings of SEAL.",
+          "hints": [
+            "Double definition",
+            "Find two meanings for one word.",
+            "The definition is “Marine mammal”.",
+            "Look for a creature and a mark of authority."
+          ]
+        },
+        "bonus": false,
+        "direction": "down",
+        "row": 2,
+        "col": 4,
+        "number": 4
+      },
+      {
+        "id": "R7",
+        "answer": "HEART",
+        "device": "anagram",
+        "surface": "Centre of a wild hater",
+        "definition": "Centre",
+        "indicator": "wild",
+        "material": "hater",
+        "nudge": "Rearrange the person full of loathing.",
+        "tier": "standard",
+        "clue": "Centre of a wild hater (5)",
+        "guide": {
+          "technique": "Anagram",
+          "indicator": "wild",
+          "definition": "Centre",
+          "explanation": "Rearrange HATER to get HEART.",
+          "hints": [
+            "Anagram",
+            "Look at “wild”.",
+            "The definition is “Centre”.",
+            "Rearrange the person full of loathing."
+          ]
+        },
+        "bonus": false,
+        "direction": "across",
+        "row": 3,
+        "col": 3,
+        "number": 5
+      },
+      {
+        "id": "R2",
+        "answer": "TEAPOT",
+        "device": "charade",
+        "surface": "Brewing vessel for a hot drink and a wager pool",
+        "definition": "Brewing vessel",
+        "indicator": "",
+        "material": "TEA+POT",
+        "nudge": "Join a popular brew to poker winnings.",
+        "tier": "standard",
+        "clue": "Brewing vessel for a hot drink and a wager pool (6)",
+        "guide": {
+          "technique": "Charade",
+          "indicator": "",
+          "definition": "Brewing vessel",
+          "explanation": "TEA + POT gives TEAPOT.",
+          "hints": [
+            "Charade",
+            "Solve the parts in order, then join them.",
+            "The definition is “Brewing vessel”.",
+            "Join a popular brew to poker winnings."
+          ]
+        },
+        "bonus": false,
+        "direction": "down",
+        "row": 0,
+        "col": 1,
+        "number": 1
+      },
+      {
+        "id": "R21",
+        "answer": "HERON",
+        "device": "hidden",
+        "surface": "Wading bird concealed in her only photograph",
+        "definition": "Wading bird",
+        "indicator": "in",
+        "material": "her only photograph",
+        "nudge": "Check the gap between words.",
+        "tier": "standard",
+        "clue": "Wading bird concealed in her only photograph (5)",
+        "guide": {
+          "technique": "Hidden word",
+          "indicator": "in",
+          "definition": "Wading bird",
+          "explanation": "HERONlyphotograph hides HERON.",
+          "hints": [
+            "Hidden word",
+            "Look at “in”.",
+            "The definition is “Wading bird”.",
+            "Check the gap between words."
+          ]
+        },
+        "bonus": true,
+        "direction": "down",
+        "row": 1,
+        "col": 6,
+        "number": 3
+      }
+    ]
+  },
+  {
+    "id": "recovery-13",
+    "status": "draft",
+    "entries": [
+      {
+        "id": "R11",
+        "answer": "RING",
+        "device": "double",
+        "surface": "Call from a boxing arena",
+        "definition": "Call",
+        "indicator": "",
+        "material": "boxing arena",
+        "nudge": "Think of a phone and a fight.",
+        "tier": "standard",
+        "clue": "Call from a boxing arena (4)",
+        "guide": {
+          "technique": "Double definition",
+          "indicator": "",
+          "definition": "Call",
+          "explanation": "“Call” and “boxing arena” are two meanings of RING.",
+          "hints": [
+            "Double definition",
+            "Find two meanings for one word.",
+            "The definition is “Call”.",
+            "Think of a phone and a fight."
+          ]
+        },
+        "bonus": false,
+        "direction": "down",
+        "row": 0,
+        "col": 3,
+        "number": 1
+      },
+      {
+        "id": "R12",
+        "answer": "TENDER",
+        "device": "double",
+        "surface": "Gentle offer to do the work",
+        "definition": "Gentle",
+        "indicator": "",
+        "material": "offer to do the work",
+        "nudge": "Consider kindness and bidding for a contract.",
+        "tier": "standard",
+        "clue": "Gentle offer to do the work (6)",
+        "guide": {
+          "technique": "Double definition",
+          "indicator": "",
+          "definition": "Gentle",
+          "explanation": "“Gentle” and “offer to do the work” are two meanings of TENDER.",
+          "hints": [
+            "Double definition",
+            "Find two meanings for one word.",
+            "The definition is “Gentle”.",
+            "Consider kindness and bidding for a contract."
+          ]
+        },
+        "bonus": false,
+        "direction": "down",
+        "row": 2,
+        "col": 7,
+        "number": 3
+      },
+      {
+        "id": "R1",
+        "answer": "STONE",
+        "device": "anagram",
+        "surface": "Rock made from notes playing",
+        "definition": "Rock",
+        "indicator": "playing",
+        "material": "Notes",
+        "nudge": "Mix the five musical symbols.",
+        "tier": "standard",
+        "clue": "Rock made from notes playing (5)",
+        "guide": {
+          "technique": "Anagram",
+          "indicator": "playing",
+          "definition": "Rock",
+          "explanation": "Rearrange NOTES to get STONE.",
+          "hints": [
+            "Anagram",
+            "Look at “playing”.",
+            "The definition is “Rock”.",
+            "Mix the five musical symbols."
+          ]
+        },
+        "bonus": false,
+        "direction": "across",
+        "row": 4,
+        "col": 4,
+        "number": 4
+      },
+      {
+        "id": "R8",
+        "answer": "RAINCOAT",
+        "device": "charade",
+        "surface": "Wet weather gear for a shower and a layer of paint",
+        "definition": "Wet weather gear",
+        "indicator": "",
+        "material": "RAIN+COAT",
+        "nudge": "Join falling water to one application of paint.",
+        "tier": "standard",
+        "clue": "Wet weather gear for a shower and a layer of paint (8)",
+        "guide": {
+          "technique": "Charade",
+          "indicator": "",
+          "definition": "Wet weather gear",
+          "explanation": "RAIN + COAT gives RAINCOAT.",
+          "hints": [
+            "Charade",
+            "Solve the parts in order, then join them.",
+            "The definition is “Wet weather gear”.",
+            "Join falling water to one application of paint."
+          ]
+        },
+        "row": 2,
+        "col": 0,
+        "direction": "across",
+        "bonus": false,
+        "number": 2
+      },
+      {
+        "id": "R15",
+        "answer": "OTTER",
+        "device": "hidden",
+        "surface": "Animal hiding inside a pottery shop",
+        "definition": "Animal",
+        "indicator": "inside",
+        "material": "pottery shop",
+        "nudge": "Check the letters of pottery.",
+        "tier": "standard",
+        "clue": "Animal hiding inside a pottery shop (5)",
+        "guide": {
+          "technique": "Hidden word",
+          "indicator": "inside",
+          "definition": "Animal",
+          "explanation": "pOTTERyshop hides OTTER.",
+          "hints": [
+            "Hidden word",
+            "Look at “inside”.",
+            "The definition is “Animal”.",
+            "Check the letters of pottery."
+          ]
+        },
+        "bonus": false,
+        "direction": "across",
+        "row": 7,
+        "col": 3,
+        "number": 5
+      },
+      {
+        "id": "R4",
+        "answer": "SALT",
+        "device": "initials",
+        "surface": "Seasoning starters of soup and lemon tart",
+        "definition": "Seasoning",
+        "indicator": "starters",
+        "material": "soup and lemon tart",
+        "nudge": "Use the first letter of each menu word.",
+        "tier": "standard",
+        "clue": "Seasoning starters of soup and lemon tart (4)",
+        "guide": {
+          "technique": "First letters",
+          "indicator": "starters",
+          "definition": "Seasoning",
+          "explanation": "The first letters of “soup and lemon tart” spell SALT.",
+          "hints": [
+            "First letters",
+            "Look at “starters”.",
+            "The definition is “Seasoning”.",
+            "Use the first letter of each menu word."
+          ]
+        },
+        "bonus": true,
+        "direction": "down",
+        "row": 4,
+        "col": 4,
+        "number": 4
+      }
+    ]
+  },
+  {
+    "id": "recovery-14",
+    "status": "draft",
+    "entries": [
+      {
+        "id": "R18",
+        "answer": "BOW",
+        "device": "double",
+        "surface": "Bend at the front of a ship",
+        "definition": "Bend",
+        "indicator": "",
+        "material": "front of a ship",
+        "nudge": "Think of a gesture and the opposite of stern.",
+        "tier": "standard",
+        "clue": "Bend at the front of a ship (3)",
+        "guide": {
+          "technique": "Double definition",
+          "indicator": "",
+          "definition": "Bend",
+          "explanation": "“Bend” and “front of a ship” are two meanings of BOW.",
+          "hints": [
+            "Double definition",
+            "Find two meanings for one word.",
+            "The definition is “Bend”.",
+            "Think of a gesture and the opposite of stern."
+          ]
+        },
+        "bonus": false,
+        "direction": "across",
+        "row": 0,
+        "col": 4,
+        "number": 1
+      },
+      {
+        "id": "R13",
+        "answer": "BREAD",
+        "device": "anagram",
+        "surface": "Food from a wild beard",
+        "definition": "Food",
+        "indicator": "wild",
+        "material": "beard",
+        "nudge": "Mix the facial hair.",
+        "tier": "standard",
+        "clue": "Food from a wild beard (5)",
+        "guide": {
+          "technique": "Anagram",
+          "indicator": "wild",
+          "definition": "Food",
+          "explanation": "Rearrange BEARD to get BREAD.",
+          "hints": [
+            "Anagram",
+            "Look at “wild”.",
+            "The definition is “Food”.",
+            "Mix the facial hair."
+          ]
+        },
+        "bonus": false,
+        "direction": "down",
+        "row": 0,
+        "col": 4,
+        "number": 1
+      },
+      {
+        "id": "R14",
+        "answer": "SANDAL",
+        "device": "charade",
+        "surface": "Footwear for grit and a chap called Al",
+        "definition": "Footwear",
+        "indicator": "",
+        "material": "SAND+AL",
+        "nudge": "Put beach grains before the short name.",
+        "tier": "standard",
+        "clue": "Footwear for grit and a chap called Al (6)",
+        "guide": {
+          "technique": "Charade",
+          "indicator": "",
+          "definition": "Footwear",
+          "explanation": "SAND + AL gives SANDAL.",
+          "hints": [
+            "Charade",
+            "Solve the parts in order, then join them.",
+            "The definition is “Footwear”.",
+            "Put beach grains before the short name."
+          ]
+        },
+        "row": 4,
+        "col": 1,
+        "direction": "across",
+        "bonus": false,
+        "number": 4
+      },
+      {
+        "id": "R3",
+        "answer": "ROSE",
+        "device": "hidden",
+        "surface": "Flower found in a prose poem",
+        "definition": "Flower",
+        "indicator": "in",
+        "material": "prose poem",
+        "nudge": "Read across the middle of prose.",
+        "tier": "standard",
+        "clue": "Flower found in a prose poem (4)",
+        "guide": {
+          "technique": "Hidden word",
+          "indicator": "in",
+          "definition": "Flower",
+          "explanation": "pROSEpoem hides ROSE.",
+          "hints": [
+            "Hidden word",
+            "Look at “in”.",
+            "The definition is “Flower”.",
+            "Read across the middle of prose."
+          ]
+        },
+        "bonus": false,
+        "direction": "down",
+        "row": 2,
+        "col": 1,
+        "number": 3
+      },
+      {
+        "id": "R16",
+        "answer": "LATE",
+        "device": "initials",
+        "surface": "Overdue library accounts trouble everyone initially",
+        "definition": "Overdue",
+        "indicator": "initially",
+        "material": "library accounts trouble everyone",
+        "nudge": "Use four leading letters.",
+        "tier": "standard",
+        "clue": "Overdue library accounts trouble everyone initially (4)",
+        "guide": {
+          "technique": "First letters",
+          "indicator": "initially",
+          "definition": "Overdue",
+          "explanation": "The first letters of “library accounts trouble everyone” spell LATE.",
+          "hints": [
+            "First letters",
+            "Look at “initially”.",
+            "The definition is “Overdue”.",
+            "Use four leading letters."
+          ]
+        },
+        "bonus": false,
+        "direction": "down",
+        "row": 4,
+        "col": 6,
+        "number": 5
+      },
+      {
+        "id": "R5",
+        "answer": "CRANE",
+        "device": "double",
+        "surface": "Bird or lifting machine",
+        "definition": "Bird",
+        "indicator": "",
+        "material": "lifting machine",
+        "nudge": "Think of a long neck and a building site.",
+        "tier": "standard",
+        "clue": "Bird or lifting machine (5)",
+        "guide": {
+          "technique": "Double definition",
+          "indicator": "",
+          "definition": "Bird",
+          "explanation": "“Bird” and “lifting machine” are two meanings of CRANE.",
+          "hints": [
+            "Double definition",
+            "Find two meanings for one word.",
+            "The definition is “Bird”.",
+            "Think of a long neck and a building site."
+          ]
+        },
+        "bonus": true,
+        "direction": "across",
+        "row": 2,
+        "col": 0,
+        "number": 2
+      }
+    ]
+  }
+]

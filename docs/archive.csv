@@ -1,0 +1,283 @@
+puzzle,tier,entry,bonus,answer,mechanism,words,decision,editorial_reason
+puzzle-002,standard,1A,0,SEMINARS,hidden,8,REWRITE,Proseminar is specialist jargon and a seminar cannot plausibly sigh.
+puzzle-002,standard,4A,0,INFECTED,hidden,15,REWRITE,“Superinfect editing flaw” is ungrammatical and the antivirus story obscures the operation.
+puzzle-002,standard,5A,1,READINGS,anagram,9,REWRITE,Deraigns is a much less familiar word than the measurements it produces.
+puzzle-002,standard,1D,0,SPRINGER,hidden,16,REWRITE,Market data and dog judging collide solely to accommodate “upspring errors”.
+puzzle-002,standard,2D,0,INTENDED,anagram,6,REFINE,INDENTED gives the exact letters. Remove the unrelated design and improve the link.
+puzzle-002,standard,3D,0,STUDENTS,charade,8,REWRITE,STUDENT plus S gives away the whole stem. The dorm entrance suggests another letter.
+puzzle-005,standard,1A,0,VISITORS,anagram,5,REWRITE,Ivorists makes the anagram depend on an obscure occupation.
+puzzle-005,standard,4A,0,EQUIPPED,hidden,12,REWRITE,The carrier uses US pediatric. British paediatric breaks the hidden answer.
+puzzle-005,standard,5A,0,STATUTES,anagram,11,REFINE,ASTUTEST is fair material. Cut the distracting advisory committee story.
+puzzle-005,standard,1D,0,VETERANS,hidden,9,REWRITE,The contrived nonveteran sim exposes the root rather than disguising the answer.
+puzzle-005,standard,2D,0,INCIDENT,hidden,8,REWRITE,“Zinc identity” is an implausible phrase even for a forger.
+puzzle-005,standard,3D,1,SOLDIERS,charade,8,REWRITE,Adding south to soldier makes this a giveaway plural with a redundant camp.
+puzzle-006,standard,1A,0,AUCTIONS,anagram,8,REFINE,CAUTIONS is a promising financial misdirection. “Bidding sales” needs a natural definition.
+puzzle-006,standard,4A,0,INDICATE,hidden,11,REFINE,Bhindi catering works as a carrier. Make “show” an unambiguous end definition.
+puzzle-006,standard,5A,1,CHARMING,hidden,13,REWRITE,Becharm is rare and gives away the root. The spell metaphor cannot rescue the ingredients.
+puzzle-006,standard,1D,0,ARTISTIC,hidden,10,REFINE,Chartist icons is plausible in context. Lose the unnecessary union museum.
+puzzle-006,standard,2D,0,THRILLER,hidden,10,REWRITE,Athrill and the arbitrary Eric are both forced by the hidden sequence.
+puzzle-006,standard,3D,0,SLEEPING,hidden,11,REWRITE,Antisleep is forced and dormant contradicts the truckers’ stated aim.
+puzzle-007,standard,1A,0,ENSEMBLE,hidden,12,REWRITE,“A dozen sembles” does not give an intelligible picture in a tailor’s shop.
+puzzle-007,standard,4A,0,RETAILER,hidden,8,REFINE,Secret aileron is an unusual but possible carrier. The shopkeeper must have a clearer link.
+puzzle-007,standard,5A,0,STUDYING,hidden,14,REWRITE,Outstudy ingredients has no clear culinary meaning.
+puzzle-007,standard,1D,0,ENORMOUS,anagram,10,REWRITE,Nemorous is too rare for a straightforward anagram of huge.
+puzzle-007,standard,2D,0,EXPANDED,hidden,12,REWRITE,Overexpand exposes most of the answer and the plans do not naturally grow larger.
+puzzle-007,standard,3D,1,EMERGING,hidden,9,REWRITE,“Age mergings” is empty financial language with no plausible referent.
+puzzle-009,standard,1A,0,VENTURES,hidden,8,REFINE,The letters span adventure and see but the latter feels like a filler interjection.
+puzzle-009,standard,4A,0,SEPARATE,anagram,7,REWRITE,Asperate is obscure and cream does not naturally adapt skin.
+puzzle-009,standard,5A,0,SCIENCES,hidden,12,REFINE,Antiscience sermons is plausible. Tighten the overly broad “disciplines of study”.
+puzzle-009,standard,1D,0,VERSIONS,hidden,16,REFINE,Conversion so is a serviceable carrier. Remove the excess trade-deal narrative.
+puzzle-009,standard,2D,0,TRIANGLE,hidden,11,REWRITE,Campestrian glen art is an implausible vehicle for a familiar shape.
+puzzle-009,standard,3D,1,SPEECHES,hidden,9,REWRITE,Nonspeech escorts makes the supposed diplomats’ story unintelligible.
+puzzle-010,standard,1A,0,INSTANCE,hidden,13,REWRITE,Ancestresses is forced and the associated family history obscures “example”.
+puzzle-010,standard,4A,0,ORIENTAL,hidden,14,REPLACE,Misorient alto is strained. A more precise geographical term would remove a dated ambiguity.
+puzzle-010,standard,5A,1,LICENSED,anagram,9,REFINE,Keep SILENCED and use the British spelling of authorised. Shorten the informant story.
+puzzle-010,standard,1D,0,INFORMAL,hidden,11,REWRITE,Reinform alert is awkward and evacuating casually makes the surface unconvincing.
+puzzle-010,standard,2D,0,TIMELINE,hidden,12,REFINE,Maritime lined supplies the letters. Refocus on a log and move the indicator beside them.
+puzzle-010,standard,3D,0,EMPLOYED,hidden,13,REWRITE,Rivals do not coemploy editions. Use a different mechanism for used.
+puzzle-011,standard,1A,0,TOWNSHIP,hidden,12,REFINE,Downtown shipment works but customs papers and reporter distract from the indicator.
+puzzle-011,standard,4A,0,MEDICAID,hidden,14,REPLACE,A US programme and obscure premedic carrier give a poor British beginner entry.
+puzzle-011,standard,5A,0,LICENSES,anagram,10,REPLACE,Permits as a British plural noun is LICENCES. Enclises compounds the problem.
+puzzle-011,standard,1D,0,TERMINAL,anagram,8,REFINE,TRAMLINE is excellent material but a gate is only one part of a terminal.
+puzzle-011,standard,2D,0,NAVIGATE,anagram,9,REWRITE,Vaginate is specialist botanical vocabulary and the bees do not resolve the ambiguity.
+puzzle-011,standard,3D,1,PRODUCES,hidden,11,REWRITE,“Reproduce SH” is unexplained and the extra “oddly” signals the wrong mechanism.
+puzzle-013,standard,1A,0,THOUSAND,anagram,12,REFINE,HANDOUTS and a grand belong together. The food bank seizure pads the clue.
+puzzle-013,standard,4A,0,ALLIANCE,hidden,13,REWRITE,Rampallian would send most solvers to a dictionary before they reached the ceramic.
+puzzle-013,standard,5A,0,SOMEBODY,hidden,12,REFINE,Awesome bodyworkers supplies the letters. Reduce the surrounding spa commentary.
+puzzle-013,standard,1D,0,THEATERS,hidden,12,REPLACE,Replace US spelling with THEATRES and discard the pretheater construction.
+puzzle-013,standard,2D,0,ULTIMATE,hidden,14,REWRITE,Multiculti material is awkward jargon and “hint of” suggests another operation.
+puzzle-013,standard,3D,1,DIRECTLY,hidden,12,REFINE,Indirect lying conceals the answer but the cheerful manner needs pruning.
+puzzle-014,standard,1A,0,WEDDINGS,anagram,9,REWRITE,Swindged is a poor entry point even if the letters are correct.
+puzzle-014,standard,4A,0,GREATEST,hidden,14,REWRITE,Overgreat estates exposes the stem and sounds unnatural.
+puzzle-014,standard,5A,1,DISEASES,anagram,4,REFINE,SEASIDES works. The causal claim about disordered resorts needs a smoother reading.
+puzzle-014,standard,1D,0,WEIGHTED,hidden,11,REFINE,Lightweight educated conceals the answer. Replace the vague “toward one factor” ending.
+puzzle-014,standard,2D,0,DISAGREE,hidden,8,REWRITE,Bidis agreements reads as a forced grammatical mismatch.
+puzzle-014,standard,3D,0,STATIONS,hidden,14,RETIRE,The answer appears as a complete word in the clue alongside the artificial workstation sip.
+puzzle-015,standard,1A,0,APPROVED,hidden,12,REWRITE,Proveditor is unfamiliar and the cargo strap does not fit the proposed ledger.
+puzzle-015,standard,4A,0,DRAINAGE,hidden,10,REWRITE,Appledrain appears invented for the carrier. Avoid dependence on an unexplained proper name.
+puzzle-015,standard,5A,0,CHURCHES,hidden,13,REFINE,Nonchurch estimated tax could work in a financial setting. Cut the searching auditors.
+puzzle-015,standard,1D,0,ACADEMIC,hidden,16,REFINE,Facade mice can support a library scene. Trim the long detour through the old journals.
+puzzle-015,standard,2D,0,REGISTER,hidden,14,REWRITE,Choregi sterling combines unrelated terms and collectors do not enrol themselves through coins.
+puzzle-015,standard,3D,1,DEVELOPS,charade,11,REWRITE,DEVELOP plus S simply asks for an inflection. South beach is decorative.
+puzzle-016,standard,1A,0,LEAGUE,hidden,12,REWRITE,Talea guestbook has no obvious meaning here. The answer offers two familiar senses.
+puzzle-016,standard,4A,0,STATIC,hidden,7,REFINE,Costa tickets gives a neat carrier. “Some of the” could point to THE rather than the tickets.
+puzzle-016,standard,5A,1,GRANDE,anagram,5,REPLACE,“Something large” is vague and the foreign form or coffee size needs a precise cue.
+puzzle-016,standard,1D,0,LOSING,hidden,14,REWRITE,“A hello singer” is not a natural description of anyone in a choir.
+puzzle-016,standard,2D,0,ALASKA,hidden,14,REWRITE,Balas karma is arbitrary. The state can be built from more familiar material.
+puzzle-016,standard,3D,0,ESCAPE,hidden,16,REWRITE,The capering fish and goat are an elaborate diversion from the otherwise usable carrier.
+puzzle-017,standard,1A,0,ENTERED,hidden,11,REWRITE,Town center edit depends on US spelling. British centre breaks the sequence.
+puzzle-017,standard,4A,0,INTENSE,hidden,9,REFINE,Paint ensemble contains the letters. Give the painter a more credible context.
+puzzle-017,standard,5A,0,DOCTORS,hidden,11,REWRITE,Paradoctor sandal is implausible and a commander changing records adds a second story.
+puzzle-017,standard,1D,0,EXCITED,hidden,11,REWRITE,“Preexcite devs” is jargon and code cannot look thrilled in this context.
+puzzle-017,standard,2D,0,EXCERPT,container,13,REWRITE,EXCEPT must contain R. Here “runs in training” fails to direct insertion into EXCEPT.
+puzzle-017,standard,3D,1,DEFECTS,hidden,16,REFINE,Redefect so is marginal but the spy and flaws could make a good double definition.
+puzzle-023,standard,1A,0,STRIKING,anagram,7,REFINE,SKIRTING works. Replace “confused skirting on the model” with an intelligible fashion image.
+puzzle-023,standard,4A,0,VARIANCE,hidden,10,REWRITE,Ovarian center requires American spelling. Centre would not work.
+puzzle-023,standard,5A,0,SOFTWARE,hidden,12,REWRITE,“Unsoft warehouse renovation” is indefensible as a project description.
+puzzle-023,standard,1D,0,SERVICES,hidden,12,REWRITE,Vicesimal is unfamiliar and a browser history cannot naturally be vicesimal.
+puzzle-023,standard,2D,0,INDIRECT,anagram,8,REWRITE,Indicter is obscure. “A roundabout” suggests a noun rather than the intended adjective.
+puzzle-023,standard,3D,1,GENERATE,hidden,11,REWRITE,Plasmagene rates is specialist jargon and produce sits inside a padded ending.
+puzzle-025,standard,1A,0,REPRESENTS,hidden,16,REFINE,Misrepresent sergeants ties in with the badge. Trim the intervening fake news report.
+puzzle-025,standard,4A,0,MICROPHONE,hidden,17,REWRITE,Ultramicro phones almost spells out the answer and “sound input device” sounds like a manual.
+puzzle-025,standard,5A,0,DISPLAYING,hidden,10,REFINE,Redisplay ingredients offers the right letters. Put the definition at the end and lose the menu.
+puzzle-025,standard,1D,0,REMEMBERED,hidden,10,REWRITE,Misremember editorials exposes the same verb. “Held within” lacks a clear object.
+puzzle-025,standard,2D,0,ECOLOGICAL,hidden,11,REWRITE,Synecologic alloys is a meaningless technical pairing.
+puzzle-025,standard,3D,1,SUGGESTING,hidden,18,REWRITE,Autosuggest ingredients is forced and the lengthy search-bar account hides the definition.
+puzzle-026,standard,1A,0,LOADED,hidden,11,REWRITE,Reload educated minds is an implausible promise for a scholarship fund. Use two meanings.
+puzzle-026,standard,4A,0,ANSWER,hidden,10,REFINE,New Orleans were gives a good hiding place. Lose the unconnected evacuation and reply.
+puzzle-026,standard,5A,0,SEEING,anagram,6,REFINE,GENIES and mirages suggest a coherent image. Make viewing the precise definition.
+puzzle-026,standard,1D,0,LEAVES,anagram,4,REWRITE,Veales is an unexplained name. Quietly also suggests P without accounting for it.
+puzzle-026,standard,2D,0,ASSURE,hidden,9,REFINE,Extras surely is natural. Make sure guarantee reads as a verb rather than a noun.
+puzzle-026,standard,3D,1,DURING,hidden,18,REWRITE,Bundu ringtone is obscure and the ambush narrative is wildly disproportionate.
+puzzle-027,standard,1A,0,PROSPECTS,charade,9,REWRITE,Prospect plus south just pluralises the answer. Future outlooks is redundant.
+puzzle-027,standard,4A,0,IMPRESSED,hidden,12,REWRITE,Overimpress editions is forced and gives away the entire stem.
+puzzle-027,standard,5A,1,DANGEROUS,anagram,5,REFINE,NOSEGUARD works as sporting material. Clarify its spelling and signal the anagram cleanly.
+puzzle-027,standard,1D,0,PREDICTED,hidden,15,REWRITE,“Unpredict editorials” is implausible. The spin doctors complicate the definition.
+puzzle-027,standard,2D,0,PROCEDURE,anagram,7,REFINE,REPRODUCE and method are good. Remove the misleading extra indicator “odd”.
+puzzle-027,standard,3D,0,STANDINGS,hidden,12,REFINE,Outstanding San Francisco creates the letters. The voters and league rankings need one shared context.
+puzzle-028,standard,1A,0,PRECISE,anagram,6,KEEP,"Distorted recipes gives an exact rearrangement, a plausible problem and a clear final definition."
+puzzle-028,standard,5A,0,TOMORROW,anagram,10,REWRITE,Moorwort is an obscure plant and the soup is an arbitrary addition.
+puzzle-028,standard,6A,1,ANIMAL,reversal,12,REWRITE,Lamina is specialist material. “Odd symmetry” invites a rival letter extraction.
+puzzle-028,standard,4D,0,STRAIN,alternates,9,RETIRE,Even positions in SATURNALIAN yield AUNLA. STRAIN requires the odd positions.
+puzzle-028,standard,2D,0,REGRESSION,hidden,15,REWRITE,“Far egressions” is strained and the theatre evacuation is extraneous.
+puzzle-028,standard,3D,0,EXPENSIVE,hidden,10,REWRITE,“Latex pensivenesses” has no convincing reading even with the mood board.
+puzzle-029,standard,1A,0,TEXTBOOK,charade,8,REFINE,Text then book are exposed. Keep the course context but clue each component indirectly.
+puzzle-029,standard,4A,0,SCORES,alternates,12,REWRITE,Succourless is archaic. The abandoned orphans obscure the alternate-letter operation.
+puzzle-029,standard,5A,0,ISLANDS,charade,10,REFINE,IS and LANDS need proper glosses rather than both appearing as the raw fragments.
+puzzle-029,standard,1D,0,THUMBNAIL,charade,14,REWRITE,A hitchhiker’s thumb and nail polish supply the actual components without misdirection.
+puzzle-029,standard,2D,0,BUSINESSES,hidden,15,REWRITE,Agrobusiness establishment audits is dense padding around an exposed root.
+puzzle-029,standard,3D,1,REASONS,anagram,11,REWRITE,Senoras and alcalde demand two Spanish terms for an everyday answer.
+puzzle-030,standard,1A,0,ILLEGAL,hidden,15,REFINE,Detail legally makes a good concealment. Simplify the audit story and clarify what is concealed.
+puzzle-030,standard,4A,0,STRUCTURED,hidden,10,REWRITE,“Infrastructure den” is an implausible place. Organised should use British spelling.
+puzzle-030,standard,5A,1,MARKETING,hidden,13,REWRITE,Euromarket ingredients labelling reads as a chain of artificial nouns.
+puzzle-030,standard,1D,0,INSECTS,hidden,11,REWRITE,Forinsec tsunami combines archaic language and an unrelated disaster.
+puzzle-030,standard,2D,0,ACCOUNTS,hidden,6,REWRITE,Cardiac countships is nonsensical. Accounts offers several stronger definitions.
+puzzle-030,standard,3D,0,READING,hidden,10,REFINE,Widespread ingredients is possible. Remove soup and hasty to isolate the definition.
+puzzle-031,standard,1A,0,MARINA,container,8,REFINE,MARIA around N works. Use UK harbour and make the bearing part of a boating scene.
+puzzle-031,standard,5A,0,ENDANGERED,container,9,REWRITE,The insertion is backwards. ENDED must enclose ANGER despite the appealing surface.
+puzzle-031,standard,6A,0,DESPERATE,anagram,6,REWRITE,Departees is forced and the exact definition should be simpler.
+puzzle-031,standard,3D,0,INTEGRAL,anagram,7,REFINE,RELATING is familiar material. Data and management distract from the exact operation.
+puzzle-031,standard,4D,0,LEATHER,anagram,6,REWRITE,Haltere is too specialised even with a fly in the surface.
+puzzle-031,standard,2D,1,ACCIDENT,hidden,9,REWRITE,“Flaccid entries” fails to connect slack limbs with an unexpected event.
+puzzle-032,standard,1A,0,ENGLISH,anagram,9,REFINE,SHINGLE can be rearranged. Calling English the language of Britain is unnecessarily imprecise.
+puzzle-032,standard,5A,0,DOMESTIC,anagram,6,REWRITE,Demotics is obscure and “every household” does not clearly indicate the adjective.
+puzzle-032,standard,6A,1,GRADES,alternates,10,REWRITE,Garlandless is a contrived choice and capitalised Marks introduces an unexplained proper name.
+puzzle-032,standard,4D,0,EDITED,anagram,8,REFINE,TEDDIE’S works as a possessive anagram. Keep it close to its indicator and trim the scandal.
+puzzle-032,standard,2D,0,NEWSLETTER,hidden,11,REWRITE,Nonnews letters makes the construction nearly literal and staff housing letters is unnatural.
+puzzle-032,standard,3D,0,HOUSEHOLD,hidden,15,REFINE,Warehouse holdings works well. The lengthy tax explanation can be much shorter.
+puzzle-033,standard,1A,0,BOUNDARY,hidden,14,REWRITE,Arytaenoid is specialist anatomy and the implied rebound injury convoluted.
+puzzle-033,standard,4A,0,PUPILS,anagram,11,REWRITE,Pipuls is an unfamiliar tree plural presented as if describing protesters.
+puzzle-033,standard,5A,0,ASSAULT,hidden,16,REWRITE,Oquassa relies on specialist fish vocabulary for a simple answer.
+puzzle-033,standard,1D,0,BATHROOMS,charade,9,REWRITE,Bath before rooms merely spells the answer. Washrooms is also an unhelpful near-copy.
+puzzle-033,standard,2D,0,DEVELOPERS,container,9,REWRITE,DEVELOPS must enclose ER. “Somehow” implies an anagram and the staff are unexplained.
+puzzle-033,standard,3D,1,CONSIST,anagram,8,REWRITE,Tocsins is obscure and “be composed” needs “of” for the intended reading.
+puzzle-035,standard,1A,0,CLOSES,alternates,10,RETIRE,Even positions in CALLOUSNESS yield ALUNS. CLOSES requires the odd positions.
+puzzle-035,standard,5A,0,RESISTANCE,anagram,6,REFINE,ANCESTRIES is fair but shuffled and randomly duplicate the instruction.
+puzzle-035,standard,6A,0,MESSAGING,charade,13,REWRITE,Mess and aging are exposed and the texting explanation cannot justify the wedding photos.
+puzzle-035,standard,3D,0,EARRINGS,hidden,11,REWRITE,Ringsters is obscure. The definition repeats ear and uses US jewelry.
+puzzle-035,standard,4D,0,LASTING,anagram,9,REFINE,SLATING is natural criticism. Retain that double reading but shorten the grudge story.
+puzzle-035,standard,2D,1,SURGEONS,container,10,REFINE,SONS around URGE is sound. Remove “town feel the” so the insertion has a clear object.
+puzzle-036,standard,1A,0,SMOKING,hidden,16,REWRITE,Gismo kingdom lore and the smoking toy are inventions in service of the carrier.
+puzzle-036,standard,5A,0,NETWORKS,hidden,10,REFINE,Cabinet workshop neatly contains the answer. Remove needless leaking or give it a clearer purpose.
+puzzle-036,standard,6A,1,GENRES,alternates,9,REWRITE,Greenbriers is unfamiliar and plant categories poorly defines artistic genres.
+puzzle-036,standard,4D,0,ONLINE,charade,13,REWRITE,Quoting on and line exposes the answer. Make the angler an actual source of misdirection.
+puzzle-036,standard,2D,0,MOTORCYCLE,charade,11,REWRITE,Motor before cycle is overt and the father revealing a vehicle contributes nothing.
+puzzle-036,standard,3D,0,GENERATES,container,10,REFINE,GENES around RATE works. “Heart” suggests an extraction and “results” dilutes the definition.
+puzzle-038,standard,1A,0,AGAINST,container,14,REFINE,AT around GAINS works. “Reversed” falsely suggests a further manipulation.
+puzzle-038,standard,4A,0,EXCITEMENT,hidden,10,REWRITE,"Overexcite mental patients is clumsy, needlessly insensitive and exposes the stem."
+puzzle-038,standard,5A,1,BROCHURES,charade,12,REWRITE,Brochure followed by south is a giveaway plural with a padded holiday context.
+puzzle-038,standard,1D,0,AVERAGE,charade,17,REWRITE,Ave is an unexplained greeting and the barman anecdote buries the definition.
+puzzle-038,standard,2D,0,SEMESTER,hidden,11,REWRITE,Teleseme sterling is an arbitrary pair. Use a clearer academic setting.
+puzzle-038,standard,3D,0,EDITORS,anagram,7,REFINE,STORIED offers good literary misdirection. Place mixed before it to remove scope ambiguity.
+puzzle-039,standard,1A,0,POINTS,alternates,11,REWRITE,Propionates is obscure chemistry for a basic sporting term.
+puzzle-039,standard,5A,0,SEPARATION,anagram,8,REWRITE,Anatropies is too arcane and division apart is tautological.
+puzzle-039,standard,6A,0,NECESSITY,anagram,10,REWRITE,Cysteines is specialised and “essential requirement” repeats the idea.
+puzzle-039,standard,3D,0,MARSHALL,charade,11,REPLACE,The federal officer is a MARSHAL. This answer adds an L.
+puzzle-039,standard,4D,0,STREETS,anagram,6,REFINE,SETTERS is good material. The tailors obscure both the operation and the definition.
+puzzle-039,standard,2D,1,STUNNING,anagram,10,REWRITE,Tunnings looks like a misspelling of tunings in a piano setting.
+puzzle-042,standard,1A,0,STARTED,charade,10,REFINE,STAR plus TED is sound but both are printed directly. Clue the performer instead.
+puzzle-042,standard,4A,0,GUIDELINES,container,13,REFINE,GUIDES around LINE works. Remove “a” as possible extra material and tighten the fishing story.
+puzzle-042,standard,5A,1,CHARLOTTE,hidden,14,REWRITE,Feldschar lottery is a forced pairing even for a military ticket.
+puzzle-042,standard,1D,0,SAILING,anagram,7,REWRITE,Nilgais is obscure zoology and “oddly” adds a rival operation.
+puzzle-042,standard,2D,0,ENTIRELY,hidden,13,REFINE,Cognoscenti relying hides the answer. Simplify the hype and lost perspective digression.
+puzzle-042,standard,3D,0,EPISODE,anagram,12,REWRITE,Poesied is too archaic and the drunken bard suggests a second anagram.
+puzzle-043,standard,1A,0,RATHER,charade,12,REFINE,RAT plus HER works. The kitten and pantry bury preferably.
+puzzle-043,standard,5A,0,COUNSELING,hidden,14,REPLACE,Replace with British COUNSELLING. Miscounsel ingredients also makes no culinary sense.
+puzzle-043,standard,6A,0,ACCEPTING,hidden,9,REWRITE,Reaccept ingredients exposes the stem and lacks a plausible cooking context.
+puzzle-043,standard,3D,0,DISCOUNT,charade,9,REFINE,DIS plus COUNT is exact. Use a put-down and a nobleman to disguise both halves.
+puzzle-043,standard,4D,0,ELEMENT,anagram,8,REWRITE,Telemen is dated and its broadcasting story gives no rewarding association.
+puzzle-043,standard,2D,1,RELIGION,container,11,RETIRE,The clue puts REGION inside LI. The letters require REGION around LI.
+puzzle-045,standard,1A,0,RECORDER,anagram,9,REFINE,RERECORD is apt but curious is separated from its letters. Clarify the scope.
+puzzle-045,standard,4A,0,ARABIC,hidden,13,REFINE,Para bicycle supplies the answer. Tie the gear and language to one plausible event.
+puzzle-045,standard,5A,0,DETAILS,anagram,5,REFINE,DILATES works and pupil offers a nice double reading. Refine the syntax of “novel dilates”.
+puzzle-045,standard,1D,0,RECYCLING,charade,12,REWRITE,RE before CYCLING is an explicit spelling lesson and diary entries are padding.
+puzzle-045,standard,2D,0,REASONABLE,charade,10,REFINE,REASON plus ABLE needs two actual synonyms. The leadership context could stay.
+puzzle-045,standard,3D,1,BEACHES,hidden,14,REWRITE,Gallabea chess is an implausible pairing. The antique trunk does not help.
+puzzle-048,standard,1A,0,ASSUMED,anagram,9,REWRITE,Medusas in the zoological sense is too specialised for a straightforward presumed.
+puzzle-048,standard,5A,0,TRIBUNAL,anagram,12,REWRITE,Turbinal condition is medical jargon and the legal story is contrived.
+puzzle-048,standard,6A,1,ASSIGN,charade,14,REWRITE,Quoted AS plus SIGN gives the spelling away. Use a different construction.
+puzzle-048,standard,4D,0,STICKY,hidden,13,REFINE,Realistic Kyle is a useful carrier. Shorten the TV plot and choose a more natural definition.
+puzzle-048,standard,2D,0,SECURITIES,anagram,10,REFINE,SECURITISE is a good thematic rearrangement. Replace the surrounding commentary with one indicator.
+puzzle-048,standard,3D,0,DEFENDANT,charade,12,REFINE,DEFEND plus ANT works. Hide the second as a worker rather than naming it in ant-proof.
+puzzle-049,standard,1A,0,STRUGGLE,anagram,8,REWRITE,Gurglets is obscure and the plumbing story relies on a misleading resemblance to gurgle.
+puzzle-049,standard,4A,0,IMPOSE,hidden,16,REFINE,Trim poses works. Use a clear verb definition and remove the awkward discipline ending.
+puzzle-049,standard,5A,0,ADVERSE,charade,10,REFINE,AD plus VERSE has potential. Disguise both and use British unfavourable.
+puzzle-049,standard,1D,0,SYNDICATE,anagram,7,REWRITE,Asyndetic is specialist rhetoric and “media consortium” does all the work.
+puzzle-049,standard,2D,0,GIRLFRIEND,charade,10,REWRITE,GIRL and FRIEND appear undisguised with unrelated words wedged between them.
+puzzle-049,standard,3D,1,OFFENSE,hidden,12,REPLACE,British spelling OFFENCE breaks this carrier. The tailor’s dummy story also distracts.
+puzzle-050,standard,1A,0,DIAGRAM,hidden,12,REFINE,Media grammar contains the answer. Cut the academic bias and keep chart at the end.
+puzzle-050,standard,4A,0,EVERYTHING,charade,14,REWRITE,EVERY then THING exposes both components. The extra party guest and repetition add confusion.
+puzzle-050,standard,5A,1,SUMMARIES,anagram,8,REFINE,SUMMARISE is an apt rearrangement but odd findings obscures which words to use.
+puzzle-050,standard,1D,0,DECLARE,anagram,14,REFINE,CLEARED is a strong customs pun. Reduce the lengthy smuggler story to spotlight it.
+puzzle-050,standard,2D,0,ADEQUATE,hidden,8,REWRITE,Quaternaries is specialist language and free trade adds no coherent meaning.
+puzzle-050,standard,3D,0,GADGETS,anagram,16,REWRITE,Stagged trophies is forced and the lodge story runs much too long.
+puzzle-051,standard,1A,0,COURSE,anagram,8,REFINE,SOURCE and path are fair. Replace the woodland filler with a natural river setting.
+puzzle-051,standard,5A,0,COLLECTING,hidden,9,REFINE,Recollect ingredients conceals the letters but the definition and carrier share a conspicuous root.
+puzzle-051,standard,6A,0,PEDIATRIC,anagram,11,REPLACE,Use PAEDIATRIC or a more familiar answer. The patricide scenario adds gratuitous violence.
+puzzle-051,standard,3D,0,DISCRETE,hidden,7,REFINE,Minidisc retention gives an apt data setting. Make the containment indicator govern the correct text.
+puzzle-051,standard,4D,0,ATTRACT,charade,13,REFINE,AT and TRACT could work if the parcel of land actually clues TRACT rather than repeating it.
+puzzle-051,standard,2D,1,ENGAGING,charade,12,REWRITE,"Eng is unexplained, the punctuation is broken and ageing cricketers depend on a spelling choice."
+puzzle-052,standard,1A,0,ACCUSED,anagram,6,REWRITE,Succade is rare confectionery vocabulary unrelated to the supposed defendant.
+puzzle-052,standard,5A,0,TRAINING,hidden,8,REFINE,Strain ingredients is natural. Tie the coaching to a cookery course.
+puzzle-052,standard,6A,1,UNLESS,charade,13,REWRITE,The clue prints UN and LESS and the sequel review adds no useful misdirection.
+puzzle-052,standard,4D,0,ATOMIC,anagram,9,REWRITE,Matico is too obscure and “nuclear reactor” does not give a precise adjective definition.
+puzzle-052,standard,2D,0,CONNECTION,charade,14,REWRITE,CONNECT and ION are printed and the shift from wires to membranes is awkward.
+puzzle-052,standard,3D,0,DISTRICTS,container,8,REWRITE,DIS around STRICT is possible but the underworld reference and rulers are unnecessarily opaque.
+puzzle-053,standard,1A,0,PLAYBACK,charade,14,REFINE,PLAY plus BACK should be clued independently. Use a recording context without the street detour.
+puzzle-053,standard,4A,0,OXYGEN,hidden,14,REWRITE,Proxy genealogy sleuth feels invented and the life-sustaining gas appears from nowhere.
+puzzle-053,standard,5A,0,ADAPTER,anagram,11,REFINE,READAPT offers exact letters. Choose a single indicator and simplify the connector definition.
+puzzle-053,standard,1D,0,PAPERBACK,charade,13,REFINE,PAPER and BACK are printed. Use indirect senses such as newspaper and support.
+puzzle-053,standard,2D,0,BACKGROUND,hidden,10,REWRITE,Playback groundwater samples is an implausible phrase across unrelated disciplines.
+puzzle-053,standard,3D,1,POINTER,anagram,7,REFINE,PROTEIN and shake make an excellent surface. Remove the duplicate “muddled” instruction.
+puzzle-055,standard,1A,0,AGENDA,hidden,12,REWRITE,Vulture mag is forced and a meeting schedule has no obvious link to its readership.
+puzzle-055,standard,5A,0,ACCOUNTING,hidden,14,REWRITE,Tobacco untinged is possible but the pipe smoke and bookkeeping image is contrived.
+puzzle-055,standard,6A,0,TELEPHONY,anagram,10,REFINE,POLYTHENE is sound. Cut packaging and use a shorter definition for voice communication.
+puzzle-055,standard,3D,0,TOMATOES,anagram,6,REWRITE,Ostomate is a specialist medical term used gratuitously in a salad scene.
+puzzle-055,standard,4D,0,STYLISH,anagram,11,REWRITE,Hylists is obscure and the shelving story does not help a beginner.
+puzzle-055,standard,2D,1,ASSIGNED,charade,11,REFINE,AS plus SIGNED works in the contract context. Replace one visible component with a synonym.
+puzzle-057,standard,1A,0,TRANSMIT,hidden,20,REFINE,Outran Smith is good sporting material. Drop the 20-word fable and move the indicator beside it.
+puzzle-057,standard,4A,0,ISSUED,anagram,9,REFINE,DISUSE is rearrangeable. Simplify the surplus stock narrative and keep one operation.
+puzzle-057,standard,5A,0,ORLEANS,anagram,11,REFINE,RELOANS offers a useful banking theme. Tighten the route to the French city.
+puzzle-057,standard,1D,0,TOLERANCE,anagram,8,REWRITE,Coeternal is an obscure religious adjective unrelated to acceptance of differences here.
+puzzle-057,standard,2D,0,SUBSCRIBER,charade,15,REWRITE,SUBSCRIBE plus R barely disguises a derivative and the lengthy performance story adds noise.
+puzzle-057,standard,3D,1,BRIDGES,hidden,12,REWRITE,Hybrid gessoed is technical and the artist’s panel spanning rivers is implausible.
+puzzle-058,standard,1A,0,FARMERS,container,9,REWRITE,"FARMS must contain ER. “Er, farms enclosing endangered species” gives the wrong object."
+puzzle-058,standard,4A,0,REFLECTION,charade,8,REFINE,REFLECT plus ION works. Replace both literal parts with definitions and trim the lab setting.
+puzzle-058,standard,5A,1,PROVISION,charade,15,REFINE,PRO plus VISION gives two useful senses. Cut the career story and disguise the components.
+puzzle-058,standard,1D,0,FIGHTER,anagram,6,REFINE,FREIGHT is a good anagram. Put the indicator immediately against it and simplify the manifest.
+puzzle-058,standard,2D,0,RESEARCH,anagram,4,REFINE,REACHERS is a possible rearrangement but the surface has no clear subject. Try a new reading.
+puzzle-058,standard,3D,0,OPINION,container,7,REFINE,ONION around PI works. Give pi a mathematical gloss and keep the pungent image.
+puzzle-060,standard,1A,0,ASSURED,anagram,5,REWRITE,Rudases is inaccessible. Use another mechanism for confident.
+puzzle-060,standard,5A,0,CIRCUITS,container,11,REFINE,CIRCUS around IT works with the circus image. Replace “gets lost” with a clear insertion.
+puzzle-060,standard,6A,1,ELEVEN,charade,12,REWRITE,Chicago’s El and Even Park are an obscure pairing. A cricket team gives an easier local reading.
+puzzle-060,standard,4D,0,SCENES,anagram,6,REWRITE,Censes as a priest’s action is obscure and the sentence treats it awkwardly as a noun.
+puzzle-060,standard,2D,0,STRUCTURAL,hidden,11,REWRITE,Urali pots is unfamiliar and “relating to framework” is a strained gloss.
+puzzle-060,standard,3D,0,DIRECTORS,hidden,13,REWRITE,Orsellic acid is specialised and the bribery narrative lacks a plausible link to film-makers.
+puzzle-063,standard,1A,0,PICKUP,charade,12,REWRITE,PICK next to UP is exposed. Decide whether to enumerate British pick-up as a compound.
+puzzle-063,standard,5A,0,EVALUATION,charade,10,REFINE,E plus VALUATION works. Replace the literal valuation with a synonym and put assessment first.
+puzzle-063,standard,6A,0,HANDHELDS,container,7,REWRITE,HANDS must surround HELD. The prayer scene contains no such insertion instruction.
+puzzle-063,standard,3D,0,INTERACT,hidden,13,REWRITE,“Laser pointer actor” is an unconvincing job description even in a science fiction film.
+puzzle-063,standard,4D,0,STRANGE,anagram,7,REFINE,GARNETS is fair. “Set aside” is extraneous and could suggest deletion.
+puzzle-063,standard,2D,1,PARENTAL,anagram,11,REFINE,PATERNAL is a sound rearrangement. Shorten the family explanation and avoid “in the end”.
+puzzle-065,standard,1A,0,LATITUDE,anagram,9,KEEP,ALTITUDE rearranges exactly and the pilot gives the freedom definition a second geographical reading.
+puzzle-065,standard,4A,0,AMOUNT,anagram,6,REWRITE,Outman is an awkward verb here. A simpler construction could divide the answer into two words.
+puzzle-065,standard,5A,0,ESSENCE,hidden,11,REWRITE,Encephalograms is too specialist and an unnatural thing for a priest to bless.
+puzzle-065,standard,1D,0,LICENSING,anagram,11,REFINE,SILENCING makes a useful contrast to permitting. Strip out the multiple indicator words.
+puzzle-065,standard,2D,0,THUMBNAILS,container,10,RETIRE,The insertion is reversed. THUMBS must contain NAIL and the answer echoes THUMBNAIL in puzzle 029.
+puzzle-065,standard,3D,1,FORTUNE,charade,12,REFINE,FOR and TUNE suit the music business. Clue the melody indirectly and remove the gig padding.
+puzzle-067,standard,1A,0,SECRET,reversal,6,REWRITE,Terces is obscure and reversing it gives little pleasure to a beginner.
+puzzle-067,standard,5A,0,DIRECTIONS,anagram,8,REFINE,DISCRETION is an excellent anagram. Judges and fresh imply unexplained extra material.
+puzzle-067,standard,6A,0,ENGINEERS,container,7,REWRITE,ENGINES must enclose ER. The locomotive story supplies no such direction.
+puzzle-067,standard,3D,0,HARDWARE,charade,11,REWRITE,HARD plus WARE is printed directly and “sounds like” suggests a different operation.
+puzzle-067,standard,4D,0,BIZARRE,anagram,12,REFINE,BRAZIER gives all the letters. The coup and palace are gratuitous scene-setting.
+puzzle-067,standard,2D,1,TREASURE,hidden,15,REWRITE,Gastrea is zoological jargon and the museum definition is vague and plural.
+puzzle-h-001,hard,1A,0,LESBIANS,anagram,9,REFINE,BASSLINE works in the club scene. Tighten the link to the definition and avoid an arbitrary reaction.
+puzzle-h-001,hard,4A,0,TENNIS,reversal,10,REWRITE,Sinnet is niche nautical vocabulary. Retreating is fair but the knot narrative obscures the sport.
+puzzle-h-001,hard,5A,0,DELIVER,reversal,11,REFINE,REVILED works in reverse. Reshape “reviled reversed his position” into grammatical English.
+puzzle-h-001,hard,1D,0,LOGISTICS,anagram,11,REWRITE,Glossitic is obscure medical language. The diagnosis does not justify the management story.
+puzzle-h-001,hard,2D,0,INTERSTATE,charade,12,REFINE,INTER plus STATE works. Indicate the American road and disguise the two verbs.
+puzzle-h-001,hard,3D,1,CLUSTER,hidden,11,REWRITE,Cyclus terrorists creates an implausible group solely to hide the answer.
+puzzle-h-002,hard,1A,0,KINGDOM,hidden,11,REFINE,Cooking domains supplies the letters. The restaurant chain and realm are redundant together.
+puzzle-h-002,hard,4A,0,NEWSPAPERS,charade,10,REWRITE,NEWS and PAPERS are visible and the construction leaves no grammatical subject.
+puzzle-h-002,hard,5A,1,ECONOMIES,anagram,8,REWRITE,Monoecies is rare botanical vocabulary and savings appears as a disconnected definition.
+puzzle-h-002,hard,1D,0,KITCHEN,anagram,8,REFINE,THICKEN is apt but “shaken” points to SAUCE instead. Place the indicator against THICKEN.
+puzzle-h-002,hard,2D,0,OVERSEAS,doubleDefinition,6,REWRITE,Oversea and abroad repeat the same sense. A double definition needs independent readings.
+puzzle-h-002,hard,3D,0,CHASSIS,hidden,13,REWRITE,Viscachas sisters is an awkward animal reference and the vehicle frame has no link.
+puzzle-h-003,hard,1A,0,LESSON,hidden,9,REFINE,Peoples’ songs is useful material. Change the containment direction so anthems are not the hidden item.
+puzzle-h-003,hard,5A,0,GENERATION,anagram,6,REWRITE,Renegation is a dictionary curiosity and the age group receives little surface support.
+puzzle-h-003,hard,6A,0,STREAMING,anagram,7,REFINE,MASTERING and streaming have a music connection. Replace the river detour with a studio setting.
+puzzle-h-003,hard,3D,0,BLOGGERS,anagram,8,REFINE,BOGGLERS is exact. Make the people doing the boggling plausible or change the material.
+puzzle-h-003,hard,4D,0,STADIUM,anagram,6,REWRITE,Dumaist is an obscure historical term and “out of” suggests deletion.
+puzzle-h-003,hard,2D,1,NICKNAME,doubleDefinition,7,REFINE,Dub and moniker give valid verb and noun readings. Remove film and “add” from the definitions.
+puzzle-h-004,hard,1A,0,TSUNAMI,anagram,11,REWRITE,Manitus is obscure and a tidal wave is a loose scientific description.
+puzzle-h-004,hard,5A,0,SENATORS,anagram,7,RETIRE,ASSENTORS contains one S too many. No deletion is indicated.
+puzzle-h-004,hard,6A,1,ASSUME,doubleDefinition,10,REFINE,Adopt and presume are distinct. Lose the connective claim that conflates their meanings.
+puzzle-h-004,hard,4D,0,ASYLUM,doubleDefinition,6,REFINE,Institution and refuge work. Remove “in the end” as an unproductive final-letter instruction.
+puzzle-h-004,hard,2D,0,STATEMENTS,anagram,5,KEEP,"TESTAMENTS gives the exact letters, the records share a plausible context and declarations is precise."
+puzzle-h-004,hard,3D,0,INTERFACE,charade,12,REFINE,INTER plus FACE has useful drama. Give each verb a synonym and simplify the connection definition.
+puzzle-h-005,hard,1A,0,DEPOSITS,anagram,8,REFINE,TOPSIDES is fair material. Replace the rival concealment cue “hide” with a direct link.
+puzzle-h-005,hard,4A,0,ITALIC,hidden,10,REFINE,Capital ice gives an elegant typographic misreading. The glacier makes the hiding direction unclear.
+puzzle-h-005,hard,5A,0,TROUBLE,anagram,9,REWRITE,Boulter needs an unindicated name and playing awry duplicates the instruction.
+puzzle-h-005,hard,1D,0,DEVELOPER,anagram,11,REFINE,REDEVELOP is exact. Make use of the property and programming senses without the long link.
+puzzle-h-005,hard,2D,0,SUPERVISOR,anagram,6,REWRITE,Proviruses is very specialist material and the lab story adds no extra deduction.
+puzzle-h-005,hard,3D,1,SUICIDE,doubleDefinition,8,RETIRE,Felo-de-se and self-destruction restate one meaning in a dated legal context. Unsuitable as a playful bonus.

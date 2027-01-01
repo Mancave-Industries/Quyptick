@@ -1,0 +1,117 @@
+/* Each design deliberately retains the same gameplay layout and feedback. */
+:root[data-design] {
+  --wordle-green:#377a51; --wordle-yellow:#c18c24; --wordle-gray:#565956;
+  --wordle-tile-text:#fff8e9; --solved-bg:var(--wordle-green); --solved-text:#fff;
+  --bonus-bg:#377a51; --bonus-text:#fff; --fail-bg:#a84036; --fail-text:#fff;
+  --accent-strong:#ea712d; --active-fill:#b8440d; --bonus-border:#d59042;
+  color-scheme:dark;
+}
+:root[data-design="foundry"]{
+ --page-bg:#141310; --ink:#151512; --paper:#f0e2c6; --paper-border:#a6916c;
+ --text:#f7ecd8; --text-dim:#bfb29a; --accent:#f58b43; --ink-border:#39342c;
+ --cell-black:#151512; --active-bg:#443020; --locked-text:#a79c86;
+ --kbd-bg:#e5d3b3; --kbd-text:#231b13;
+}
+html,body{height:100%;margin:0;overflow:hidden}
+.app{width:100%;max-width:420px}
+.app[hidden]{display:none}
+#load-error{max-width:380px;margin:auto;padding:20px;text-align:center}
+.scroll-area{padding-bottom:10px}
+.topbar{
+ position:relative;display:grid;grid-template-columns:48px minmax(0,1fr) 44px 44px;
+ grid-template-areas:"badge brand menu sound" "badge meta menu sound";gap:3px 6px;padding:12px 12px 10px;
+ background:#161511;color:#fff4db;border-bottom:1px solid #6c4a31;align-items:center;
+}
+.game-shed{grid-area:badge;display:block}
+.mci-badge{width:100%;height:auto;display:block;border-radius:50%;object-fit:contain}
+.game-shed-link{display:block;color:var(--text);font-weight:700;text-decoration-color:var(--accent);text-underline-offset:4px;padding-block:10px}
+.topbar .logo{grid-area:brand;font-family:Impact,"Arial Black",system-ui,sans-serif;font-style:italic;letter-spacing:-.055em;font-size:clamp(24px,8.2vw,33px);font-weight:1000;line-height:1;text-align:center;white-space:nowrap;color:#fff1d6}
+.logo em{color:#ff8635;font-style:inherit}
+.topbar-meta{grid-area:meta;justify-content:center;height:12px;font-size:10px}
+.topbar .theme-toggle{width:44px;height:44px;border-radius:9px;color:#ffebcd;touch-action:manipulation}
+.topbar #menu-toggle{grid-area:menu;font-size:19px}
+.topbar #sound-toggle{grid-area:sound;flex-direction:column;gap:2px;font:800 10px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+#sound-toggle[aria-checked="true"]{color:var(--accent);border-color:#b46428;background:#302219}
+#sound-toggle[aria-checked="true"] .muted,#sound-toggle[aria-checked="false"] .waves{display:none}
+.topbar :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.game-strip{display:flex;align-items:center;justify-content:space-between;font-size:11px;padding:7px 16px;background:#1a1814;border-bottom:2px solid #e7762f;color:#f6e8ce}
+.game-strip span:first-child{font-size:10px;letter-spacing:.14em}
+#clock{font:700 14px/1.1 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.puzzle-nav{padding:7px 16px 3px;letter-spacing:.09em;font-size:11px}
+.puzzle-nav button{visibility:visible}
+.attempt-bar{display:flex;align-items:center;justify-content:center;gap:8px;font:700 10px/1.1 system-ui;text-transform:uppercase;letter-spacing:.12em;color:var(--text-dim);margin:2px 0 4px}
+.attempts-indicator{margin:0;gap:4px}
+.attempt-dot{width:9px;height:9px;border:1px solid var(--accent);background:var(--ink)}
+.attempt-dot.used{background:var(--fail-bg);border-color:var(--fail-bg)}
+.grid-area{padding:7px 10px 8px}
+#grid{width:min(94%, 325px, calc(37dvh * var(--grid-ratio,1)));padding:8px;gap:3px;border-radius:8px;background:var(--cell-black);border:1px solid var(--ink-border)}
+.cell{font-family:system-ui,sans-serif;font-weight:800;font-size:clamp(14px,4.2vw,20px);border-radius:3px}
+.cell.black{opacity:0}
+.cell.fillable{color:#241b13}
+.cell.active-entry{background:#e8bc83;box-shadow:inset 0 0 0 1px #b46428;color:#251811}
+.cell.active-cell,.cell.bonus.active-cell{background:var(--active-fill);box-shadow:inset 0 0 0 2px #ffc78e;color:white}
+.cell.solved,.cell.bonus.solved,.cell.failed{color:#fff}
+.cell .num{font-size:9px;color:inherit}
+.cell.locked-hint{color:#73614b}
+#clue-list{padding:0 12px}
+.clue-heading{font-weight:800;font-size:10px;letter-spacing:.16em}
+#clue-list li{font-size:13px;border-radius:5px;padding:7px 7px;line-height:1.28}
+#clue-list li.active{border-left:3px solid var(--accent);padding-left:4px}
+#clue-list .num{color:var(--accent);font-weight:800}
+.kbd{max-width:none;padding:9px 7px calc(12px + env(safe-area-inset-bottom,0px));gap:6px;border-top:2px solid var(--accent);background:var(--ink)}
+.active-clue{padding:0px 7px 8px;min-height:58px}
+.active-clue .tag{font-size:10px;letter-spacing:.11em}
+.active-clue .clue-text{font-size:15px;line-height:1.3}
+#hint{background:var(--accent);border:0;color:#18110c;font-size:12px;font-weight:800;border-radius:6px;padding:6px 9px;min-height:32px}
+#hint:disabled{opacity:.5}
+.kbd-row{gap:4px}
+.kbd-key{max-width:42px;height:44px;font-size:15px;font-weight:850;font-family:system-ui,sans-serif;touch-action:manipulation;user-select:none;border:1px solid #584732;transition:transform .08s,background .16s}
+.kbd-key:active{transform:translateY(2px);box-shadow:none!important}
+.kbd-key.wide{flex:1.55;max-width:65px;font-size:11px;letter-spacing:.045em}
+.kbd-key[data-key="Enter"]{background:#e7782d;color:#18110b;border-color:#c6561c;font-weight:950}
+.kbd-key[data-key="Backspace"]{font-size:22px}
+.kbd-key.ready{background:#ff933b!important;color:#14110d;animation:none;box-shadow:0 0 0 2px #ffca8c}
+.kbd-key.green,.kbd-key.yellow,.kbd-key.gray{color:var(--wordle-tile-text);border-color:transparent}
+#coach{background:var(--ink);color:var(--text)}
+#coach #more{background:var(--accent);color:#17120c}
+.share-btn{background:var(--accent);color:#17120c}
+.menu-panel{max-width:none}
+.menu-header{background:transparent}
+.menu-header .logo{color:var(--text)}
+/* FOUNDRY: dense workshop typographic language, cream mechanical keycaps. */
+[data-design="foundry"] .app{background:radial-gradient(ellipse at 50% 12%,#2d261d 0%,#171511 65%);}
+[data-design="foundry"] .logo{text-shadow:2px 3px 0 #000}
+[data-design="foundry"] #grid{box-shadow:0 3px 0 #090807,0 0 0 2px #504331;background:#0c0b09;border:2px solid #9a7f54}
+[data-design="foundry"] .cell.fillable{background:#f3e1be;box-shadow:inset 0 1px 0 #fff8df,inset 0 -2px 0 #b5a17e}
+[data-design="foundry"] .cell.active-entry{background:#edb879;box-shadow:inset 0 0 0 1px #eb8a37}
+[data-design="foundry"] .cell.active-cell{background:#b8440d;color:white;box-shadow:inset 0 0 0 2px #ffbd7c}
+[data-design="foundry"] .cell.solved{background:var(--solved-bg);color:white;box-shadow:none}
+[data-design="foundry"] .cell.failed{background:var(--fail-bg);color:white;box-shadow:none}
+[data-design="foundry"] .kbd{background:linear-gradient(180deg,#30271e,#161310)}
+[data-design="foundry"] .kbd-key{background:linear-gradient(#f4e3bf,#d7be94);border-radius:5px;box-shadow:0 3px 0 #6e593e,inset 0 1px 0 #fff5d8;text-shadow:0 1px 0 #fff5d8}
+[data-design="foundry"] .kbd-key[data-key="Enter"]{background:linear-gradient(#f79547,#c95918);text-shadow:none;box-shadow:0 3px 0 #75350d}
+[data-design="foundry"] .kbd-key.green{background:#377a51;text-shadow:none;box-shadow:0 3px 0 #24452f}
+[data-design="foundry"] .kbd-key.yellow{background:#c18c24;text-shadow:none;box-shadow:0 3px 0 #74531b}
+[data-design="foundry"] .kbd-key.gray{background:#565956;text-shadow:none;box-shadow:0 3px 0 #303230}
+
+#clue-list li,.active-clue .clue-text{font-family:Georgia,serif}
+.menu-row[hidden]{display:none}
+[data-design="foundry"] .cell.bonus:not(.solved):not(.active-cell):not(.active-entry):not(.failed){box-shadow:inset 0 0 0 1.5px var(--bonus-border)}
+[data-design="foundry"] .cell.locked-hint{color:#73614b}
+[data-design="foundry"] .cell.reveal{box-shadow:none}
+@media(max-height:650px){.topbar{padding:6px 10px}.kbd-key{height:40px}.kbd{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}.grid-area{padding:3px 10px}#grid{width:min(94%,calc(34dvh * var(--grid-ratio,1)))}}
+@media(max-width:350px){.topbar{grid-template-columns:44px minmax(0,1fr) 44px 44px;padding-inline:6px;column-gap:4px}.topbar .logo{font-size:clamp(20px,7vw,24px)}}
+@media(max-height:480px){.kbd{gap:4px;padding-top:5px}.kbd-key{height:32px}.active-clue{min-height:0;padding-bottom:3px}.active-clue .clue-text{font-size:13px}.guess-history{max-height:42px;overflow-y:auto}}
+@media(max-width:350px){.kbd-key{font-size:13px}.kbd-key.wide{font-size:9px}.kbd-row{gap:3px}.kbd{padding-inline:5px}}
+@media (prefers-reduced-motion: reduce){.cell.reveal{animation:none;background:var(--reveal-bg)!important;color:var(--reveal-text)!important}}
+
+#clue-list .coach-action { color:#231b13; background:#f0e2c6; font-weight:750; }
+
+/* Review fixes */
+#clue-list .coach-action{color:#211709;background:#f6e5c4;border-color:#c86525;font-weight:750}
+#clue-list li.solved .txt{text-decoration:none;opacity:1;color:var(--text-dim)}
+.cell .num{font-size:clamp(7px,1.8vw,9px);top:0;left:1px;line-height:1}
+.cell:has(.num){padding-top:3px}
+.attempt-bar:has(.attempts-indicator:not(.show)),.attempt-bar:has(.attempts-indicator[style*="display: none"]){display:none}
+/* Overlay scrollbars on phones should not take room away from the clue text. */
+@media(max-width:480px){.scroll-area{scrollbar-width:none}.scroll-area::-webkit-scrollbar{display:none}}
