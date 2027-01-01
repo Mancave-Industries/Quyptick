@@ -251,7 +251,7 @@ function setViewMode(mode) {
 }
 
 function getDailyTierChoice() {
-  return localStorage.getItem(DAILY_TIER_KEY) === 'hard' ? 'hard' : 'standard';
+  return 'standard';
 }
 function setDailyTierChoice(tier) {
   localStorage.setItem(DAILY_TIER_KEY, tier);
@@ -1061,10 +1061,8 @@ function renderLeague() {
   const el = document.getElementById('league');
   if (!el) return;
   const league = loadLeague();
-  if (league.hardUnlocked) {
-    el.textContent = `⚡ ${league.streak}`;
-  } else if (league.streak > 0) {
-    el.textContent = `🔥 ${league.streak}/5`;
+  if (league.streak > 0) {
+    el.textContent = `🔥 ${league.streak}`;
   } else {
     el.textContent = '';
   }
@@ -1080,7 +1078,7 @@ function renderLeague() {
 function renderModeChrome() {
   if (!state.puzzle) return;
   const isDaily = state.puzzle._mode === 'daily';
-  document.getElementById('tier-tabs').classList.toggle('hidden', !isDaily);
+  document.getElementById('tier-tabs').classList.add('hidden');
   document.getElementById('daily-status').classList.toggle('hidden', !isDaily);
   document.getElementById('puzzle-nav').classList.toggle('hidden', isDaily);
   document.getElementById('archive-banner').classList.toggle('hidden', isDaily);
@@ -1304,7 +1302,7 @@ async function main() {
   document.getElementById('next-puzzle').addEventListener('click', () => goToPuzzle(puzzle._index + 1));
   document.getElementById('next-puzzle-btn').addEventListener('click', () => goToPuzzle(puzzle._index + 1));
   document.getElementById('tab-standard').addEventListener('click', () => switchDailyTier('standard'));
-  document.getElementById('tab-hard').addEventListener('click', () => switchDailyTier('hard'));
+  // Hard mode retired: all players use the standard daily puzzle.
   document.getElementById('archive-back-btn').addEventListener('click', backToToday);
   render();
 
