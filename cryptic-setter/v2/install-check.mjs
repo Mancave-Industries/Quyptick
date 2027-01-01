@@ -23,22 +23,45 @@ try{
    await pwa.send('PWA.changeAppUserSettings',{manifestId:url,displayMode:'standalone'});
    // Installation may create its own tab. Attach only to the target returned by launch.
    const {targetId}=await pwa.send('PWA.launch',{manifestId:url});
-   let installed;
-   for (let i=0;i<60&&!installed;i++){
-     for(const candidate of context.pages()){
-       if (candidate.isClosed()) continue;
-       const appSession=await context.newCDPSession(candidate).catch(()=>null);
-       if (!appSession) continue;
-       const info=await appSession.send('Target.getTargetInfo').catch(()=>null);
-       await appSession.detach().catch(()=>{});
-       if(info?.targetInfo.targetId===targetId){installed=candidate;break}
-     }
-     if(!installed)await new Promise(resolve=>setTimeout(resolve,200));
+   // Installed app windows may not be exposed in Playwright's page collection.
+   // Use Chrome's target discovery and a flattened CDP session instead.
+   // Persistent contexts may not expose Browser; the page session can still
+   // discover targets and attach through the non-flattened CDP transport.
+   let info;
+   for(let i=0;i<100;i++){
+     info=await pwa.send('Target.getTargetInfo',{targetId}).catch(()=>null);
+     if(info?.targetInfo?.url?.startsWith(url))break;
+     await new Promise(resolve=>setTimeout(resolve,200));
    }
-   assert(installed,'Chrome did not expose the launched PWA window');
-   await installed.locator('#grid .fillable').first().waitFor();
-   await installed.waitForFunction(()=>matchMedia('(display-mode: standalone)').matches,null,{timeout:10000});
-   assert(await installed.evaluate(()=>matchMedia('(display-mode: standalone)').matches));
+   assert(info?.targetInfo?.url?.startsWith(url),'Launched PWA target not found');
+   const {sessionId}=await pwa.send('Target.attachToTarget',{targetId,flatten:false});
+   let seq=0;
+   async function evaluate(expression){
+     const id=++seq;
+     let listener;
+     const response=new Promise((resolve,reject)=>{
+       const timer=setTimeout(()=>{pwa.off('Target.receivedMessageFromTarget',listener);reject(new Error('PWA evaluation timed out'))},5000);
+       listener=event=>{
+         if(event.sessionId!==sessionId)return;
+         const message=JSON.parse(event.message);
+         if(message.id!==id)return;
+         clearTimeout(timer);pwa.off('Target.receivedMessageFromTarget',listener);
+         if(message.error||message.result?.exceptionDetails)reject(new Error(JSON.stringify(message)));
+         else resolve(message.result?.result?.value);
+       };
+       pwa.on('Target.receivedMessageFromTarget',listener);
+     });
+     await pwa.send('Target.sendMessageToTarget',{sessionId,message:JSON.stringify({id,method:'Runtime.evaluate',params:{expression,returnByValue:true}})});
+     return response;
+   }
+   try{
+     let ready=false;
+     for(let i=0;i<60&&!ready;i++){
+       ready=await evaluate("!!document.querySelector('#grid .fillable') && matchMedia('(display-mode: standalone)').matches");
+       if(!ready)await new Promise(resolve=>setTimeout(resolve,200));
+     }
+     assert(ready,'Installed PWA did not render the grid in standalone mode');
+   }finally{await pwa.send('Target.detachFromTarget',{sessionId}).catch(()=>{})}
    console.log('Standalone Chrome install and launch passed');
  }finally{await pwa.send('PWA.uninstall',{manifestId:url})}
 }finally{await context.close()}
