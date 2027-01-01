@@ -3,7 +3,10 @@ name: Deploy QUYPTICK to GitHub Pages
 on:
   push:
     branches: [main]
-    paths: ['app/**']
+    paths: ['app/**', 'cryptic-setter/v2/**', '.github/workflows/deploy-pages.yml']
+  schedule:
+    # UTC, covering both sides of the UK clock change. Two retry slots.
+    - cron: '4,34 0,23 * * *'
   workflow_dispatch:
 
 permissions:
@@ -17,19 +20,38 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-      - name: Upload app/ as the Pages artifact
-        uses: actions/upload-pages-artifact@v3
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          path: 'app'
+          node-version: 24
+      - name: Test release and compile only published UK dates
+        run: |
+          node --test cryptic-setter/v2/*.checks.mjs
+          node cryptic-setter/v2/launch.mjs export "$(TZ=Europe/London date +%F)" dist
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - name: Check that the release still matches main
+        run: test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify the public revision and date, report any buffer shortage
+        run: |
+          for i in {1..16}; do
+            if curl -fsSL "https://mancaveindustries.store/Quyptick/release.json?verify=$GITHUB_RUN_ID-$i" | cmp - dist/release.json &&
+               curl -fsSL "https://mancaveindustries.store/Quyptick/puzzles/daily.json?verify=$GITHUB_RUN_ID-$i" | cmp - dist/puzzles/daily.json; then
+              node -e "if(require('./dist/release.json').reserve<14) throw Error('Below 14 approved future puzzles')"
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1
