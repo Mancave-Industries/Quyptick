@@ -1,4 +1,4 @@
-import { writeFileSync, mkdirSync, copyFileSync, existsSync } from 'node:fs';
+import { writeFileSync, mkdirSync, copyFileSync, cpSync, existsSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import assert from 'node:assert/strict';
@@ -14,12 +14,13 @@ export function build(target, prepare = false) {
   }
   const { stats, series } = result();
   mkdirSync(join(out, 'puzzles'), { recursive: true });
-  for (const name of ['style.css', 'app.js', 'calendar.js', 'foundry.css']) copyFileSync(join(app, name), join(out, name));
+  cpSync(join(app, 'icons'), join(out, 'icons'), { recursive: true });
+  for (const name of ['style.css', 'app.js', 'calendar.js', 'foundry.css', 'manifest.webmanifest']) copyFileSync(join(app, name), join(out, name));
   writeFileSync(
     join(out, 'index.html'),
     read('../../app/index.html')
       .replace(/<script src="\/Gameshed.*<\/script>/, '')
-      .replace('daily mini cryptic', 'private playtest'),
+      .replace('<title>QUYPTICK — The Daily Cryptic', '<title>QUYPTICK — private playtest'),
   );
   const put = (name, data) => writeFileSync(join(out, 'puzzles', name + '.json'), JSON.stringify(data));
   for (const p of series) put(p.id, p);

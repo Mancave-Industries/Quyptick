@@ -1,0 +1,224 @@
+{
+  "status": "approved",
+  "approvedBy": "Astra editorial review",
+  "blindBy": "Independent isolated solver",
+  "checksum": "41e5f24ba9dc0c6f121cdb99873777b2ff24e582f07eadb81b84166c0c10bf7d",
+  "snapshot": {
+    "id": "q2-standard-2027-01-21",
+    "tier": "standard",
+    "entries": [
+      {
+        "reviewId": "desk-2.0-1037",
+        "answer": "SAGE",
+        "device": "double",
+        "clue": "Wise person or culinary herb? (4)",
+        "row": 0,
+        "col": 3,
+        "direction": "across",
+        "bonus": false,
+        "number": 1,
+        "guide": {
+          "technique": "Double definition",
+          "indicator": "",
+          "definition": "Wise person",
+          "explanation": "A SAGE is a wise person. SAGE is also a herb used in stuffing.",
+          "hints": [
+            "Double definition",
+            "Find two meanings for one word.",
+            "The definition is “Wise person”.",
+            "Think of someone renowned for wisdom and a herb often paired with onion."
+          ]
+        }
+      },
+      {
+        "reviewId": "desk-2.0-1038",
+        "answer": "GOAT",
+        "device": "initials",
+        "clue": "Climber initially goes over alpine trail (4)",
+        "row": 1,
+        "col": 0,
+        "direction": "across",
+        "bonus": false,
+        "number": 2,
+        "guide": {
+          "technique": "First letters",
+          "indicator": "initially",
+          "definition": "Climber",
+          "explanation": "The first letters of Goes Over Alpine Trail give GOAT, an animal at home on steep ground.",
+          "hints": [
+            "First letters",
+            "Look at “initially”.",
+            "The definition is “Climber”.",
+            "Take the first letters of the four words after INITIALLY."
+          ]
+        }
+      },
+      {
+        "reviewId": "desk-2.0-1039",
+        "answer": "ELM",
+        "device": "finals",
+        "clue": "Tree at the ends of the tall palm (3)",
+        "row": 3,
+        "col": 5,
+        "direction": "down",
+        "bonus": false,
+        "number": 5,
+        "guide": {
+          "technique": "Last letters",
+          "indicator": "ends of",
+          "definition": "Tree",
+          "explanation": "Read the ends of thE talL palM to get ELM, a tree.",
+          "hints": [
+            "Last letters",
+            "Look at “ends of”.",
+            "The definition is “Tree”.",
+            "Take the last letters of THE, TALL and PALM."
+          ]
+        }
+      },
+      {
+        "reviewId": "desk-2.0-1040",
+        "answer": "STOP",
+        "device": "reversal",
+        "clue": "Halt as pots turn over (4)",
+        "row": 0,
+        "col": 3,
+        "direction": "down",
+        "bonus": false,
+        "number": 1,
+        "guide": {
+          "technique": "Reversal",
+          "indicator": "turn over",
+          "definition": "Halt",
+          "explanation": "Turn POTS around for STOP, meaning to halt.",
+          "hints": [
+            "Reversal",
+            "Look at “turn over”.",
+            "The definition is “Halt”.",
+            "Reverse the order of the four letters in POTS."
+          ]
+        }
+      },
+      {
+        "reviewId": "desk-2.0-1041",
+        "answer": "MAGPIE",
+        "device": "charade",
+        "clue": "Bird with a glossy read and a pastry (6)",
+        "row": 3,
+        "col": 0,
+        "direction": "across",
+        "bonus": false,
+        "number": 4,
+        "guide": {
+          "technique": "Charade",
+          "indicator": "",
+          "definition": "Bird",
+          "explanation": "A glossy read is a MAG and a pastry dish is a PIE. Together they make MAGPIE, a black-and-white bird.",
+          "hints": [
+            "Charade",
+            "Solve the parts in order, then join them.",
+            "The definition is “Bird”.",
+            "Use the short form of magazine, then add a pastry dish."
+          ]
+        }
+      },
+      {
+        "reviewId": "desk-2.0-1042",
+        "answer": "OPAL",
+        "device": "hidden",
+        "clue": "Gem spotted in retro palette (4)",
+        "row": 1,
+        "col": 1,
+        "direction": "down",
+        "bonus": true,
+        "number": 3,
+        "guide": {
+          "technique": "Hidden word",
+          "indicator": "spotted in",
+          "definition": "Gem",
+          "explanation": "Look inside retrO PALette to find OPAL, a gemstone.",
+          "hints": [
+            "Hidden word",
+            "Look at “spotted in”.",
+            "The definition is “Gem”.",
+            "Read four consecutive letters across the join in RETRO PALETTE."
+          ]
+        }
+      }
+    ]
+  },
+  "review": [
+    {
+      "id": "desk-2.0-1037",
+      "clue": "Wise person or culinary herb? (4)",
+      "guess": "SAGE",
+      "material": "culinary herb",
+      "proof": "“Wise person” and “culinary herb” are two meanings of SAGE.",
+      "reasoning": "A wise person and a culinary herb are both sage.",
+      "comments": "Clean.",
+      "mask": "S...",
+      "crossGuess": "SAGE",
+      "verdict": "pass"
+    },
+    {
+      "id": "desk-2.0-1038",
+      "clue": "Climber initially goes over alpine trail (4)",
+      "guess": "GOAT",
+      "material": "goes over alpine trail",
+      "proof": "The first letters of “goes over alpine trail” spell GOAT.",
+      "reasoning": "The initial letters of Goes Over Alpine Trail spell a climber.",
+      "comments": "Good surface. ‘Climber’ is broad but the initials settle it.",
+      "mask": "...T",
+      "crossGuess": "GOAT",
+      "verdict": "pass"
+    },
+    {
+      "id": "desk-2.0-1039",
+      "clue": "Tree at the ends of the tall palm (3)",
+      "guess": "ELM",
+      "material": "the tall palm",
+      "proof": "The last letters of “the tall palm” spell ELM.",
+      "reasoning": "Last letters of thE talL palM give the tree.",
+      "comments": "Clean final letters.",
+      "mask": "E..",
+      "crossGuess": "ELM",
+      "verdict": "pass"
+    },
+    {
+      "id": "desk-2.0-1040",
+      "clue": "Halt as pots turn over (4)",
+      "guess": "STOP",
+      "material": "pots",
+      "proof": "Read POTS backwards for STOP.",
+      "reasoning": "Turn POTS over to get a halt.",
+      "comments": "Clean.",
+      "mask": "ST.P",
+      "crossGuess": "STOP",
+      "verdict": "pass"
+    },
+    {
+      "id": "desk-2.0-1041",
+      "clue": "Bird with a glossy read and a pastry (6)",
+      "guess": "MAGPIE",
+      "material": "MAG+PIE",
+      "proof": "MAG + PIE gives MAGPIE.",
+      "reasoning": "A glossy read is a MAG and a pastry is a PIE. Together they give the bird.",
+      "comments": "Clear. ‘A glossy’ alone also works for MAG.",
+      "mask": "...P.E",
+      "crossGuess": "MAGPIE",
+      "verdict": "pass"
+    },
+    {
+      "id": "desk-2.0-1042",
+      "clue": "Gem spotted in retro palette (4)",
+      "guess": "OPAL",
+      "material": "retro palette",
+      "proof": "retrOPALette hides OPAL.",
+      "reasoning": "Hidden in retrO PALette. An opal is a gem.",
+      "comments": "",
+      "mask": "O.A.",
+      "crossGuess": "OPAL",
+      "verdict": "pass"
+    }
+  ]
+}

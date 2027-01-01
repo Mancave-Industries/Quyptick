@@ -1,3 +1,5 @@
+> For the production schedule, testing, signed reserve and recovery see [Daily release](DAILY.md). The following notes describe the historical preview.
+
 # Operating the editorial preview
 
 [Release dashboard](RELEASE.md) · [Workbench](../cryptic-setter/v2/) · [Audit](audit.md) · [Benchmark](research.md)

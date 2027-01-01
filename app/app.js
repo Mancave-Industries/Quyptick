@@ -86,44 +86,79 @@ function updateLetterStatus(letters, statuses) {
   }
 }
 
-// Small synthesized sound effects via WebAudio — no audio files to fetch,
-// nothing to fail loading. AudioContext is created lazily on first use so
-// it starts inside a real user gesture (typing/clicking), satisfying
-// browser autoplay policies.
+// Create or resume the context inside the user's gesture. Safari can
+// interrupt a context on lock or after switching to another app.
 let audioCtx = null;
+function renderSound() {
+  const btn = document.getElementById('sound-toggle');
+  const status = state.soundOn ? 'On' : 'Off';
+  btn.setAttribute('aria-checked', String(state.soundOn));
+  btn.title = 'Sound ' + status.toLowerCase();
+  document.getElementById('sound-state').textContent = status;
+}
+
+function stopAudio() {
+  const ctx = audioCtx;
+  audioCtx = null;
+  // Discard pending tones so a muted session cannot replay them later.
+  try { ctx?.close()?.catch(() => {}); } catch { /* already stopped */ }
+}
+
+function audioUnavailable() {
+  stopAudio();
+  state.soundOn = false;
+  renderSound();
+  showToast('Sound unavailable. Tap to retry.');
+}
+
 function getAudioCtx() {
-  if (!audioCtx) {
-    const Ctx = window.AudioContext || window.webkitAudioContext;
-    if (!Ctx) return null;
-    audioCtx = new Ctx();
+  if (!state.soundOn) return null;
+  try {
+    if (!audioCtx || audioCtx.state === 'closed') {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new Ctx();
+    }
+    const ctx = audioCtx;
+    if (ctx.state === 'suspended' || ctx.state === 'interrupted') {
+      ctx.resume()?.catch(() => {
+        if (ctx === audioCtx) audioUnavailable();
+      });
+    }
+    return ctx;
+  } catch {
+    audioUnavailable();
+    return null;
   }
-  if (audioCtx.state === 'suspended') audioCtx.resume();
-  return audioCtx;
 }
 
 function beep(freq, duration, type, gainPeak, startDelay) {
-  if (!state.soundOn) return;
   const ctx = getAudioCtx();
   if (!ctx) return;
-  const t0 = ctx.currentTime + (startDelay || 0);
-  const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
-  osc.type = type || 'sine';
-  osc.frequency.setValueAtTime(freq, t0);
-  gain.gain.setValueAtTime(0, t0);
-  gain.gain.linearRampToValueAtTime(gainPeak || 0.12, t0 + 0.01);
-  gain.gain.exponentialRampToValueAtTime(0.001, t0 + duration);
-  osc.connect(gain).connect(ctx.destination);
-  osc.start(t0);
-  osc.stop(t0 + duration + 0.02);
+  try {
+    const t0 = ctx.currentTime + (startDelay || 0);
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t0);
+    gain.gain.setValueAtTime(0, t0);
+    gain.gain.linearRampToValueAtTime(gainPeak, t0 + 0.005);
+    gain.gain.exponentialRampToValueAtTime(0.001, t0 + duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(t0);
+    osc.stop(t0 + duration + 0.02);
+  } catch {
+    // Audio errors must never stop a guess being recorded or saved.
+    audioUnavailable();
+  }
 }
 
-function playTick() { beep(700, 0.035, 'square', 0.045); }
+function playTick() { beep(810, 0.045, 'triangle', 0.085); }
 function playCorrect() {
   beep(660, 0.09, 'sine', 0.12);
   beep(880, 0.12, 'sine', 0.12, 0.09);
 }
-function playWrong() { beep(170, 0.18, 'sawtooth', 0.09); }
+function playWrong() { beep(215, 0.18, 'triangle', 0.125); }
 function playComplete() {
   [523, 659, 784, 1046].forEach((f, i) => beep(f, 0.16, 'sine', 0.14, i * 0.09));
 }
@@ -169,10 +204,43 @@ function currentPuzzleIndex(total) {
   return Math.min(Math.max(saved, 0), total - 1);
 }
 
-// UTC calendar day, not the player's local day — avoids the daily puzzle
-// rolling over at a different real-world moment for every timezone.
-function todayKey() {
-  return new Date().toISOString().slice(0, 10);
+// All players change puzzle at UK midnight, including during BST.
+const londonDay = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Europe/London', day: '2-digit', month: '2-digit', year: 'numeric',
+});
+function todayKey(when = new Date()) {
+  const parts = Object.fromEntries(londonDay.formatToParts(when).map(p => [p.type, p.value]));
+  return [parts.year, parts.month, parts.day].join('-');
+}
+
+function setupDailyRollover() {
+  if (state.puzzle._preview || getViewMode() !== 'daily') return;
+  let checking = false;
+  async function check() {
+    if (checking || document.hidden || getViewMode() !== 'daily') return;
+    const today = todayKey();
+    if (state.puzzle._dailyKey === today) return;
+    checking = true;
+    if (state.puzzle._mode === 'daily' && !state.puzzle._usingFallback) {
+      state.puzzle._usingFallback = true;
+      renderModeChrome();
+    }
+    try {
+      // Keep the previous grid playable until the new release is complete.
+      // All edits are already saved under the previous puzzle's ID.
+      const next = await loadDailyPuzzle();
+      if (next?._dailyKey === today && getViewMode() === 'daily') location.reload();
+    } catch { /* Offline or a deploy in progress. Try again on the next minute. */ }
+    finally { checking = false; }
+  }
+  function onMinute() {
+    check();
+    setTimeout(onMinute, 60000 - Date.now() % 60000);
+  }
+  document.addEventListener('visibilitychange', check);
+  window.addEventListener('pageshow', check);
+  window.addEventListener('online', check);
+  onMinute();
 }
 
 function getViewMode() {
@@ -215,10 +283,11 @@ async function loadArchivePuzzle() {
 // has active. Returns null if daily.json doesn't exist yet or is empty —
 // the caller falls back to the archive rather than showing a dead screen.
 async function loadDailyPuzzle() {
-  const res = await fetch('puzzles/daily.json', { cache: 'no-store' });
+  const today = todayKey();
+  const res = await fetch('puzzles/daily.json?day=' + today, { cache: 'no-store' });
   if (!res.ok) return null;
   const daily = await res.json();
-  const choice = dailyChoice(daily.days || {}, todayKey(), getDailyTierChoice(), loadLeague().hardUnlocked);
+  const choice = dailyChoice(daily.days || {}, today, getDailyTierChoice(), loadLeague().hardUnlocked);
   if (!choice) return null;
   const { key: usingKey, tier, id, stale: usingFallback } = choice;
   const puzzle = await (await fetch(`puzzles/${id}.json`, { cache: 'no-store' })).json();
@@ -1050,15 +1119,18 @@ function setupTheme() {
 }
 
 function setupSound() {
-  const stored = localStorage.getItem('quyptick-sound');
-  state.soundOn = stored !== 'off';
+  state.soundOn = localStorage.getItem('quyptick-sound') !== 'off';
   const btn = document.getElementById('sound-toggle');
-  btn.textContent = state.soundOn ? '♪' : '✕';
+  renderSound();
+  document.addEventListener('touchend', e => {
+    if (e.target.closest('.kbd-key, .cell, #hint')) getAudioCtx();
+  }, { passive: true });
   btn.addEventListener('click', () => {
     state.soundOn = !state.soundOn;
     localStorage.setItem('quyptick-sound', state.soundOn ? 'on' : 'off');
-    btn.textContent = state.soundOn ? '♪' : '✕';
-    if (state.soundOn) playTick();
+    renderSound();
+    if (state.soundOn) playCorrect();
+    else stopAudio();
   });
 }
 
@@ -1193,7 +1265,16 @@ async function main() {
   setupTheme();
   setupSound();
   renderStreak();
-  const puzzle = await loadPuzzle();
+  let puzzle;
+  try {
+    puzzle = await loadPuzzle();
+  } catch {
+    document.querySelector('.app').hidden = true;
+    document.getElementById('load-error').hidden = false;
+    document.getElementById('retry').addEventListener('click', () => location.reload());
+    window.addEventListener('online', () => location.reload(), { once: true });
+    return;
+  }
   state.puzzle = puzzle;
   const { map, rows, cols } = buildCellMap(puzzle.entries);
   state.cellMap = map;
@@ -1218,6 +1299,7 @@ async function main() {
   setInterval(tick, 500);
   setupInput();
   setupMenu();
+  setupDailyRollover();
   document.getElementById('prev-puzzle').addEventListener('click', () => goToPuzzle(puzzle._index - 1));
   document.getElementById('next-puzzle').addEventListener('click', () => goToPuzzle(puzzle._index + 1));
   document.getElementById('next-puzzle-btn').addEventListener('click', () => goToPuzzle(puzzle._index + 1));

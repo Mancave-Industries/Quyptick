@@ -1,3 +1,4 @@
+import {readBank} from './publish.mjs';
 // Exercise the real game state transitions with deterministic storage and
 // timers. DOM paint and audio are separately checked in browser playtests.
 import vm from 'node:vm';
@@ -56,7 +57,7 @@ function game(data, stored = new Map()) {
     },
   };
 }
-for (const p of Object.values(json('signoffs.json')).map(s => s.snapshot))
+for (const p of [...Object.values(json('signoffs.json')), ...readBank()].map(s => s.snapshot))
   test('solve and restore ' + p.id, () => {
     let g = game(p);
     g.setActiveEntry(5);

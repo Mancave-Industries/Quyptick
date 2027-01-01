@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Quyptick — The Daily Cryptic",
+  "short_name": "Quyptick",
+  "lang": "en-GB",
+  "description": "Six answers. Three hints. One daily cryptic from the ManCave Industries Game Shed.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#141310",
+  "background_color": "#141310",
+  "icons": [
+    { "src": "./icons/quyptick-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/quyptick-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/quyptick-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
