@@ -15,6 +15,7 @@ export const readBank = () => readdirSync(new URL('./reserve/',import.meta.url))
     assert(n===file.snapshot.id+'.json', 'reserve filename mismatch');
     return file;
   });
+const reviewer = s => s.normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase();
 const key = s => s.normalize('NFKD').replace(/[^a-zA-Z]/g,'').toUpperCase();
 
 // Launch puzzles have already passed the original compiler, grid,
@@ -37,10 +38,12 @@ export function calendar(launch, extra=readBank()) {
     seen.add(p.id);
     assert(p.tier==='standard' && valid(p.entries),p.id+' grid');
     assert(new Set(p.entries.map(c=>c.device)).size>=5,'insufficient variety');
+    const opening=p.entries.filter(c=>!c.bonus);
+    assert(new Set(opening.map(c=>c.guide.technique)).size>=4,'repetitive opening clues');
     const approval=extra[i-launch.length];
     if(approval) {
       assert(approval.status==='approved'&&approval.approvedBy.trim()&&approval.blindBy.trim()
-        &&approval.approvedBy!==approval.blindBy&&approval.checksum===digest(p),'unapproved or changed');
+        &&reviewer(approval.approvedBy)!==reviewer(approval.blindBy)&&approval.checksum===digest(p),'unapproved or changed');
       assert.equal(approval.review.length,6);
     }
     const raw = p.entries.map(c=>({...c,day:date,tier:p.tier,surface:c.clue.replace(/ \(\d+\)$/,''),
@@ -69,7 +72,7 @@ export function calendar(launch, extra=readBank()) {
         &&guide.hints.every(h=>h.trim()),'missing guidance '+reviewId);
       if(approval){
         const r=approval.review.find(s=>s.id===reviewId);
-        assert(r&&r.clue===clue&&r.guess && r.reasoning.trim()&&r.crossGuess===answer
+        assert(r&&r.clue===clue&&r.guess.trim() && r.reasoning.trim()&&r.crossGuess===answer
           &&r.mask===mask(c,p.entries)&&r.verdict==='pass', 'blind review '+reviewId);
         assert(!old.some(o=>o.answer===answer),'archive repeat '+reviewId);
       }
@@ -83,10 +86,15 @@ export function publish(puzzles,cutoff,output) {
   const app=fileURLToPath(new URL('../../app/',import.meta.url)),out=resolve(output);
   assert(relative(app,out).startsWith('..'+sep));
   assert(puzzles.some(p=>p.id==='q2-standard-'+cutoff),'No approved puzzle for '+cutoff);
-  const manifest=json('../../app/puzzles/manifest.json');
-  const {days}=json('../../app/puzzles/daily.json');
+  // Only release the exact reviewed bank. History remains in source for repeat
+  // checks, but no legacy grid or index is copied to the public site.
+  const signed=Object.values(json('signoffs.json'));
+  assert(signed.every(s=>s.status==='approved' && s.approvedBy.trim()),'unsigned launch puzzle');
+  assert.deepEqual(puzzles,calendar(signed.map(s=>s.snapshot)),'release differs from reviewed bank');
+  const manifest={puzzles:[]}, days={};
   mkdirSync(out);
-  cpSync(app,out,{recursive:true,filter:f=>!/^review(-data\.json|(-print)?\.html)$/.test(f.split(sep).pop())});
+  mkdirSync(join(out,'puzzles'));
+  cpSync(app,out,{recursive:true,filter:f=>f!==join(app,'puzzles') && !/^review(-data\.json|(-print)?\.html)$/.test(f.split(sep).pop())});
   const put=(name,data)=>writeFileSync(join(out,name+'.json'),JSON.stringify(data,null,2)+'\n');
   const live=puzzles.filter(p=>p.id.slice(-10)<=cutoff);
   for(const p of live) {

@@ -194,15 +194,8 @@ function buildCellMap(entries) {
   return { map, rows, cols };
 }
 
-const PUZZLE_INDEX_KEY = 'quyptick-puzzle-index';
-const VIEW_MODE_KEY = 'quyptick-view-mode';
-const DAILY_TIER_KEY = 'quyptick-daily-tier';
-
-function currentPuzzleIndex(total) {
-  const saved = parseInt(localStorage.getItem(PUZZLE_INDEX_KEY) || '0', 10);
-  if (Number.isNaN(saved)) return 0;
-  return Math.min(Math.max(saved, 0), total - 1);
-}
+// A position from the retired archive must never select a different puzzle.
+const ARCHIVE_KEY = 'quyptick-archive-selection-v2';
 
 // All players change puzzle at UK midnight, including during BST.
 const londonDay = new Intl.DateTimeFormat('en-GB', {
@@ -214,10 +207,10 @@ function todayKey(when = new Date()) {
 }
 
 function setupDailyRollover() {
-  if (state.puzzle._preview || getViewMode() !== 'daily') return;
+  if (state.puzzle._preview || state.puzzle._mode !== 'daily') return;
   let checking = false;
   async function check() {
-    if (checking || document.hidden || getViewMode() !== 'daily') return;
+    if (checking || document.hidden || state.puzzle._mode !== 'daily') return;
     const today = todayKey();
     if (state.puzzle._dailyKey === today) return;
     checking = true;
@@ -229,7 +222,7 @@ function setupDailyRollover() {
       // Keep the previous grid playable until the new release is complete.
       // All edits are already saved under the previous puzzle's ID.
       const next = await loadDailyPuzzle();
-      if (next?._dailyKey === today && getViewMode() === 'daily') location.reload();
+      if (next?._dailyKey === today && state.puzzle._mode === 'daily') location.reload();
     } catch { /* Offline or a deploy in progress. Try again on the next minute. */ }
     finally { checking = false; }
   }
@@ -243,102 +236,46 @@ function setupDailyRollover() {
   onMinute();
 }
 
-function getViewMode() {
-  return localStorage.getItem(VIEW_MODE_KEY) === 'archive' ? 'archive' : 'daily';
-}
-function setViewMode(mode) {
-  localStorage.setItem(VIEW_MODE_KEY, mode);
-}
-
-function getDailyTierChoice() {
-  return 'standard';
-}
-function setDailyTierChoice(tier) {
-  localStorage.setItem(DAILY_TIER_KEY, tier);
+async function puzzleData(path) {
+  const res = await fetch('puzzles/' + path, { cache: 'no-store' });
+  if (!res.ok) throw new Error('Puzzle data unavailable');
+  return res.json();
 }
 
-// Existing position-indexed behavior, now the "archive / back-play" mode —
-// reached via the menu's Archive list or the prev/next arrows, once the
-// player has left today's daily puzzle behind.
-async function loadArchivePuzzle() {
-  // Puzzle content changes on every content update but the URL never
-  // does, so a plain fetch is exactly the case browsers (mobile Safari
-  // especially) cache indefinitely — cache: 'no-store' forces a fresh
-  // request instead of silently serving yesterday's clues.
-  const manifest = await (await fetch('puzzles/manifest.json', { cache: 'no-store' })).json();
-  const index = currentPuzzleIndex(manifest.puzzles.length);
-  const id = manifest.puzzles[index];
-  const puzzle = await (await fetch(`puzzles/${id}.json`, { cache: 'no-store' })).json();
-  puzzle._id = id;
-  puzzle._mode = 'archive';
-  puzzle._preview = !!manifest.preview;
-  puzzle._index = index;
-  puzzle._total = manifest.puzzles.length;
-  puzzle._manifest = manifest.puzzles;
-  return puzzle;
-}
-
-// Today's puzzle (or the most recent day actually published, if the daily
-// pipeline hasn't run yet for today) at whichever tier the player currently
-// has active. Returns null if daily.json doesn't exist yet or is empty —
-// the caller falls back to the archive rather than showing a dead screen.
-async function loadDailyPuzzle() {
+async function loadDailyPuzzle(resumeArchive = false) {
   const today = todayKey();
-  const res = await fetch('puzzles/daily.json?day=' + today, { cache: 'no-store' });
-  if (!res.ok) return null;
-  const daily = await res.json();
-  const choice = dailyChoice(daily.days || {}, today, getDailyTierChoice(), loadLeague().hardUnlocked);
-  if (!choice) return null;
-  const { key: usingKey, tier, id, stale: usingFallback } = choice;
-  const puzzle = await (await fetch(`puzzles/${id}.json`, { cache: 'no-store' })).json();
-  const manifest = await (await fetch('puzzles/manifest.json', { cache: 'no-store' })).json();
-  puzzle._id = id;
-  puzzle._mode = 'daily';
-  puzzle._dailyKey = usingKey;
-  puzzle._tier = tier;
-  puzzle._usingFallback = usingFallback;
-  puzzle._hasHardToday = choice.hasHard;
-  puzzle._manifest = manifest.puzzles;
-  puzzle._index = manifest.puzzles.indexOf(id);
-  puzzle._total = manifest.puzzles.length;
-  return puzzle;
-}
-
-async function loadPuzzle() {
-  if (getViewMode() === 'daily') {
-    const daily = await loadDailyPuzzle();
-    if (daily) return daily;
-    // No daily.json published yet — fall back to the archive instead of a
-    // blank screen. Doesn't change the stored view mode: once daily.json
-    // exists, the very next load goes straight back to today.
+  const daily = await puzzleData('daily.json?day=' + today);
+  const preview = document.documentElement.dataset.playtest === 'true' && daily.preview === true;
+  const choice = dailyChoice(daily.days || {}, today);
+  let puzzles = choice?.puzzles;
+  if (preview) {
+    const manifest = await puzzleData('manifest.json');
+    if (manifest.preview) puzzles = manifest.puzzles;
   }
-  return loadArchivePuzzle();
+  if (!puzzles?.length) throw new Error('No released puzzles available');
+
+  const saved = resumeArchive && localStorage.getItem(ARCHIVE_KEY);
+  const selected = puzzles.find(id => saved === today + '/' + id);
+  const id = selected || (preview ? puzzles[0] : choice.id);
+  const archive = preview || id !== choice.id;
+  const puzzle = await puzzleData(id + '.json');
+  if (puzzle.id !== id || (!preview && puzzle.tier !== 'standard') ||
+      puzzle.entries?.length !== 6) throw new Error('Unexpected puzzle');
+  return { ...puzzle, _id: id, _mode: archive ? 'archive' : 'daily',
+    _preview: preview, _dailyKey: archive ? null : choice.key,
+    _usingFallback: !archive && choice.stale, _manifest: puzzles,
+    _index: puzzles.indexOf(id), _total: puzzles.length };
 }
 
 function goToPuzzle(index) {
-  const total = state.puzzle._total;
-  const wrapped = ((index % total) + total) % total;
-  localStorage.setItem(PUZZLE_INDEX_KEY, String(wrapped));
-  setViewMode('archive');
+  const { _total, _manifest } = state.puzzle;
+  const id = _manifest[((index % _total) + _total) % _total];
+  localStorage.setItem(ARCHIVE_KEY, todayKey() + '/' + id);
   location.reload();
 }
 
 function backToToday() {
-  setViewMode('daily');
-  location.reload();
-}
-
-function switchDailyTier(tier) {
-  if (tier === 'hard' && !loadLeague().hardUnlocked) {
-    showToast('Build a 5-day streak to unlock Hard');
-    return;
-  }
-  if (tier === 'hard' && !state.puzzle._hasHardToday) {
-    showToast('No Hard puzzle scheduled today');
-    return;
-  }
-  setDailyTierChoice(tier);
-  setViewMode('daily');
+  localStorage.removeItem(ARCHIVE_KEY);
   location.reload();
 }
 
@@ -508,7 +445,6 @@ function triggerFail() {
   render();
   showFailPanel();
   saveProgress();
-  updateLeagueOnFail();
   setTimeout(() => {
     state.justFailedEntries = null;
     render();
@@ -985,9 +921,6 @@ const LEAGUE_KEY = 'quyptick-league';
 const LEAGUE_DEFAULT = {
   streak: 0,
   lastCompletedDate: null,
-  hardUnlocked: false,
-  hardFailStreak: 0,
-  lastHardResultDate: null,
 };
 
 function loadLeague() {
@@ -1009,8 +942,6 @@ function isNextCalendarDay(prevKey, key) {
   return cur - prev === 86400000;
 }
 
-// Solving a daily puzzle (either tier) advances the streak — consecutive
-// calendar days, any tier — and a 5-day streak unlocks the hard tier.
 // Archive play never touches league state: back-playing an old puzzle
 // isn't "today's" puzzle, so it can't be used to farm the streak.
 function updateLeagueOnSolve() {
@@ -1022,36 +953,6 @@ function updateLeagueOnSolve() {
   const isConsecutive = league.streak > 0 && league.lastCompletedDate && isNextCalendarDay(league.lastCompletedDate, key);
   league.streak = isConsecutive ? league.streak + 1 : 1;
   league.lastCompletedDate = key;
-
-  if (state.puzzle._tier === 'hard') {
-    league.hardFailStreak = 0;
-    league.lastHardResultDate = key;
-  }
-  if (league.streak >= 5 && !league.hardUnlocked) {
-    league.hardUnlocked = true;
-    league.hardFailStreak = 0;
-  }
-
-  saveLeague(league);
-  renderLeague();
-}
-
-// Failing a daily HARD puzzle costs the streak outright and counts toward
-// the 3-fail demotion — unlike Wordle, a broken streak here can also take
-// away access, not just the badge.
-function updateLeagueOnFail() {
-  if (state.puzzle._mode !== 'daily' || state.puzzle._usingFallback || state.puzzle._tier !== 'hard') return;
-  const league = loadLeague();
-  const key = state.puzzle._dailyKey;
-  if (league.lastHardResultDate === key) return; // already counted today
-
-  league.hardFailStreak += 1;
-  league.streak = 0;
-  league.lastHardResultDate = key;
-  if (league.hardFailStreak >= 3) {
-    league.hardUnlocked = false;
-    league.hardFailStreak = 0;
-  }
 
   saveLeague(league);
   renderLeague();
@@ -1066,19 +967,12 @@ function renderLeague() {
   } else {
     el.textContent = '';
   }
-  // The hard tab's lock state is league-driven too, and league state can
-  // change mid-session (a hard fail or a fresh 5-streak on the very puzzle
-  // being played) — refresh it here rather than only at page load.
   renderModeChrome();
 }
 
-// Daily-vs-archive UI: tier tabs + "today"/catching-up status in daily
-// mode, the old prev/next arrows + a "back to today" banner in archive
-// mode. Called once at load and again whenever league state changes.
 function renderModeChrome() {
   if (!state.puzzle) return;
   const isDaily = state.puzzle._mode === 'daily';
-  document.getElementById('tier-tabs').classList.add('hidden');
   document.getElementById('daily-status').classList.toggle('hidden', !isDaily);
   document.getElementById('puzzle-nav').classList.toggle('hidden', isDaily);
   document.getElementById('archive-banner').classList.toggle('hidden', isDaily);
@@ -1088,13 +982,6 @@ function renderModeChrome() {
     document.getElementById('date-label').textContent = 'Playtest · ' + (state.puzzle._index + 1) + ' of ' + state.puzzle._total;
   }
   if (!isDaily) return;
-  const league = loadLeague();
-  const standardTab = document.getElementById('tab-standard');
-  const hardTab = document.getElementById('tab-hard');
-  standardTab.classList.toggle('active', state.puzzle._tier === 'standard');
-  hardTab.classList.toggle('active', state.puzzle._tier === 'hard');
-  hardTab.classList.toggle('locked', !league.hardUnlocked);
-
   document.getElementById('daily-status').textContent = state.puzzle._usingFallback
     ? `Archive practice · ${state.puzzle._dailyKey}`
     : 'today';
@@ -1265,7 +1152,7 @@ async function main() {
   renderStreak();
   let puzzle;
   try {
-    puzzle = await loadPuzzle();
+    puzzle = await loadDailyPuzzle(true);
   } catch {
     document.querySelector('.app').hidden = true;
     document.getElementById('load-error').hidden = false;
@@ -1284,7 +1171,7 @@ async function main() {
   document.getElementById('date-label').textContent = `${puzzle._index + 1} / ${puzzle._total}`;
   document.getElementById('prev-puzzle').disabled = puzzle._total <= 1;
   document.getElementById('next-puzzle').disabled = puzzle._total <= 1;
-  renderLeague(); // also refreshes the tier-tabs/archive-banner chrome
+  renderLeague();
 
   const firstUnsolved = nonBonusEntries().find((i) => !state.solved.has(i));
   state.activeEntry = firstUnsolved !== undefined ? firstUnsolved : bonusEntryIndex();
@@ -1301,8 +1188,6 @@ async function main() {
   document.getElementById('prev-puzzle').addEventListener('click', () => goToPuzzle(puzzle._index - 1));
   document.getElementById('next-puzzle').addEventListener('click', () => goToPuzzle(puzzle._index + 1));
   document.getElementById('next-puzzle-btn').addEventListener('click', () => goToPuzzle(puzzle._index + 1));
-  document.getElementById('tab-standard').addEventListener('click', () => switchDailyTier('standard'));
-  // Hard mode retired: all players use the standard daily puzzle.
   document.getElementById('archive-back-btn').addEventListener('click', backToToday);
   render();
 

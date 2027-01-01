@@ -19,6 +19,7 @@ export function build(target, prepare = false) {
   writeFileSync(
     join(out, 'index.html'),
     read('../../app/index.html')
+      .replace('<html ', '<html data-playtest="true" ')
       .replace(/<script src="\/Gameshed.*<\/script>/, '')
       .replace('<title>QUYPTICK — The Daily Cryptic', '<title>QUYPTICK — private playtest'),
   );

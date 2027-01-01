@@ -11,6 +11,7 @@ function session(stored = new Map()) {
   const ctx = vm.createContext({
     localStorage: { getItem: key => stored.get(key), setItem: (key, value) => stored.set(key, value) },
     document: {
+      documentElement: {dataset:{}},
       addEventListener: listen,
       getElementById: id => elements[id] ??= {
         setAttribute(name, val) { this[name] = val; },
@@ -44,14 +45,13 @@ test('UK date includes the two seasonal clock changes and New Year', () => {
 
 test('open daily game checks at midnight, keeps old practice during a delayed release and refreshes on reconnection', async () => {
   const g = session();
-  const days = { '2027-01-01': { standard: 'old' } };
+  const days = { '2027-01-01': { standard: 'q2-standard-2027-01-01' } };
   const urls = [];
   g.ctx.fetch = async (url, options) => {
     urls.push({ url, cache: options.cache });
     return { ok: true, json: async () => {
       if (url.startsWith('puzzles/daily.json')) return { days };
-      if (url === 'puzzles/manifest.json') return { puzzles: ['old', 'new'] };
-      return { entries: [] };
+      return { id:url.slice(8,-5), tier:'standard', entries:Array(6) };
     }};
   };
   g.exec(`
@@ -67,21 +67,21 @@ test('open daily game checks at midnight, keeps old practice during a delayed re
   await new Promise(resolve => setImmediate(resolve));
   assert.equal(g.reloads(), 0);
   assert.equal(g.elements['daily-status'].textContent, 'Archive practice · 2027-01-01');
-  days['2027-01-02'] = { standard: 'new' };
+  days['2027-01-02'] = { standard: 'q2-standard-2027-01-02' };
   g.ctx.document.hidden = true;
   await g.events.visibilitychange();
   assert.equal(g.reloads(), 0);
   g.ctx.document.hidden = false;
   await g.events.online();
   assert.equal(g.reloads(), 1);
-  assert(urls.some(x => x.url === 'puzzles/new.json'));
+  assert(urls.some(x => x.url === 'puzzles/q2-standard-2027-01-02.json'));
   assert(urls.every(x => x.cache === 'no-store'));
 });
 
 test('midnight never interrupts a deliberately selected archive puzzle or a playtest', () => {
-  for (const init of ['setViewMode("archive")', 'state.puzzle._preview = true']) {
+  for (const init of ['{_mode:"archive"}', '{_mode:"daily",_preview:true}']) {
     const g = session();
-    g.exec('state.puzzle={_mode:"archive"}; ' + init + '; setupDailyRollover()');
+    g.exec('state.puzzle=' + init + '; setupDailyRollover()');
     assert.equal(g.timers.length, 0);
     assert.equal(g.events.visibilitychange, undefined);
   }
@@ -203,4 +203,37 @@ test('standalone PWA scopes to its own subfolder, has correct PNG dimensions and
     assert.equal(data.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
     assert.equal(data.readUInt32BE(16) + 'x' + data.readUInt32BE(20), icon.sizes);
   }
+});
+
+test('retired settings cannot reopen unreviewed content or redirect a saved game', async () => {
+  const g=session(new Map([['quyptick-view-mode','archive'],['quyptick-puzzle-index','0'],
+    ['quyptick-daily-tier','hard'],['quyptick-league','{"hardUnlocked":true}'],
+    ['quyptick-progress-puzzle-002','saved']]));
+  const first='q2-standard-2027-01-01', second='q2-standard-2027-01-02';
+  const days={'2026-09-01':{standard:'puzzle-002'},'2027-01-01':{standard:first},
+    '2027-01-02':{standard:second,hard:'old-hard'}};
+  const calls=[];
+  g.ctx.fetch=async url=>{
+    calls.push(url);
+    return {ok:true,json:async()=>url.startsWith('puzzles/daily.json') ? {days} :
+      {id:url.slice(8,-5),tier:'standard',entries:Array(6)}};
+  };
+  g.exec('todayKey=()=>"2027-01-02"');
+  const current=await g.exec('loadDailyPuzzle(true)');
+  assert.equal(current._id,second);
+  assert.equal(current._mode,'daily');
+  assert.deepEqual([...current._manifest],[first,second]);
+  g.exec('state.puzzle={_total:2,_manifest:'+JSON.stringify([first,second])+'}; goToPuzzle(0)');
+  const archived=await g.exec('loadDailyPuzzle(true)');
+  assert.equal(archived._id,first);
+  assert.equal(archived._mode,'archive');
+  g.exec('todayKey=()=>"2027-01-03"');
+  assert.equal((await g.exec('loadDailyPuzzle(true)'))._id,second);
+  delete days['2027-01-01'];delete days['2027-01-02'];
+  await assert.rejects(g.exec('loadDailyPuzzle(true)'),/No released/);
+  g.ctx.fetch=async()=>({ok:false});
+  await assert.rejects(g.exec('loadDailyPuzzle(true)'),/unavailable/);
+  assert(!calls.some(url=>/puzzle-002|old-hard|manifest/.test(url)));
+  assert.equal(g.stored.get('quyptick-progress-puzzle-002'),'saved');
+  assert.doesNotMatch(read('../../app/index.html'),/id="(?:tier-tabs|tab-hard|tab-standard)"/);
 });

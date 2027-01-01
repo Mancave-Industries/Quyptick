@@ -153,18 +153,23 @@ test('rolling novelty and automatic selection', () => {
   assert(!conflicts({ ...a, clue: 'Different' }, then, '2027-11-01'));
   assert(valid(select(records, h, '2026-12-29')[0]));
 });
-test('UTC rollover, hard-only gaps, unlocked tier and no future daily leakage', () => {
+test('calendar skips retired, misdated, hard and future grids even with a legacy unlock', () => {
   const days = {
-    '2026-12-30': { standard: 'one' },
-    '2026-12-31': { hard: 'hard' },
-    '2027-01-01': { standard: 'two', hard: 'three' },
+    '2026-09-01': {standard:'puzzle-002'},
+    '2027-01-01': {standard:'q2-standard-2027-01-01',hard:'three'},
+    '2027-01-02': {hard:'three'},
+    '2027-01-03': {standard:'q2-standard-2027-01-04'},
+    '2027-01-04': {standard:'q2-standard-2027-01-04'},
   };
   assert.equal(nextDay('2026-12-31'), '2027-01-01');
-  assert.equal(coverage(days, '2026-12-30'), 1);
-  assert.equal(calendar.dailyChoice(days, '2026-12-29', 'standard', false), null);
-  assert(calendar.dailyChoice(days, '2026-12-31', 'standard', false).stale);
-  assert.equal(calendar.dailyChoice(days, '2027-01-01', 'hard', false).id, 'two');
-  assert.equal(calendar.dailyChoice(days, '2027-01-01', 'hard', true).id, 'three');
+  assert.equal(coverage(days, '2027-01-01'), 1);
+  assert.equal(calendar.dailyChoice(days,'2026-12-31'),null);
+  const today=calendar.dailyChoice(days,'2027-01-01','hard',true);
+  assert.equal(today.id,days['2027-01-01'].standard);
+  assert(!today.stale);
+  const delayed=calendar.dailyChoice(days,'2027-01-03');
+  assert(delayed.stale);
+  assert.deepEqual(delayed.puzzles,[today.id]);
 });
 test('release needs explicit final approval and preserves historical IDs', () => {
   const before = { '2026-09-01': { standard: 'old' } },

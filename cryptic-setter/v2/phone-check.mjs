@@ -7,9 +7,18 @@ for(const [engine,device] of [[webkit,'iPhone 13'],[chromium,'Pixel 5']]){
    const errors=[];
    page.on('pageerror',e=>errors.push(e.message));
    await page.clock.setFixedTime(new Date('2027-01-01T10:00Z'));
+   await page.addInitScript(()=>{
+     localStorage.setItem('quyptick-view-mode','archive');
+     localStorage.setItem('quyptick-puzzle-index','0');
+     localStorage.setItem('quyptick-daily-tier','hard');
+     localStorage.setItem('quyptick-league',JSON.stringify({hardUnlocked:true}));
+   });
    await page.goto('http://127.0.0.1:8792/Quyptick/');
    await page.locator('#grid .fillable').first().waitFor();
    assert.equal(await page.locator('#daily-status').innerText(),'today');
+   assert.equal(await page.locator('#tab-hard,#tier-tabs').count(),0);
+   assert.equal(await page.evaluate(()=>state.puzzle._id),'q2-standard-2027-01-01');
+   assert.equal(await page.evaluate(()=>state.puzzle._total),1);
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth &&
      [...document.querySelectorAll('.kbd-key,#sound-toggle')].every(e=>{
        const b=e.getBoundingClientRect();return b.x>=0&&b.right<=innerWidth&&b.top>=0&&b.bottom<=innerHeight+1;
