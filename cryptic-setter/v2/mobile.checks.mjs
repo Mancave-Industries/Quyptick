@@ -192,7 +192,8 @@ test('standalone PWA scopes to its own subfolder, has correct PNG dimensions and
   assert(!html.includes('/Gameshed/nav.js'));
   const manifest = json('../../app/manifest.webmanifest');
   assert.equal(manifest.display, 'standalone');
-  for (const key of ['start_url', 'scope', 'id']) assert.equal(manifest[key], './');
+  for (const key of ['start_url', 'scope']) assert.equal(manifest[key], './');
+  assert.equal(new URL(manifest.id, 'https://mancaveindustries.store/').pathname, '/Quyptick/');
   assert(manifest.icons.some(icon => icon.purpose === 'maskable'));
   const touch = html.match(/rel="apple-touch-icon" sizes="([^"]+)" href="([^"]+)"/);
   const icons = [...manifest.icons, { sizes: touch[1], src: touch[2] }];

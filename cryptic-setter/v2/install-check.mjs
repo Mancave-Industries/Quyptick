@@ -16,9 +16,9 @@ try{
  assert(!errors.some(x=>x.critical));assert.equal(JSON.parse(data).display,'standalone');
  const checks=await session.send('Page.getInstallabilityErrors');
  assert.deepEqual(checks.installabilityErrors,[]);
- console.log('Chrome reports installable');
- const pwa=context.browser()?await context.browser().newBrowserCDPSession():session;
- await pwa.send('PWA.install',{manifestId:url,installUrlOrBundleUrl:url});
+ assert.equal(new URL(JSON.parse(data).id, new URL(url).origin).href, url); console.log('Chrome reports installable at '+url);
+ const pwa=session;
+ await pwa.send('PWA.install',{manifestId:url});
  try{
    const opened=context.waitForEvent('page',{timeout:15000});
    await pwa.send('PWA.launch',{manifestId:url});
