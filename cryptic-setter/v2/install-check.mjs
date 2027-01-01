@@ -34,7 +34,14 @@ try{
      await new Promise(resolve=>setTimeout(resolve,200));
    }
    assert(info?.targetInfo?.url?.startsWith(url),'Launched PWA target not found');
-   const {sessionId}=await pwa.send('Target.attachToTarget',{targetId,flatten:false});
+   // PWA.launch can return a tab target rather than its renderer page.
+   // Discover the renderer belonging to that tab before evaluating the DOM.
+   const originalId=(await pwa.send('Target.getTargetInfo')).targetInfo.targetId;
+   const {targetInfos}=await pwa.send('Target.getTargets');
+   const renderer=targetInfos.find(t=>t.type==='page' && t.url.startsWith(url) && t.targetId!== originalId);
+   const rendererId=info.targetInfo.type==='page'?targetId:renderer?.targetId;
+   assert(rendererId,'Installed PWA renderer not found: '+JSON.stringify(targetInfos));
+   const {sessionId}=await pwa.send('Target.attachToTarget',{targetId:rendererId,flatten:false});
    let seq=0;
    async function evaluate(expression){
      const id=++seq;
