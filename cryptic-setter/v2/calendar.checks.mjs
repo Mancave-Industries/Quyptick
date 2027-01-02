@@ -6,10 +6,12 @@ import { join } from 'node:path';
 import { json } from './grid.mjs';
 import { calendar, readBank, publish } from './publish.mjs';
 import { nextDay } from './release.mjs';
+import vm from 'node:vm';
+const dailyChoice=vm.runInNewContext(readFileSync(new URL('../../app/calendar.js',import.meta.url),'utf8')+';dailyChoice');
 const signed=Object.values(json('signoffs.json')).map(e=>e.snapshot);
 const reserve=readBank();
 const bank=calendar(signed,reserve);
-test('date-limited release exposes only the reviewed bank through each UK date',()=>{
+test('one preloaded reviewed release serves each date and preserves the archive',()=>{
  const tmp=mkdtempSync(join(tmpdir(),'quyptick-'));
  try{
  for(const i of bank.keys()){
@@ -20,9 +22,19 @@ test('date-limited release exposes only the reviewed bank through each UK date',
    assert.equal(report.reserve,bank.length-i-1);
    assert.equal(report.puzzle,days[day].standard);
    assert.deepEqual(ids,bank.slice(0,i+1).map(p=>p.id));
-   assert.deepEqual(days,Object.fromEntries(ids.map(id=>[id.slice(-10),{standard:id}])));
-   assert.deepEqual(readdirSync(join(out,'puzzles')).sort(),['daily.json','manifest.json',...ids.map(id=>id+'.json')].sort());
-   for (const p of bank.slice(0,i+1)) assert.deepEqual(load(p.id),p);
+   const all=bank.map(p=>p.id);
+   assert.equal(report.preloaded,all.length);
+   assert.deepEqual(days,Object.fromEntries(all.map(id=>[id.slice(-10),{standard:id}])));
+   assert.deepEqual(readdirSync(join(out,'puzzles')).sort(),['daily.json','manifest.json',...all.map(id=>id+'.json')].sort());
+   for (const p of bank) assert.deepEqual(load(p.id),p);
+   for(const [j,id] of all.entries()){
+     const choice=dailyChoice(days,id.slice(-10));
+     assert.equal(choice.id,id);
+     assert.equal(choice.stale,false);
+     assert.deepEqual([...choice.puzzles],all.slice(0,j+1));
+   }
+   assert.equal(dailyChoice(days,'2026-12-31'),null);
+   assert.equal(dailyChoice(days,nextDay('2027-01-01',all.length)).stale,true);
    assert(!readdirSync(out).some(f=>f.startsWith('review')));
  }
  const changed=structuredClone(bank);

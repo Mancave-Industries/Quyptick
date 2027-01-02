@@ -35,6 +35,16 @@ for(const [engine,device] of [[webkit,'iPhone 13'],[chromium,'Pixel 5']]){
    assert.match(await page.locator('#coach-ref').innerText(),/2\/3/);
    await page.locator('#return').tap();
    assert.equal(await page.locator('a.game-shed').getAttribute('href'),'https://mancaveindustries.store/Gameshed/');
+   await page.clock.setFixedTime(new Date('2027-01-02T00:00:00Z'));
+   await page.reload();
+   await page.locator('#grid .fillable').first().waitFor();
+   assert.equal(await page.evaluate(()=>state.puzzle._id),'q2-standard-2027-01-02');
+   await page.locator('#menu-toggle').tap();
+   assert.equal(await page.locator('#menu-puzzle-list button').count(),2);
+   await page.locator('#menu-puzzle-list button').first().tap();
+   await page.waitForFunction(()=>state.puzzle?._id==='q2-standard-2027-01-01');
+   await page.locator('#archive-back-btn').tap();
+   await page.waitForFunction(()=>state.puzzle?._id==='q2-standard-2027-01-02');
    assert.deepEqual(errors,[]);
    console.log(device,'emulation passed: layout, touch keyboard, sound preference, running AudioContext, hints, Game Shed URL');
  }finally{await browser.close()}

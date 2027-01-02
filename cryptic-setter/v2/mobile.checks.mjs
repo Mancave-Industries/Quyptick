@@ -78,6 +78,26 @@ test('open daily game checks at midnight, keeps old practice during a delayed re
   assert(urls.every(x => x.cache === 'no-store'));
 });
 
+test('preloaded midnight unlocks the next puzzle and retains the dated archive', async () => {
+  const g=session();
+  const ids=['q2-standard-2027-01-01','q2-standard-2027-01-02','q2-standard-2027-01-03'];
+  const days=Object.fromEntries(ids.map(id=>[id.slice(-10),{standard:id}]));
+  g.ctx.fetch=async url=>({ok:true,json:async()=>url.startsWith('puzzles/daily.json')?{days}:{id:url.slice(8,-5),tier:'standard',entries:Array(6)}});
+  g.exec('todayKey=()=>"2027-01-01"');
+  const first=await g.exec('loadDailyPuzzle(true)');
+  assert.deepEqual([...first._manifest],ids.slice(0,1));
+  g.exec('state.puzzle={_dailyKey:todayKey(),_mode:"daily"}; setupDailyRollover(); todayKey=()=>"2027-01-02"');
+  await g.events.online();
+  assert.equal(g.reloads(),1);
+  const second=await g.exec('loadDailyPuzzle(true)');
+  assert.equal(second._id,ids[1]);
+  assert.deepEqual([...second._manifest],ids.slice(0,2));
+  g.exec('state.puzzle={_total:2,_manifest:'+JSON.stringify(ids.slice(0,2))+'}; goToPuzzle(0)');
+  const archived=await g.exec('loadDailyPuzzle(true)');
+  assert.equal(archived._id,ids[0]);
+  assert.equal(archived._mode,'archive');
+});
+
 test('midnight never interrupts a deliberately selected archive puzzle or a playtest', () => {
   for (const init of ['{_mode:"archive"}', '{_mode:"daily",_preview:true}']) {
     const g = session();

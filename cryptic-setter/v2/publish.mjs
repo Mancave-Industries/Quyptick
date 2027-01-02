@@ -97,16 +97,16 @@ export function publish(puzzles,cutoff,output) {
   cpSync(app,out,{recursive:true,filter:f=>f!==join(app,'puzzles') && !/^review(-data\.json|(-print)?\.html)$/.test(f.split(sep).pop())});
   const put=(name,data)=>writeFileSync(join(out,name+'.json'),JSON.stringify(data,null,2)+'\n');
   const live=puzzles.filter(p=>p.id.slice(-10)<=cutoff);
-  for(const p of live) {
-    manifest.puzzles.push(p.id);
+  for(const p of puzzles) {
+    if(p.id.slice(-10)<=cutoff) manifest.puzzles.push(p.id);
     days[p.id.slice(-10)]={standard:p.id};
     put('puzzles/'+p.id,p);
   }
   put('puzzles/manifest',manifest);
   put('puzzles/daily',{days});
-  history(days,id=>JSON.parse(readFileSync(join(out,'puzzles',id+'.json'))),manifest.puzzles);
+  history(days,id=>JSON.parse(readFileSync(join(out,'puzzles',id+'.json'))),puzzles.map(p=>p.id));
   const receipt={day:cutoff,puzzle:days[cutoff].standard,revision:process.env.GITHUB_SHA||'local',
-    archive:manifest.puzzles.length,reserve:puzzles.length-live.length,through:puzzles.at(-1).id.slice(-10)};
+    archive:manifest.puzzles.length,preloaded:puzzles.length,reserve:puzzles.length-live.length,through:puzzles.at(-1).id.slice(-10)};
   put('release',receipt);
   console.log(receipt);
   return receipt;

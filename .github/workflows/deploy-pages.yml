@@ -4,9 +4,6 @@ on:
   push:
     branches: [main]
     paths: ['app/**', 'cryptic-setter/v2/**', '.github/workflows/deploy-pages.yml']
-  schedule:
-    # UTC, covering both sides of the UK clock change. Two retry slots.
-    - cron: '4,34 0,23 * * *'
   workflow_dispatch:
 
 permissions:
@@ -31,7 +28,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Test release and compile only published UK dates
+      - name: Test release and compile the entire approved bank
         run: |
           node --test cryptic-setter/v2/*.checks.mjs
           node cryptic-setter/v2/launch.mjs export "$(TZ=Europe/London date +%F)" dist
@@ -50,11 +47,13 @@ jobs:
       - name: Verify the public revision and date, report any buffer shortage
         run: |
           puzzle=$(node -p "require('./dist/release.json').puzzle")
+          last=$(node -p "'q2-standard-'+require('./dist/release.json').through")
           for i in {1..16}; do
             if curl -fsSL "https://mancaveindustries.store/Quyptick/release.json?verify=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$i" | cmp - dist/release.json &&
                curl -fsSL "https://mancaveindustries.store/Quyptick/puzzles/daily.json?verify=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$i" | cmp - dist/puzzles/daily.json &&
-               curl -fsSL "https://mancaveindustries.store/Quyptick/puzzles/$puzzle.json?verify=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$i" | cmp - "dist/puzzles/$puzzle.json"; then
-              node -e "if(require('./dist/release.json').reserve<14) throw Error('Below 14 approved future puzzles')"
+               curl -fsSL "https://mancaveindustries.store/Quyptick/puzzles/$puzzle.json?verify=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$i" | cmp - "dist/puzzles/$puzzle.json" &&
+               curl -fsSL "https://mancaveindustries.store/Quyptick/puzzles/$last.json?verify=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$i" | cmp - "dist/puzzles/$last.json"; then
+              node -e "if(require('./dist/release.json').reserve<30) console.log('::warning::Below 30 approved future puzzles')"
               exit 0
             fi
             sleep 10
