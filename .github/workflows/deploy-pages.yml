@@ -39,16 +39,21 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+          name: github-pages-${{ github.run_attempt }}
       - name: Check that the release still matches main
         run: test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
       - name: Verify the public revision and date, report any buffer shortage
         run: |
+          puzzle=$(node -p "require('./dist/release.json').puzzle")
           for i in {1..16}; do
-            if curl -fsSL "https://mancaveindustries.store/Quyptick/release.json?verify=$GITHUB_RUN_ID-$i" | cmp - dist/release.json &&
-               curl -fsSL "https://mancaveindustries.store/Quyptick/puzzles/daily.json?verify=$GITHUB_RUN_ID-$i" | cmp - dist/puzzles/daily.json; then
+            if curl -fsSL "https://mancaveindustries.store/Quyptick/release.json?verify=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$i" | cmp - dist/release.json &&
+               curl -fsSL "https://mancaveindustries.store/Quyptick/puzzles/daily.json?verify=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$i" | cmp - dist/puzzles/daily.json &&
+               curl -fsSL "https://mancaveindustries.store/Quyptick/puzzles/$puzzle.json?verify=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$i" | cmp - "dist/puzzles/$puzzle.json"; then
               node -e "if(require('./dist/release.json').reserve<14) throw Error('Below 14 approved future puzzles')"
               exit 0
             fi
